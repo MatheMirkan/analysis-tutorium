@@ -1033,3 +1033,32 @@ body{transition:background-color .3s ease,color .3s ease}
 .klausur .klausur-len{color:rgba(255,255,255,.62)}
 .klausur .klausur-len button{background:transparent;color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.28)}
 .klausur .klausur-len button:hover,.klausur .klausur-len button.is-on{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- Lernseiten: Kurzinfos im Kopfbereich ---------- */
+.pfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:1.7rem 0 0;max-width:46rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pfacts>div{padding:1rem 1.1rem 1rem 0;min-width:0}
+.pfacts>div+div{padding-left:1.1rem;border-left:1px solid var(--line)}
+.pfacts dt{font-family:var(--sans);font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem}
+.pfacts dd{margin:0;font-family:var(--serif);font-size:1.12rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.pfacts dd span{display:block;margin-top:.3rem;font-family:var(--sans);font-size:.8rem;font-weight:400;line-height:1.5;color:var(--ink-mute)}
+.js .pfacts>div{opacity:0;transform:translateY(8px);animation:pf-in .7s var(--ease) forwards}
+.js .pfacts>div:nth-child(2){animation-delay:.12s}
+.js .pfacts>div:nth-child(3){animation-delay:.24s}
+@keyframes pf-in{to{opacity:1;transform:none}}
+@media (max-width:640px){
+  .pfacts{grid-template-columns:1fr}
+  .pfacts>div{padding:.85rem 0}
+  .pfacts>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+}
+@media (prefers-reduced-motion:reduce){.js .pfacts>div{opacity:1;transform:none;animation:none}}
+
+/* ---------- Animierte Skizzen im Text ---------- */
+.fig{margin:1.1rem 0;padding:1.2rem 1.3rem 1rem;background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius)}
+.fig .sketch{max-width:560px;margin:0 auto}
+.fig figcaption{margin:.8rem auto 0;max-width:68ch;font-size:.9rem;line-height:1.7;color:var(--ink-soft);text-align:center}
+.sketch .cut{fill:var(--paper-2)}
+.sketch .band-strong{fill:var(--gold)}
+.js .in .sketch.is-active .band-strong{animation:sk-band2 1.2s ease forwards}
+@keyframes sk-band2{to{opacity:.22}}
+.js .sketch .bar{opacity:0}
+@media (prefers-reduced-motion:reduce){.js .sketch .bar{opacity:.14}.js .sketch .band-strong{opacity:.22}}

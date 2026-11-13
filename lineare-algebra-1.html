@@ -59,7 +59,7 @@
           <p class="eyebrow">Lineare Algebra I · Wintersemester 2026/27</p>
           <h1 class="phero-title">Lineare Algebra I<br /><em>zum Anfassen.</em></h1>
           <p class="phero-lead">Erst die Sprache, in der die ganze Vorlesung geschrieben ist – Logik, Mengen, Relationen, Abbildungen –, dann die ersten Strukturen: Gruppen, Ringe, Körper und Matrizen. Jedes Kapitel dreifach: Idee lesen, Skizze anfassen, Wissen prüfen.</p>
-          <p class="pnote">Die Seite wächst mit dem Semester: Kapitel für Kapitel, nummeriert wie die Paragraphen des Vorlesungsskripts. Bisher: Aussagenlogik, Mengenlehre, Relationen, Abbildungen und Mächtigkeiten sowie algebraische Grundstrukturen und Matrizen. Klausur laut Kursseite: voraussichtlich Donnerstag, 11. Februar 2027, 10–12 Uhr.</p>
+          <dl class="pfacts"><div><dt>Mein Tutorium</dt><dd>Donnerstags, 14–16 Uhr<span>die Tafelbilder gibt es danach hier</span></dd></div><div><dt>Stand</dt><dd>§ 1 bis § 5<span>von der Aussagenlogik bis zu Gruppen, Körpern und Matrizen</span></dd></div><div><dt>Klausur</dt><dd>Do, 11. Februar 2027<span>10–12 Uhr · laut Kursseite</span></dd></div></dl>
           <nav class="quicknav" aria-label="Abschnitte">
             <a class="qn-primary" href="#testen">Teste dein Wissen <span class="arr" aria-hidden="true">→</span></a>
             <a href="#materialien">Materialien</a>
@@ -354,6 +354,20 @@
               <summary><span class="box-icon" aria-hidden="true">◇</span><span class="box-kind">Idee</span><span class="box-title">Eine Aussage ist wahr oder falsch – sonst nichts</span></summary>
               <div class="box-body"><p>Eine <em>Aussage</em> ist ein Satz, dem man sinnvoll und objektiv einen Wahrheitswert zuordnen kann: wahr (w) oder falsch (f). \(1 + 1 = 2\) ist eine wahre, \(1 + 1 = 3\) eine falsche Aussage. Keine Aussagen sind dagegen Aufforderungen, Terme wie \(x^3 - 3x^2 - 3x + 1\) oder vage Sätze wie „\(10^{100}\) ist eine große Zahl“.</p><p>Ein Satz wie \(a^2 + b^2 = c^2\) ist ein <em>Aussagenschema</em>: Er wird erst zur Aussage, wenn man die Parameter \(a, b, c\) belegt. Daraus folgt die wichtigste Schreibregel überhaupt: <strong>Keine Bezeichnung benutzen, die vorher nicht festgelegt wurde.</strong></p><p>Aussagen werden mit \(\neg\) (nicht), \(\wedge\) (und), \(\vee\) (oder), \(\Rightarrow\) (daraus folgt) und \(\Leftrightarrow\) (genau dann, wenn) verknüpft. Der Wahrheitswert des Ganzen hängt <em>nur</em> von den Wahrheitswerten der Teile ab – und genau das hält eine Wahrheitstafel fest.</p></div>
             </details>
+          <figure class="fig reveal">
+            <svg class="sketch is-active" viewBox="0 0 420 260" role="img" aria-label="Skizze: Die Fälle, in denen φ wahr ist, liegen alle im Bereich, in dem ψ wahr ist">
+
+  <path class="ln ln-soft d1" pathLength="1" d="M30 26 H390 V234 H30 Z"/>
+  <path class="ln d2" pathLength="1" d="M110 126 a128 72 0 1 0 256 0 a128 72 0 1 0 -256 0"/>
+  <path class="band d4" d="M136 132 a56 36 0 1 0 112 0 a56 36 0 1 0 -112 0"/>
+  <path class="ln ln-gold d4" pathLength="1" d="M136 132 a56 36 0 1 0 112 0 a56 36 0 1 0 -112 0"/>
+  <text class="lbl d1" x="42" y="48">alle Belegungen</text>
+  <text class="lbl d3" x="282" y="112">ψ wahr</text>
+  <text class="lbl lbl-gold d5" x="166" y="138">φ wahr</text>
+  <text class="lbl d6" x="150" y="222">außerhalb von φ: alles erlaubt</text>
+            </svg>
+            <figcaption>Gilt \(\phi \Rightarrow \psi\) in jedem Fall, dann liegt jede Belegung, die \(\phi\) wahr macht, auch im Bereich „\(\psi\) wahr“. Über die Fälle außerhalb von \(\phi\) sagt die Implikation nichts – deshalb ist sie dort wahr.</figcaption>
+          </figure>
           <div class="explorable">
             <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Das Wahrheitstafel-Labor</p><p class="ex-lead">Wähle eine Vorlage oder tippe eine eigene Formel ein. Das Labor liest sie nach den Bindungsregeln der Vorlesung und legt für jede Teilformel eine Spalte an – die Ergebnisspalte füllst du selbst aus und lässt sie prüfen. Ist es eine Tautologie?</p></div>
             <div data-explorable="truth"></div>
@@ -391,6 +405,24 @@
               <summary><span class="box-icon" aria-hidden="true">◇</span><span class="box-kind">Idee</span><span class="box-title">Eine Menge ist durch ihre Elemente bestimmt</span></summary>
               <div class="box-body"><p>Nach Cantor ist eine Menge eine Zusammenfassung wohlunterschiedener Objekte – ihrer <em>Elemente</em>. Zwei Mengen sind genau dann gleich, wenn sie dieselben Elemente haben; Reihenfolge und Wiederholung spielen keine Rolle. \(x \in M\) heißt „\(x\) ist Element von \(M\)“, \(M \subseteq N\) heißt „jedes Element von \(M\) liegt auch in \(N\)“.</p><p>Mengen beschreibt man durch Aufzählen, \(\{1, 2, \dots, 7\}\), oder durch eine <em>definierende Bedingung</em>: \(\{c \in M \mid \phi(c)\}\) enthält genau die \(c \in M\), für die \(\phi(c)\) wahr ist. So übersetzen sich die Mengenoperationen direkt in Logik:</p><p class="box-formula">\(x \in A \cap B \Leftrightarrow x \in A \wedge x \in B\) &nbsp;·&nbsp; \(x \in A \cup B \Leftrightarrow x \in A \vee x \in B\) &nbsp;·&nbsp; \(x \in A \setminus B \Leftrightarrow x \in A \wedge x \notin B\)</p><p>Dazu kommen das kartesische Produkt \(A \times B = \{(a, b) \mid a \in A \wedge b \in B\}\) und die Potenzmenge \(\mathcal{P}(A) = \{B \mid B \subseteq A\}\).</p></div>
             </details>
+          <figure class="fig reveal">
+            <svg class="sketch is-active" viewBox="0 0 420 260" role="img" aria-label="Skizze: Venn-Diagramm mit den Mengen A, B, C; die Menge A ohne B und C ist golden hervorgehoben">
+
+  <path class="band band-strong d2" d="M114 108 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0"/>
+  <path class="cut" d="M196 108 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0"/>
+  <path class="cut" d="M155 170 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0"/>
+  <path class="ln ln-gold d1" pathLength="1" d="M114 108 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0"/>
+  <path class="ln d2" pathLength="1" d="M196 108 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0"/>
+  <path class="ln d3" pathLength="1" d="M155 170 a62 62 0 1 0 124 0 a62 62 0 1 0 -124 0"/>
+  <text class="lbl lbl-gold d4" x="118" y="56">A</text>
+  <text class="lbl d4" x="308" y="56">B</text>
+  <text class="lbl d4" x="282" y="226">C</text>
+  <path class="ln ln-gold d5" pathLength="1" d="M92 196 L146 120"/>
+  <circle class="dot dot-gold d5" cx="146" cy="120" r="3"/>
+  <text class="lbl lbl-gold d6" x="24" y="214">A ∖ (B ∪ C)</text>
+            </svg>
+            <figcaption>Gold: \(A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)\). Was in \(B\) <em>oder</em> \(C\) liegt, fällt weg – also bleibt, was weder in \(B\) noch in \(C\) liegt.</figcaption>
+          </figure>
           <div class="explorable">
             <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Mengen aus Bedingungen – im Venn-Diagramm</p><p class="ex-lead">Die Grundmenge ist \(M = \{1, \dots, 12\}\). Wähle für \(A\) und \(B\) je eine definierende Bedingung und eine Operation. Jede Zahl landet in ihrem Bereich, die Ergebnismenge leuchtet golden – samt logischer Übersetzung.</p></div>
             <div data-explorable="venn"></div>
@@ -444,6 +476,35 @@
               <summary><span class="box-icon" aria-hidden="true">◇</span><span class="box-kind">Idee</span><span class="box-title">Äquivalenzrelationen zerlegen eine Menge</span></summary>
               <div class="box-body"><p>Ist \(\sim\) eine Äquivalenzrelation, so heißt \([x]_\sim = \{y \in X \mid x \sim y\}\) die <em>Äquivalenzklasse</em> von \(x\). Zwei Klassen sind entweder gleich oder disjunkt, und jedes Element liegt in seiner eigenen Klasse – die Klassen bilden also eine <em>Zerlegung</em> von \(X\). Umgekehrt liefert jede Zerlegung eine Äquivalenzrelation: „liegen in derselben Teilmenge“.</p><p>Das wichtigste Beispiel ist die <em>Kongruenz modulo \(n\)</em>: \(a \equiv_n b \Leftrightarrow n \mid (a - b)\). Ihre Klassen sind die Restklassen \(a + n\mathbb{Z}\), und \(\mathbb{Z}/n\mathbb{Z} = \{\bar 0, \bar 1, \dots, \overline{n-1}\}\) hat genau \(n\) Elemente.</p></div>
             </details>
+          <figure class="fig reveal">
+            <svg class="sketch is-active" viewBox="0 0 420 260" role="img" aria-label="Skizze: Die ganzen Zahlen zerfallen in die drei Restklassen modulo 3">
+  <path class="ln ln-gold d1" pathLength="1" d="M36 136 a46 98 0 1 0 92 0 a46 98 0 1 0 -92 0"/>
+  <text class="lbl lbl-gold d2" x="73" y="28">0̄</text>
+  <text class="lbl d2" x="74" y="70">…</text>
+  <text class="lbl d2" x="70" y="97">−3</text>
+  <text class="lbl d2" x="74" y="124">0</text>
+  <text class="lbl d2" x="74" y="151">3</text>
+  <text class="lbl d2" x="74" y="178">6</text>
+  <text class="lbl d2" x="74" y="205">…</text>
+  <path class="ln d3" pathLength="1" d="M164 136 a46 98 0 1 0 92 0 a46 98 0 1 0 -92 0"/>
+  <text class="lbl d4" x="201" y="28">1̄</text>
+  <text class="lbl d4" x="202" y="70">…</text>
+  <text class="lbl d4" x="198" y="97">−2</text>
+  <text class="lbl d4" x="202" y="124">1</text>
+  <text class="lbl d4" x="202" y="151">4</text>
+  <text class="lbl d4" x="202" y="178">7</text>
+  <text class="lbl d4" x="202" y="205">…</text>
+  <path class="ln d5" pathLength="1" d="M292 136 a46 98 0 1 0 92 0 a46 98 0 1 0 -92 0"/>
+  <text class="lbl d6" x="329" y="28">2̄</text>
+  <text class="lbl d6" x="330" y="70">…</text>
+  <text class="lbl d6" x="326" y="97">−1</text>
+  <text class="lbl d6" x="330" y="124">2</text>
+  <text class="lbl d6" x="330" y="151">5</text>
+  <text class="lbl d6" x="330" y="178">8</text>
+  <text class="lbl d6" x="330" y="205">…</text>
+            </svg>
+            <figcaption>Die Kongruenz modulo \(3\) zerlegt \(\mathbb{Z}\) in drei disjunkte Klassen. Jede Zahl liegt in genau einer – das ist Proposition 3.9 in einem Bild.</figcaption>
+          </figure>
 <details class="box box-achtung" id="box-14" data-search="1">
               <summary><span class="box-icon" aria-hidden="true">!</span><span class="box-kind">Typischer Fehler</span><span class="box-title">Anti-symmetrisch ist nicht das Gegenteil von symmetrisch</span></summary>
               <div class="box-body"><p>Eine Relation kann beides sein (die Gleichheit \(=\)) oder keins von beiden. „Nicht symmetrisch“ heißt nur: Es gibt <em>ein</em> Paar mit \(xRy\), aber nicht \(yRx\). Auch Transitivität ist leicht übersehen: Sie muss für <em>alle</em> Ketten \(xRy\), \(yRz\) gelten, auch für \(x = z\). Ein einziges Gegenbeispiel genügt, um eine Eigenschaft zu widerlegen.</p></div>
@@ -477,6 +538,36 @@
               <summary><span class="box-icon" aria-hidden="true">◇</span><span class="box-kind">Idee</span><span class="box-title">Eine Abbildung: zu jedem x genau ein Bild</span></summary>
               <div class="box-body"><p>Eine <em>Abbildung</em> \(f\colon X \to Y\) ist eine Relation zwischen \(X\) und \(Y\), bei der zu jedem \(x \in X\) <strong>genau ein</strong> \(y\) mit \((x, y) \in f\) existiert – dieses \(y\) heißt \(f(x)\). \(f\) heißt <em>injektiv</em>, wenn aus \(f(x_1) = f(x_2)\) stets \(x_1 = x_2\) folgt; <em>surjektiv</em>, wenn jedes \(y \in Y\) getroffen wird; <em>bijektiv</em>, wenn beides gilt.</p><p>Genau die bijektiven Abbildungen haben eine <em>Umkehrabbildung</em> \(f^{-1}\) mit \(f^{-1} \circ f = \mathrm{id}_X\) und \(f \circ f^{-1} = \mathrm{id}_Y\) (Satz 4.8). Bild und Urbild von Teilmengen gibt es dagegen immer: \(f(U) = \{f(x) \mid x \in U\}\) und \(f^{-1}(V) = \{x \in X \mid f(x) \in V\}\).</p></div>
             </details>
+          <figure class="fig reveal">
+            <svg class="sketch is-active" viewBox="0 0 420 260" role="img" aria-label="Skizze: Erst f von X nach Y, dann g von Y nach Z; ein Weg ist golden hervorgehoben">
+  <path class="ln ln-soft d1" pathLength="1" d="M36 135 a34 92 0 1 0 68 0 a34 92 0 1 0 -68 0"/>
+  <path class="ln ln-soft d1" pathLength="1" d="M176 142 a34 100 0 1 0 68 0 a34 100 0 1 0 -68 0"/>
+  <path class="ln ln-soft d1" pathLength="1" d="M316 130 a34 76 0 1 0 68 0 a34 76 0 1 0 -68 0"/>
+  <path class="ln ln-gold d3" pathLength="1" d="M76 80 L204 120"/>
+  <path class="ln d3" pathLength="1" d="M76 135 L204 215"/>
+  <path class="ln d3" pathLength="1" d="M76 190 L204 70"/>
+  <path class="ln d5" pathLength="1" d="M216 70 L344 95"/>
+  <path class="ln ln-gold d5" pathLength="1" d="M216 120 L344 95"/>
+  <path class="ln d5" pathLength="1" d="M216 170 L344 165"/>
+  <path class="ln d5" pathLength="1" d="M216 215 L344 165"/>
+  <circle class="dot d2" cx="70" cy="80" r="3.6"/>
+  <circle class="dot d2" cx="70" cy="135" r="3.6"/>
+  <circle class="dot d2" cx="70" cy="190" r="3.6"/>
+  <circle class="dot d2" cx="210" cy="70" r="3.6"/>
+  <circle class="dot d2" cx="210" cy="120" r="3.6"/>
+  <circle class="dot d2" cx="210" cy="170" r="3.6"/>
+  <circle class="dot d2" cx="210" cy="215" r="3.6"/>
+  <circle class="dot d2" cx="350" cy="95" r="3.6"/>
+  <circle class="dot d2" cx="350" cy="165" r="3.6"/>
+  <text class="lbl d1" x="60" y="252">X</text>
+  <text class="lbl d1" x="200" y="258">Y</text>
+  <text class="lbl d1" x="340" y="226">Z</text>
+  <text class="lbl d4" x="128" y="104">f</text>
+  <text class="lbl d6" x="272" y="98">g</text>
+  <text class="lbl lbl-gold d8" x="120" y="30">gold: x ↦ f(x) ↦ g(f(x))</text>
+            </svg>
+            <figcaption>Die Komposition \(g \circ f\) geht zwei Pfeilen nacheinander nach – gold ist ein Weg hervorgehoben. Hier ist \(f\) injektiv, \(g\) nicht – und \(g \circ f\) auch nicht. Umgekehrt gilt: Ist \(g \circ f\) injektiv, dann ist es \(f\) sicher.</figcaption>
+          </figure>
           <div class="explorable">
             <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Das Abbildungs-Labor</p><p class="ex-lead">Klicke links ein Element aus \(X\) an und dann rechts sein Bild in \(Y\). Ändere die Größe von \(Y\) und beobachte, wann \(f\) injektiv, surjektiv oder bijektiv sein kann – und wann es eine Umkehrabbildung gibt.</p></div>
             <div data-explorable="mapping"></div>
@@ -522,6 +613,46 @@
               <summary><span class="box-icon" aria-hidden="true">≡</span><span class="box-kind">Merke</span><span class="box-title">Die Treppe: Halbgruppe, Monoid, Gruppe</span></summary>
               <div class="box-body"><ul class="box-list"><li><strong>Halbgruppe</strong> (5.3): nichtleere Menge mit assoziativer Verknüpfung.</li><li><strong>Monoid</strong> (5.3): Halbgruppe mit Neutralelement \(e\), also \(ge = eg = g\) für alle \(g\).</li><li><strong>invertierbar</strong> (5.4): \(g\) hat ein \(h\) mit \(gh = hg = e\).</li><li><strong>Gruppe</strong> (5.4): Monoid, in dem <em>jedes</em> Element invertierbar ist. <strong>Abelsch</strong>: zusätzlich kommutativ.</li></ul><p>Beispiele: \((\mathbb{N}, +)\) ist nur Halbgruppe, \((\mathbb{N}, \cdot)\) und \((\mathbb{N}_0, +)\) sind Monoide, \((\mathbb{Z}, +)\) und \((\mathbb{Q}^\times, \cdot)\) sind abelsche Gruppen. \((\mathcal{P}(M), \cup)\) ist ein Monoid mit Neutralelement \(\emptyset\) – eine Gruppe aber nur für \(M = \emptyset\) (Blatt 4).</p></div>
             </details>
+          <figure class="fig reveal">
+            <svg class="sketch is-active" viewBox="0 0 420 260" role="img" aria-label="Skizze: Multiplikation mit 2 in Z/5Z vertauscht die Elemente, in Z/6Z treffen zwei Pfeile dasselbe Ziel">
+  <path class="ln ln-soft d1" pathLength="1" d="M32 130 a76 76 0 1 0 152 0 a76 76 0 1 0 -152 0"/>
+  <path class="ln ln-gold d4" pathLength="1" d="M180.3 106.5 Q146.0 142.3 152.7 191.5"/>
+  <path class="ln ln-gold d5" pathLength="1" d="M152.7 191.5 Q99.0 142.3 35.7 106.5"/>
+  <path class="ln ln-gold d6" pathLength="1" d="M63.3 191.5 Q117.0 142.3 180.3 106.5"/>
+  <path class="ln ln-gold d7" pathLength="1" d="M35.7 106.5 Q70.0 142.3 63.3 191.5"/>
+  <circle class="dot d2" cx="108.0" cy="54.0" r="4"/>
+  <text class="lbl d2" x="103.0" y="43.0">0</text>
+  <circle class="dot dot-gold d2" cx="180.3" cy="106.5" r="4"/>
+  <text class="lbl d2" x="194.3" y="109.3">1</text>
+  <circle class="dot dot-gold d2" cx="152.7" cy="191.5" r="4"/>
+  <text class="lbl d2" x="159.4" y="216.7">2</text>
+  <circle class="dot dot-gold d2" cx="63.3" cy="191.5" r="4"/>
+  <text class="lbl d2" x="46.6" y="216.7">3</text>
+  <circle class="dot dot-gold d2" cx="35.7" cy="106.5" r="4"/>
+  <text class="lbl d2" x="11.7" y="109.3">4</text>
+  <text class="lbl lbl-gold d9" x="86" y="252">ℤ/5ℤ</text>
+  <path class="ln ln-soft d1" pathLength="1" d="M236 130 a76 76 0 1 0 152 0 a76 76 0 1 0 -152 0"/>
+  <path class="ln d4" pathLength="1" d="M377.8 92.0 Q354.8 130.0 377.8 168.0"/>
+  <path class="ln d5" pathLength="1" d="M377.8 168.0 Q312.0 154.7 246.2 168.0"/>
+  <path class="ln d6" pathLength="1" d="M312.0 206.0 Q312.0 130.0 312.0 54.0"/>
+  <path class="ln d7" pathLength="1" d="M246.2 168.0 Q312.0 154.7 377.8 168.0"/>
+  <path class="ln d8" pathLength="1" d="M246.2 92.0 Q269.2 130.0 246.2 168.0"/>
+  <circle class="dot d2" cx="312.0" cy="54.0" r="4"/>
+  <text class="lbl d2" x="307.0" y="43.0">0</text>
+  <circle class="dot dot-gold d2" cx="377.8" cy="92.0" r="4"/>
+  <text class="lbl d2" x="390.1" y="91.0">1</text>
+  <circle class="dot dot-gold d2" cx="377.8" cy="168.0" r="4"/>
+  <text class="lbl d2" x="390.1" y="187.0">2</text>
+  <circle class="dot dot-gold d2" cx="312.0" cy="206.0" r="4"/>
+  <text class="lbl d2" x="307.0" y="235.0">3</text>
+  <circle class="dot dot-gold d2" cx="246.2" cy="168.0" r="4"/>
+  <text class="lbl d2" x="223.9" y="187.0">4</text>
+  <circle class="dot dot-gold d2" cx="246.2" cy="92.0" r="4"/>
+  <text class="lbl d2" x="223.9" y="91.0">5</text>
+  <text class="lbl d9" x="290" y="252">ℤ/6ℤ</text>
+            </svg>
+            <figcaption>Pfeil \(k \to 2k\). In \(\mathbb{Z}/5\mathbb{Z}\) wird jedes Element genau einmal getroffen – die Multiplikation mit \(\bar 2\) ist bijektiv, \(\bar 2\) hat ein Inverses (\(\bar 3\)). In \(\mathbb{Z}/6\mathbb{Z}\) treffen \(1\) und \(4\) beide die \(2\), und \(3\) landet auf \(0\): \(\bar 2\) ist dort nicht invertierbar.</figcaption>
+          </figure>
           <div class="explorable">
             <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Verknüpfungstafel-Labor</p><p class="ex-lead">Eine Verknüpfung auf \(\{0, 1, 2\}\) ist durch ihre Tafel festgelegt: Zeile \(a\), Spalte \(b\), Eintrag \(a \ast b\). Wähle eine Vorlage oder klicke Einträge an, um sie zu ändern. Rechts steht, welche Stufe der Treppe erreicht ist – mit Gegenbeispiel, wenn eine Eigenschaft fehlt.</p></div>
             <div data-explorable="verkn"></div>
