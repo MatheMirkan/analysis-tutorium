@@ -277,19 +277,35 @@
     var pool = [];
     document.querySelectorAll('.quiz').forEach(function (box) { pool = pool.concat(readPool(box)); });
     var n = Math.min(10, pool.length);
-    // Überschrift an die tatsächliche Fragenzahl anpassen, solange der Pool kleiner als zehn ist
-    var WORDS = ['', 'Eine Frage', 'Zwei Fragen', 'Drei Fragen', 'Vier Fragen', 'Fünf Fragen', 'Sechs Fragen', 'Sieben Fragen', 'Acht Fragen', 'Neun Fragen'];
+    // Überschrift an die gewählte Fragenzahl anpassen; bei großem Pool sind längere Durchgänge wählbar
+    var WORDS = { 1: 'Eine Frage', 2: 'Zwei Fragen', 3: 'Drei Fragen', 4: 'Vier Fragen', 5: 'Fünf Fragen', 6: 'Sechs Fragen', 7: 'Sieben Fragen', 8: 'Acht Fragen', 9: 'Neun Fragen', 10: 'Zehn Fragen', 20: 'Zwanzig Fragen', 30: 'Dreißig Fragen' };
     var h3 = k.querySelector('.klausur-head h3');
-    if (h3 && n > 0 && n < 10) h3.textContent = WORDS[n] + ', die Uhr läuft';
     var elPool = k.querySelector('[data-k="pool"]');
-    if (elPool) elPool.textContent = pool.length ? n + ' Fragen pro Durchgang · Fragenpool: ' + pool.length : 'Noch keine Fragen freigeschaltet.';
     var startBtn = k.querySelector('.klausur-start');
     var stage = k.querySelector('.klausur-stage');
+    var lengths = [10, 20, 30].filter(function (x) { return x <= pool.length; });
+    function setN(x) {
+      n = x;
+      if (h3 && n > 0) h3.textContent = (WORDS[n] || n + ' Fragen') + ', die Uhr läuft';
+      if (elPool) elPool.textContent = pool.length ? n + ' Fragen pro Durchgang · Fragenpool: ' + pool.length : 'Noch keine Fragen freigeschaltet.';
+      k.querySelectorAll('[data-len]').forEach(function (b) { b.classList.toggle('is-on', +b.getAttribute('data-len') === n); b.setAttribute('aria-pressed', +b.getAttribute('data-len') === n ? 'true' : 'false'); });
+    }
+    if (lengths.length > 1 && startBtn) {
+      var chooser = document.createElement('div');
+      chooser.className = 'klausur-len';
+      chooser.setAttribute('role', 'group');
+      chooser.setAttribute('aria-label', 'Länge der Probeklausur');
+      chooser.innerHTML = '<span>Länge:</span>' + lengths.map(function (x) { return '<button type="button" data-len="' + x + '" aria-pressed="false">' + x + ' Fragen</button>'; }).join('');
+      startBtn.parentNode.insertBefore(chooser, startBtn);
+      chooser.querySelectorAll('[data-len]').forEach(function (b) { b.addEventListener('click', function () { setN(+b.getAttribute('data-len')); }); });
+    }
+    setN(n);
     if (!pool.length && startBtn) startBtn.disabled = true;
     var run = function () {
       stage.hidden = false;
       stage.innerHTML = '';
       startBtn.hidden = true;
+      var ch = k.querySelector('.klausur-len'); if (ch) ch.hidden = true;
       buildQuiz(stage, shuffle(pool).slice(0, n), { id: 'klausur', exam: true, onRestart: run });
       stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     };
@@ -1240,8 +1256,99 @@
     draw();
   }
 
+  /* ---------- Interaktive Skizze: Verknüpfungstafel-Labor (§ 5) ---------- */
+  function verknExplorable(host) {
+    var E = [0, 1, 2];
+    var presets = {
+      plus: { label: '+ mod 3', f: function (a, b) { return (a + b) % 3; } },
+      mal: { label: '· mod 3', f: function (a, b) { return (a * b) % 3; } },
+      max: { label: 'max', f: function (a, b) { return Math.max(a, b); } },
+      minus: { label: 'a − b mod 3', f: function (a, b) { return ((a - b) % 3 + 3) % 3; } },
+      links: { label: 'a ∗ b = a', f: function (a) { return a; } }
+    };
+    var T, active = 'plus';
+    function load(k) { active = k; T = E.map(function (a) { return E.map(function (b) { return presets[k].f(a, b); }); }); }
+    load('plus');
+    host.innerHTML =
+      '<div class="ex-grid">' +
+      '<div><table class="vk-table" aria-label="Verknüpfungstafel"><thead><tr><th>∗</th>' + E.map(function (b) { return '<th>' + b + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      E.map(function (a) { return '<tr><th>' + a + '</th>' + E.map(function (b) { return '<td><button type="button" class="vk-cell" data-a="' + a + '" data-b="' + b + '"></button></td>'; }).join('') + '</tr>'; }).join('') +
+      '</tbody></table><p class="vk-note">Eintrag anklicken: 0 → 1 → 2 → 0</p></div>' +
+      '<div class="ex-panel">' +
+      '<div class="ex-presets">' + Object.keys(presets).map(function (k) { return '<button type="button" data-vk="' + k + '">' + presets[k].label + '</button>'; }).join('') + '</div>' +
+      '<dl class="ex-read"><dt>assoziativ</dt><dd data-r="ass"></dd><dt>kommutativ</dt><dd data-r="kom"></dd><dt>Neutralelement</dt><dd data-r="neu"></dd><dt>invertierbar</dt><dd data-r="inv"></dd></dl>' +
+      '<p class="ex-hint" data-r="hint"></p>' +
+      '</div></div>';
+    var reads = {}; host.querySelectorAll('[data-r]').forEach(function (r) { reads[r.getAttribute('data-r')] = r; });
+    var ok = function (t) { return '<span class="rel-ok">✓ ja</span>' + (t ? ' <span class="rel-why">' + t + '</span>' : ''); };
+    var no = function (t) { return '<span class="rel-no">✗ nein</span> <span class="rel-why">' + t + '</span>'; };
+    function draw() {
+      host.querySelectorAll('.vk-cell').forEach(function (c) { c.textContent = T[+c.getAttribute('data-a')][+c.getAttribute('data-b')]; });
+      var op = function (a, b) { return T[a][b]; }, ass = null, kom = null, e = null, inv = [];
+      E.forEach(function (a) { E.forEach(function (b) { E.forEach(function (c) { if (!ass && op(op(a, b), c) !== op(a, op(b, c))) ass = [a, b, c]; }); }); });
+      E.forEach(function (a) { E.forEach(function (b) { if (!kom && op(a, b) !== op(b, a)) kom = [a, b]; }); });
+      E.forEach(function (x) { if (e === null && E.every(function (g) { return op(g, x) === g && op(x, g) === g; })) e = x; });
+      if (e !== null) E.forEach(function (g) { if (E.some(function (h) { return op(g, h) === e && op(h, g) === e; })) inv.push(g); });
+      reads.ass.innerHTML = ass ? no('(' + ass[0] + '∗' + ass[1] + ')∗' + ass[2] + ' = ' + op(op(ass[0], ass[1]), ass[2]) + ', aber ' + ass[0] + '∗(' + ass[1] + '∗' + ass[2] + ') = ' + op(ass[0], op(ass[1], ass[2]))) : ok('alle 27 Tripel geprüft');
+      reads.kom.innerHTML = kom ? no(kom[0] + '∗' + kom[1] + ' = ' + op(kom[0], kom[1]) + ', aber ' + kom[1] + '∗' + kom[0] + ' = ' + op(kom[1], kom[0])) : ok('Tafel spiegelbildlich zur Diagonale');
+      reads.neu.innerHTML = e !== null ? ok('e = ' + e + ': Zeile und Spalte von ' + e + ' wiederholen die Kopfzeile') : no('keine Zeile wiederholt die Kopfzeile');
+      reads.inv.innerHTML = e === null ? '<span class="rel-why">ohne Neutralelement nicht definiert</span>' : (inv.length ? '{' + inv.join(', ') + '}' : '∅') + (inv.length < 3 ? ' <span class="rel-why">' + E.filter(function (g) { return inv.indexOf(g) < 0; }).join(', ') + (inv.length < 2 ? ' haben' : ' hat') + ' kein Inverses</span>' : '');
+      var stufe = ass ? 'keine Halbgruppe – die Verknüpfung ist nicht assoziativ.' : e === null ? 'eine Halbgruppe, aber kein Monoid.' : inv.length < 3 ? 'ein Monoid, aber keine Gruppe.' : (kom ? 'eine Gruppe, aber nicht abelsch.' : 'eine abelsche Gruppe.');
+      reads.hint.textContent = '({0, 1, 2}, ∗) ist ' + stufe + (inv.length === 3 && !ass ? ' In einer Gruppentafel kommt jedes Element in jeder Zeile und Spalte genau einmal vor.' : '');
+      host.querySelectorAll('[data-vk]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-vk') === active); });
+    }
+    host.querySelectorAll('.vk-cell').forEach(function (c) { c.addEventListener('click', function () { var a = +c.getAttribute('data-a'), b = +c.getAttribute('data-b'); T[a][b] = (T[a][b] + 1) % 3; active = null; draw(); }); });
+    host.querySelectorAll('[data-vk]').forEach(function (b) { b.addEventListener('click', function () { load(b.getAttribute('data-vk')); draw(); }); });
+    draw();
+  }
+
+  /* ---------- Interaktive Skizze: offene Menge aus dyadischen Würfeln (Lemma 18.11) ---------- */
+  function dyadicExplorable(host) {
+    var W = 360, S = 320, off = 20, cx = 1, cy = 1, r = 0.93;
+    host.innerHTML =
+      '<div class="ex-grid">' +
+      '<svg class="ex-svg" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Kreisscheibe, gefüllt mit dyadischen Quadraten verschiedener Größe"></svg>' +
+      '<div class="ex-panel">' +
+      '<label class="ex-slider">Stufe k<input type="range" min="1" max="6" step="1" value="3"><output></output></label>' +
+      '<dl class="ex-read"><dt>neue Würfel auf Stufe k</dt><dd data-r="neu"></dd><dt>Würfel insgesamt</dt><dd data-r="ges"></dd><dt>überdeckter Anteil von U</dt><dd data-r="ant"></dd></dl>' +
+      '<p class="ex-hint" data-r="hint"></p>' +
+      '</div></div>';
+    var svg = host.querySelector('svg'), slider = host.querySelector('input'), out = host.querySelector('output'), reads = {};
+    host.querySelectorAll('[data-r]').forEach(function (x) { reads[x.getAttribute('data-r')] = x; });
+    function inside(x, y) { return (x - cx) * (x - cx) + (y - cy) * (y - cy) < r * r; }
+    function draw() {
+      var K = +slider.value, chosen = [], sc = S / 2;
+      out.value = 'k = ' + K + ' · Kante 1/' + Math.pow(2, K);
+      for (var k = 0; k <= K; k++) {
+        var s = Math.pow(2, -k), n = Math.round(2 / s);
+        for (var i = 0; i < n; i++) for (var j = 0; j < n; j++) {
+          var x0 = i * s, y0 = j * s;
+          if (!(inside(x0, y0) && inside(x0 + s, y0) && inside(x0, y0 + s) && inside(x0 + s, y0 + s))) continue;
+          var covered = chosen.some(function (q) { return x0 >= q.x - 1e-12 && y0 >= q.y - 1e-12 && x0 + s <= q.x + q.s + 1e-12 && y0 + s <= q.y + q.s + 1e-12; });
+          if (!covered) chosen.push({ x: x0, y: y0, s: s, k: k });
+        }
+      }
+      var str = '<rect class="ex-uni" x="' + off + '" y="' + off + '" width="' + S + '" height="' + S + '"/>';
+      chosen.forEach(function (q) {
+        str += '<rect class="dy-q dy-k' + Math.min(q.k, 6) + '" x="' + (off + q.x * sc).toFixed(2) + '" y="' + (off + (2 - q.y - q.s) * sc).toFixed(2) + '" width="' + (q.s * sc).toFixed(2) + '" height="' + (q.s * sc).toFixed(2) + '"/>';
+      });
+      str += '<circle class="dy-u" cx="' + (off + cx * sc) + '" cy="' + (off + (2 - cy) * sc) + '" r="' + (r * sc) + '"/>';
+      str += '<text class="ex-lbl" x="' + (off + 8) + '" y="' + (off + 20) + '">U</text>';
+      svg.innerHTML = str;
+      var neu = chosen.filter(function (q) { return q.k === K; }).length, area = chosen.reduce(function (a, q) { return a + q.s * q.s; }, 0);
+      reads.neu.textContent = neu;
+      reads.ges.textContent = chosen.length;
+      reads.ant.textContent = Math.round(1000 * area / (Math.PI * r * r)) / 10 + ' %';
+      reads.hint.textContent = 'Je zwei gewählte Würfel sind disjunkt, und jeder Punkt von U liegt ab einer Stufe in einem Würfel, weil U offen ist: Um jeden Punkt passt eine kleine Kugel, und in die passt ein kleiner Würfel. Der Rand selbst wird nie erreicht – er gehört nicht zu U.';
+    }
+    slider.addEventListener('input', draw);
+    draw();
+  }
+
   document.querySelectorAll('[data-explorable]').forEach(function (host) {
     var kind = host.getAttribute('data-explorable');
+    if (kind === 'verkn') verknExplorable(host);
+    if (kind === 'dyadic') dyadicExplorable(host);
     if (kind === 'lagrange') lagrangeExplorable(host);
     if (kind === 'sigma') sigmaExplorable(host);
     if (kind === 'matrix') matrixExplorable(host);
@@ -1327,6 +1434,23 @@
         var ask = pick(['reflexiv', 'symmetrisch']);
         return { q: 'Ist die Relation \\(R = \\{' + R.map(function (p) { return '(' + p[0] + ', ' + p[1] + ')'; }).join(', ') + '\\}\\) auf \\(\\{1, 2, 3\\}\\) ' + ask + '?', choices: ['ja', 'nein'], answer: props[ask] ? 'ja' : 'nein',
           why: ask === 'reflexiv' ? 'Reflexiv heißt: \\((1,1)\\), \\((2,2)\\) und \\((3,3)\\) liegen alle in \\(R\\).' : 'Symmetrisch heißt: Zu jedem Paar \\((x, y)\\) in \\(R\\) liegt auch \\((y, x)\\) in \\(R\\).' };
+      } },
+      { id: 'zninv', label: 'Inverse in ℤ/pℤ', make: function () {
+        var p = pick([5, 7, 11, 13]), a = rnd(2, p - 1), x = 1; while ((a * x) % p !== 1) x++;
+        return { q: 'Welches \\(x \\in \\{1, \\dots, ' + (p - 1) + '\\}\\) erfüllt \\(\\bar ' + a + ' \\cdot \\bar x = \\bar 1\\) in \\(\\mathbb{Z}/' + p + '\\mathbb{Z}\\)?', num: x,
+          why: '\\(' + a + ' \\cdot ' + x + ' = ' + a * x + ' = ' + Math.floor(a * x / p) + ' \\cdot ' + p + ' + 1\\), also ist \\(\\bar ' + x + '\\) das Inverse von \\(\\bar ' + a + '\\). Weil \\(' + p + '\\) prim ist, hat jedes Element außer \\(\\bar 0\\) ein Inverses (Satz 5.12).' };
+      } },
+      { id: 'zngruppe', label: 'Gruppe oder nicht?', make: function () {
+        var n = rnd(2, 12), prime = [2, 3, 5, 7, 11].indexOf(n) >= 0, k = 2; while (!prime && n % k) k++;
+        return { q: 'Ist \\((\\mathbb{Z}/' + n + '\\mathbb{Z} \\setminus \\{\\bar 0\\}, \\cdot)\\) eine Gruppe?', choices: ['ja', 'nein'], answer: prime ? 'ja' : 'nein',
+          why: prime ? '\\(' + n + '\\) ist prim, also ist \\(\\mathbb{Z}/' + n + '\\mathbb{Z}\\) ein Körper (Satz 5.12), und die Elemente \\(\\neq \\bar 0\\) bilden eine Gruppe.' :
+            '\\(' + n + ' = ' + k + ' \\cdot ' + n / k + '\\), also \\(\\bar ' + k + ' \\cdot \\overline{' + n / k + '} = \\bar 0\\). Das Produkt zweier Elemente der Menge fällt aus ihr heraus – die Multiplikation ist dort nicht einmal eine Verknüpfung.' };
+      } },
+      { id: 'matmul', label: 'Matrixprodukt', make: function () {
+        var v = function () { return rnd(-3, 3); }, A = [[v(), v()], [v(), v()]], B = [[v(), v()], [v(), v()]], i = rnd(0, 1), k = rnd(0, 1);
+        var c = A[i][0] * B[0][k] + A[i][1] * B[1][k], tex = function (M) { return '\\begin{pmatrix} ' + M[0][0] + ' & ' + M[0][1] + ' \\\\ ' + M[1][0] + ' & ' + M[1][1] + ' \\end{pmatrix}'; };
+        return { q: 'Sei \\(A = ' + tex(A) + '\\) und \\(B = ' + tex(B) + '\\). Wie lautet der Eintrag \\(c_{' + (i + 1) + (k + 1) + '}\\) von \\(C = AB\\)?', num: c,
+          why: 'Zeile ' + (i + 1) + ' von \\(A\\) mal Spalte ' + (k + 1) + ' von \\(B\\): \\(' + A[i][0] + ' \\cdot ' + (B[0][k] < 0 ? '(' + B[0][k] + ')' : B[0][k]) + ' + ' + (A[i][1] < 0 ? '(' + A[i][1] + ')' : A[i][1]) + ' \\cdot ' + (B[1][k] < 0 ? '(' + B[1][k] + ')' : B[1][k]) + ' = ' + c + '\\).' };
       } }
     ],
     a3: [

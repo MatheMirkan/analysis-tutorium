@@ -1009,3 +1009,27 @@ body{transition:background-color .3s ease,color .3s ease}
 .sg-a3{fill:var(--paper);stroke:var(--ink);stroke-dasharray:4 3}
 .sg-tag{font-family:var(--sans);font-size:11px;fill:var(--ink-mute);text-anchor:middle}
 .sg-list{margin-top:.6rem;font-family:var(--serif);font-size:.95rem;line-height:1.6;color:var(--ink);word-break:break-word}
+
+/* ---------- Explorables: Verknüpfungstafel (LA § 5) und dyadische Würfel (Ana III Lemma 18.11) ---------- */
+.vk-table{border-collapse:collapse;margin:.4rem auto 0;font-family:var(--serif);font-size:1.15rem}
+.vk-table th{width:3.2rem;height:3rem;color:var(--ink-mute);font-weight:500}
+.vk-table thead th{border-bottom:1.5px solid var(--ink-soft)}
+.vk-table tbody th{border-right:1.5px solid var(--ink-soft)}
+.vk-table td{padding:.2rem}
+.vk-cell{width:2.8rem;height:2.6rem;border-radius:8px;border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:1.15rem;cursor:pointer;transition:all .15s}
+.vk-cell:hover{border-color:var(--gold);color:var(--gold)}
+.vk-note{margin-top:.5rem;text-align:center;font-family:var(--sans);font-size:.78rem;color:var(--ink-mute)}
+.dy-u{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.dy-q{stroke:var(--paper);stroke-width:.6}
+.dy-k0,.dy-k1{fill:var(--gold);opacity:.85}
+.dy-k2{fill:var(--gold);opacity:.65}
+.dy-k3{fill:var(--gold);opacity:.48}
+.dy-k4{fill:var(--gold);opacity:.34}
+.dy-k5{fill:var(--gold);opacity:.24}
+.dy-k6{fill:var(--gold);opacity:.16}
+.klausur-len{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.2rem 0 .9rem;font-family:var(--sans);font-size:.82rem;color:var(--ink-mute)}
+.klausur-len button{font-family:var(--sans);font-size:.78rem;font-weight:500;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line-strong);border-radius:999px;padding:.32rem .8rem;cursor:pointer;transition:all .2s}
+.klausur-len button:hover,.klausur-len button.is-on{border-color:var(--gold);color:var(--gold)}
+.klausur .klausur-len{color:rgba(255,255,255,.62)}
+.klausur .klausur-len button{background:transparent;color:rgba(255,255,255,.82);border-color:rgba(255,255,255,.28)}
+.klausur .klausur-len button:hover,.klausur .klausur-len button.is-on{border-color:var(--gold);color:var(--gold)}
