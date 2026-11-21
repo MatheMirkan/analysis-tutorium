@@ -185,12 +185,19 @@
         li.hidden = !show;
         if (show) hits++;
       });
+      /* Wochen-Blöcke: beim Suchen passende Wochen öffnen, leere ausblenden; ohne Suche Ausgangszustand */
+      document.querySelectorAll('details.week').forEach(function (week) {
+        var n = week.querySelectorAll('.matlist li:not([hidden])').length;
+        week.hidden = !!q && n === 0;
+        week.open = q ? n > 0 : week.getAttribute('data-open') === '1';
+      });
       cards.forEach(function (card) {
-        var list = card.querySelector('.matlist');
-        if (!list) return;
-        var visible = list.querySelectorAll('li:not([hidden])').length;
+        var lists = card.querySelectorAll('.matlist');
+        if (!lists.length) return;
+        var visible = card.querySelectorAll('.matlist li:not([hidden])').length;
+        var anchor = card.querySelector('.weeks') || lists[lists.length - 1];
         var note = card.querySelector('.matsearch-empty');
-        if (!note) { note = document.createElement('p'); note.className = 'matsearch-empty'; note.textContent = 'Keine Treffer in diesem Abschnitt.'; list.parentNode.insertBefore(note, list.nextSibling); }
+        if (!note) { note = document.createElement('p'); note.className = 'matsearch-empty'; note.textContent = 'Keine Treffer in diesem Abschnitt.'; anchor.parentNode.insertBefore(note, anchor.nextSibling); }
         note.hidden = !(q && visible === 0);
       });
       var extraHits = showMore(q);

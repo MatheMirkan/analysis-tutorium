@@ -1068,3 +1068,31 @@ body{transition:background-color .3s ease,color .3s ease}
 .pfacts{grid-template-columns:1.2fr .9fr 1.1fr}
 .pfacts dd{font-size:1.04rem}
 @media (max-width:640px){.pfacts{grid-template-columns:1fr}}
+
+/* ---------- Tutoriumsunterlagen nach Wochen ---------- */
+.weeks{display:grid;gap:.7rem;margin-top:.4rem}
+.week{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden;transition:border-color .2s}
+.week[open]{border-color:var(--gold-soft);background:var(--paper-2)}
+.week>summary{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.25rem 1rem;padding:.85rem 1.1rem;cursor:pointer;list-style:none}
+.week>summary::-webkit-details-marker{display:none}
+.week>summary::after{content:"+";grid-column:3;grid-row:1;justify-self:end;font-family:var(--sans);font-size:1.1rem;color:var(--ink-mute);transition:transform .25s var(--ease)}
+.week[open]>summary::after{transform:rotate(45deg);color:var(--gold)}
+.week:hover{border-color:var(--gold-soft)}
+.week-no{grid-column:1;grid-row:1 / span 2;align-self:start;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);padding-top:.25rem;white-space:nowrap}
+.week-topic{grid-column:2;grid-row:1;font-family:var(--serif);font-size:1.08rem;font-weight:600;line-height:1.35;color:var(--ink)}
+.week-meta{grid-column:2;grid-row:2;font-family:var(--sans);font-size:.78rem;color:var(--ink-mute)}
+.week-new{grid-column:3;grid-row:2;justify-self:end;font-family:var(--sans);font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);background:var(--gold);border-radius:999px;padding:.15rem .55rem}
+.week .matlist{margin:0;padding:0 .8rem .8rem}
+@media (max-width:560px){
+  .week>summary{grid-template-columns:1fr auto;padding:.8rem .9rem}
+  .week-no{grid-column:1;grid-row:1;padding-top:0}
+  .week-topic{grid-column:1 / span 2;grid-row:2}
+  .week-meta{grid-column:1;grid-row:3}
+  .week-new{grid-column:2;grid-row:3}
+  .week>summary::after{grid-column:2;grid-row:1}
+  .week .matlist{padding:0 .45rem .45rem}
+  .matlink{gap:.55rem;padding:.75rem .7rem}
+  .matmain{gap:.6rem}
+  .fileicon{width:34px;height:34px;font-size:.6rem}
+  .filemeta{overflow-wrap:anywhere}
+}
