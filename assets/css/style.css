@@ -1096,3 +1096,13 @@ body{transition:background-color .3s ease,color .3s ease}
   .fileicon{width:34px;height:34px;font-size:.6rem}
   .filemeta{overflow-wrap:anywhere}
 }
+
+/* Untervektorraum-Detektiv (§ 6) */
+.uv-set{stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;fill:none}
+.uv-area{fill:var(--gold);opacity:.13}
+.uv-dot{fill:var(--gold)}
+.uv-v{stroke:var(--ink);stroke-width:2;stroke-linecap:round}.uv-v-head{fill:var(--ink)}
+.uv-good{stroke:var(--gold);stroke-width:2.4;stroke-linecap:round}.uv-good-head{fill:var(--gold)}
+.uv-bad{stroke:var(--warn);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:5 4}.uv-bad-head{fill:var(--warn)}
+.uv-miss{fill:none;stroke:var(--warn);stroke-width:2}
+.uv-probe{margin-top:.2rem;font-size:.84rem;line-height:1.6;color:var(--ink-soft)}

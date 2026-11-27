@@ -1345,8 +1345,118 @@
     draw();
   }
 
+  /* ---------- Interaktive Skizze: Untervektorraum-Detektiv (§ 6) ---------- */
+  function uvrExplorable(host) {
+    var W = 360, c = 180, u = 40, eps = 1e-9;
+    var P = function (x, y) { return [c + x * u, c - y * u]; };
+    var n2 = function (x) { var r = Math.round(x * 100) / 100; return String(r).replace('.', ','); };
+    var vec = function (v) { return '(' + n2(v[0]) + ', ' + n2(v[1]) + ')'; };
+    var R = function (a, b) { return a + Math.random() * (b - a); };
+    var r1 = function (x) { return Math.round(x * 2) / 2; };
+    var sets = {
+      gerade: { label: '2x − 3y = 0', tex: 'U = \\{(x, y) : 2x - 3y = 0\\}', has: function (x, y) { return Math.abs(2 * x - 3 * y) < eps; },
+        sample: function () { var s = [-1, -0.5, 0.5, 1][Math.floor(Math.random() * 4)]; return [3 * s, 2 * s]; }, fail: null,
+        note: 'Gerade durch den Ursprung – Blatt 6, Aufgabe 2 (a).' },
+      versch: { label: 'y = x + 1', tex: 'U = \\{(x, y) : y = x + 1\\}', has: function (x, y) { return Math.abs(y - x - 1) < eps; },
+        sample: function () { var x = r1(R(-3, 2)); return [x, x + 1]; }, fail: { k: 'U1' },
+        note: 'Eine verschobene Gerade ist ein affiner Unterraum (Definition 6.6), aber kein UVR.' },
+      achsen: { label: 'xy = 0', tex: 'U = \\{(x, y) : xy = 0\\}', has: function (x, y) { return Math.abs(x * y) < eps; },
+        sample: function () { var t = r1(R(-3, 3)) || 1; return Math.random() < .5 ? [t, 0] : [0, t]; }, fail: { k: 'U2', u: [2, 0], w: [0, 2] },
+        note: 'Die Vereinigung zweier UVR ist im Allgemeinen kein UVR.' },
+      halb: { label: 'x ≥ 0', tex: 'U = \\{(x, y) : x \\ge 0\\}', has: function (x) { return x >= -eps; },
+        sample: function () { return [r1(R(0, 2.5)), r1(R(-2.5, 2.5))]; }, fail: { k: 'U3', u: [2, 1], l: -1 },
+        note: 'Addieren geht, aber mit λ = −1 fällt man aus der Halbebene.' },
+      quadrant: { label: 'x, y ≥ 0', tex: 'U = \\{(x, y) : x \\ge 0,\\ y \\ge 0\\}', has: function (x, y) { return x >= -eps && y >= -eps; },
+        sample: function () { return [r1(R(0, 2)), r1(R(0, 2))]; }, fail: { k: 'U3', u: [1.5, 1], l: -1 },
+        note: 'Ein „Kegel“: abgeschlossen unter + und unter λ ≥ 0, aber nicht unter negativen Skalaren.' },
+      parabel: { label: 'y = x²/4', tex: 'U = \\{(x, y) : y = \\tfrac14 x^2\\}', has: function (x, y) { return Math.abs(y - x * x / 4) < eps; },
+        sample: function () { var x = r1(R(-3, 3)); return [x, x * x / 4]; }, fail: { k: 'U2', u: [2, 1], w: [-2, 1] },
+        note: 'Gekrümmte Mengen sind nie UVR – ein UVR des ℝ² ist {0}, eine Gerade durch 0 oder ganz ℝ².' },
+      gitter: { label: 'ℤ²', tex: 'U = \\mathbb{Z}^2', has: function (x, y) { return Math.abs(x - Math.round(x)) < eps && Math.abs(y - Math.round(y)) < eps; },
+        sample: function () { return [Math.round(R(-2, 2)), Math.round(R(-2, 2))]; }, fail: { k: 'U3', u: [1, 0], l: 0.5 },
+        note: 'ℤ² ist eine Gruppe unter +, aber Skalare aus ℝ führen hinaus. Über dem „Körper“ ℤ gäbe es kein Problem – ℤ ist aber kein Körper.' },
+      null: { label: '{0}', tex: 'U = \\{0\\}', has: function (x, y) { return Math.abs(x) < eps && Math.abs(y) < eps; },
+        sample: function () { return [0, 0]; }, fail: null, note: 'Der kleinste UVR. Er enthält nur den Nullvektor.' },
+      ebene: { label: 'ℝ²', tex: 'U = \\mathbb{R}^2', has: function () { return true; },
+        sample: function () { return [r1(R(-2, 2)), r1(R(-2, 2))]; }, fail: null, note: 'Der ganze Raum ist immer ein UVR von sich selbst.' }
+    };
+    host.innerHTML =
+      '<div class="ex-grid">' +
+      '<svg class="ex-svg" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Koordinatenebene mit der gewählten Teilmenge U und Test-Vektoren"></svg>' +
+      '<div class="ex-panel">' +
+      '<div class="ex-presets">' + Object.keys(sets).map(function (k) { return '<button type="button" data-uv="' + k + '">' + sets[k].label + '</button>'; }).join('') + '</div>' +
+      '<dl class="ex-read"><dt>(U1) 0 ∈ U</dt><dd data-r="u1"></dd><dt>(U2) u + w ∈ U</dt><dd data-r="u2"></dd><dt>(U3) λu ∈ U</dt><dd data-r="u3"></dd></dl>' +
+      '<p class="ex-hint" data-r="hint"></p>' +
+      '<div class="ex-presets"><button type="button" data-probe>Zufallsprobe ziehen</button></div>' +
+      '<p class="uv-probe" data-r="probe"></p>' +
+      '</div></div>';
+    var svg = host.querySelector('svg'), reads = {}, active = 'gerade', probe = null;
+    host.querySelectorAll('[data-r]').forEach(function (r) { reads[r.getAttribute('data-r')] = r; });
+    function ln(p, q, cls) { return '<line class="' + cls + '" x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '"/>'; }
+    function arrow(v, cls, lbl) {
+      var p = P(0, 0), q = P(v[0], v[1]), dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy);
+      if (n < 1) return '<circle class="' + cls + '-head" cx="' + q[0] + '" cy="' + q[1] + '" r="4"/>';
+      var ux = dx / n, uy = dy / n, hx = q[0] - ux * 10, hy = q[1] - uy * 10;
+      return ln(p, q, cls) + '<polygon class="' + cls + '-head" points="' + q[0].toFixed(1) + ',' + q[1].toFixed(1) + ' ' + (hx - uy * 4.5).toFixed(1) + ',' + (hy + ux * 4.5).toFixed(1) + ' ' + (hx + uy * 4.5).toFixed(1) + ',' + (hy - ux * 4.5).toFixed(1) + '"/>' +
+        (lbl ? '<text class="ex-lbl" x="' + (q[0] + 6).toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + lbl + '</text>' : '');
+    }
+    function region(k) {
+      var s = '', A = function (x, y) { return P(x, y).map(function (t) { return t.toFixed(1); }).join(','); };
+      if (k === 'gerade') s = ln(P(-4.5, -3), P(4.5, 3), 'uv-set');
+      if (k === 'versch') s = ln(P(-5, -4), P(3.5, 4.5), 'uv-set');
+      if (k === 'achsen') s = ln(P(-4.5, 0), P(4.5, 0), 'uv-set') + ln(P(0, -4.5), P(0, 4.5), 'uv-set');
+      if (k === 'halb') s = '<polygon class="uv-area" points="' + A(0, -4.5) + ' ' + A(4.5, -4.5) + ' ' + A(4.5, 4.5) + ' ' + A(0, 4.5) + '"/>' + ln(P(0, -4.5), P(0, 4.5), 'uv-set');
+      if (k === 'quadrant') s = '<polygon class="uv-area" points="' + A(0, 0) + ' ' + A(4.5, 0) + ' ' + A(4.5, 4.5) + ' ' + A(0, 4.5) + '"/>' + ln(P(0, 0), P(4.5, 0), 'uv-set') + ln(P(0, 0), P(0, 4.5), 'uv-set');
+      if (k === 'parabel') { var pts = []; for (var x = -4.2; x <= 4.21; x += 0.1) pts.push(A(x, x * x / 4)); s = '<polyline class="uv-set" fill="none" points="' + pts.join(' ') + '"/>'; }
+      if (k === 'gitter') for (var i = -4; i <= 4; i++) for (var j = -4; j <= 4; j++) { var q = P(i, j); s += '<circle class="uv-dot" cx="' + q[0] + '" cy="' + q[1] + '" r="2.6"/>'; }
+      if (k === 'null') { var o = P(0, 0); s = '<circle class="uv-dot" cx="' + o[0] + '" cy="' + o[1] + '" r="5"/>'; }
+      if (k === 'ebene') s = '<rect class="uv-area" x="0" y="0" width="' + W + '" height="' + W + '"/>';
+      return s;
+    }
+    var ok = function (t) { return '<span class="rel-ok">✓ ja</span>' + (t ? ' <span class="rel-why">' + t + '</span>' : ''); };
+    var no = function (t) { return '<span class="rel-no">✗ nein</span> <span class="rel-why">' + t + '</span>'; };
+    function draw() {
+      var S = sets[active], s = '';
+      for (var i = -4; i <= 4; i++) { s += ln(P(i, -4.5), P(i, 4.5), i === 0 ? 'ex-axis' : 'ex-line') + ln(P(-4.5, i), P(4.5, i), i === 0 ? 'ex-axis' : 'ex-line'); }
+      s += region(active);
+      var f = S.fail, show = probe || (f && f.k !== 'U1' ? f : null);
+      if (show) {
+        if (show.u) s += arrow(show.u, 'uv-v', 'u');
+        if (show.w) {
+          var sum = [show.u[0] + show.w[0], show.u[1] + show.w[1]];
+          s += arrow(show.w, 'uv-v', 'w') + arrow(sum, S.has(sum[0], sum[1]) ? 'uv-good' : 'uv-bad', 'u + w');
+        }
+        if (show.l !== undefined) { var lu = [show.l * show.u[0], show.l * show.u[1]]; s += arrow(lu, S.has(lu[0], lu[1]) ? 'uv-good' : 'uv-bad', n2(show.l) + 'u'); }
+      }
+      if (f && f.k === 'U1') { var o = P(0, 0); s += '<circle class="uv-miss" cx="' + o[0] + '" cy="' + o[1] + '" r="7"/>'; }
+      svg.innerHTML = s;
+      var k = f ? f.k : null;
+      reads.u1.innerHTML = k === 'U1' ? no('(0, 0) erfüllt die Bedingung nicht') : ok();
+      if (k === 'U1') { reads.u2.innerHTML = '<span class="rel-why">muss man nicht mehr prüfen</span>'; reads.u3.innerHTML = '<span class="rel-why">muss man nicht mehr prüfen</span>'; }
+      else {
+        var su = f && f.w ? [f.u[0] + f.w[0], f.u[1] + f.w[1]] : null, lu2 = f && f.l !== undefined ? [f.l * f.u[0], f.l * f.u[1]] : null;
+        reads.u2.innerHTML = k === 'U2' ? no('u = ' + vec(f.u) + ', w = ' + vec(f.w) + ' liegen in U, u + w = ' + vec(su) + ' nicht') : ok(active === 'halb' || active === 'quadrant' || active === 'gitter' ? 'Summen bleiben drin' : '');
+        reads.u3.innerHTML = k === 'U3' ? no('u = ' + vec(f.u) + ' liegt in U, ' + n2(f.l) + '·u = ' + vec(lu2) + ' nicht') : (k === 'U2' ? '<span class="rel-why">ein Fehler reicht schon</span>' : ok());
+      }
+      reads.hint.innerHTML = (f ? '<strong>Kein UVR.</strong> ' : '<strong>Ein UVR.</strong> ') + S.note;
+      host.querySelectorAll('[data-uv]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-uv') === active); });
+      if (!probe) reads.probe.textContent = 'Eine Zufallsprobe zieht zwei Vektoren u, w aus U und einen Skalar λ. Gelb: Ergebnis liegt in U, rot: nicht.';
+    }
+    host.querySelector('[data-probe]').addEventListener('click', function () {
+      var S = sets[active], a = S.sample(), b = S.sample(), l = [-1.5, -1, -0.5, 0.5, 1.5, 2][Math.floor(Math.random() * 6)];
+      probe = { u: a, w: b, l: l };
+      var sum = [a[0] + b[0], a[1] + b[1]], lu = [l * a[0], l * a[1]], okS = S.has(sum[0], sum[1]), okL = S.has(lu[0], lu[1]);
+      draw();
+      reads.probe.innerHTML = 'u = ' + vec(a) + ', w = ' + vec(b) + ', λ = ' + n2(l) + ': u + w ' + (okS ? '∈' : '∉') + ' U, λu ' + (okL ? '∈' : '∉') + ' U. ' +
+        (okS && okL && S.fail ? '<span class="rel-why">Diese Probe hat den Fehler nicht gefunden – Proben beweisen nichts, ein Gegenbeispiel widerlegt.</span>' : '');
+    });
+    host.querySelectorAll('[data-uv]').forEach(function (b) { b.addEventListener('click', function () { active = b.getAttribute('data-uv'); probe = null; draw(); }); });
+    draw();
+  }
+
   document.querySelectorAll('[data-explorable]').forEach(function (host) {
     var kind = host.getAttribute('data-explorable');
+    if (kind === 'uvr') uvrExplorable(host);
     if (kind === 'verkn') verknExplorable(host);
     if (kind === 'dyadic') dyadicExplorable(host);
     if (kind === 'lagrange') lagrangeExplorable(host);
@@ -1451,6 +1561,32 @@
         var c = A[i][0] * B[0][k] + A[i][1] * B[1][k], tex = function (M) { return '\\begin{pmatrix} ' + M[0][0] + ' & ' + M[0][1] + ' \\\\ ' + M[1][0] + ' & ' + M[1][1] + ' \\end{pmatrix}'; };
         return { q: 'Sei \\(A = ' + tex(A) + '\\) und \\(B = ' + tex(B) + '\\). Wie lautet der Eintrag \\(c_{' + (i + 1) + (k + 1) + '}\\) von \\(C = AB\\)?', num: c,
           why: 'Zeile ' + (i + 1) + ' von \\(A\\) mal Spalte ' + (k + 1) + ' von \\(B\\): \\(' + A[i][0] + ' \\cdot ' + (B[0][k] < 0 ? '(' + B[0][k] + ')' : B[0][k]) + ' + ' + (A[i][1] < 0 ? '(' + A[i][1] + ')' : A[i][1]) + ' \\cdot ' + (B[1][k] < 0 ? '(' + B[1][k] + ')' : B[1][k]) + ' = ' + c + '\\).' };
+      } },
+      { id: 'uvr', label: 'UVR oder nicht?', make: function () {
+        var nz = function () { var v = 0; while (!v) v = rnd(-4, 4); return v; };
+        var t = rnd(0, 3), a = nz(), b = nz(), cst = Math.random() < .5 ? 0 : nz();
+        var lin = function (x, y) { return a + 'x ' + (b < 0 ? '- ' + (-b) : '+ ' + b) + 'y'; };
+        if (t === 0) return { q: 'Ist \\(U = \\{(x, y) \\in \\mathbb{R}^2 : ' + lin() + ' = ' + cst + '\\}\\) ein Untervektorraum des \\(\\mathbb{R}^2\\)?', choices: ['ja', 'nein'], answer: cst === 0 ? 'ja' : 'nein',
+          why: cst === 0 ? 'Eine Gerade durch den Ursprung: \\(0\\) erfüllt die Gleichung, und Summen und Vielfache von Lösungen sind wieder Lösungen (die Gleichung ist linear, rechts steht \\(0\\)).' : '\\((0, 0)\\) erfüllt die Gleichung nicht, denn \\(0 \\neq ' + cst + '\\). (U1) ist verletzt – \\(U\\) ist eine verschobene Gerade, ein affiner Unterraum.' };
+        if (t === 1) return { q: 'Ist \\(U = \\{(x, y) \\in \\mathbb{R}^2 : x \\cdot y = 0\\}\\) ein Untervektorraum?', choices: ['ja', 'nein'], answer: 'nein',
+          why: '\\((1, 0)\\) und \\((0, 1)\\) liegen in \\(U\\), ihre Summe \\((1, 1)\\) nicht: (U2) ist verletzt. Die Null liegt drin, Vielfache auch – ein Fehler reicht.' };
+        if (t === 2) { var s = pick([['x \\ge 0', 'nein', '\\((1, 0) \\in U\\), aber \\(-1 \\cdot (1, 0) = (-1, 0) \\notin U\\): (U3) ist verletzt.'], ['x = ' + Math.abs(a) + 'y', 'ja', 'Eine Gerade durch den Ursprung – alle drei Bedingungen gelten.'], ['y = x^2', 'nein', '\\((1, 1) \\in U\\), aber \\(2 \\cdot (1, 1) = (2, 2)\\) nicht, denn \\(2 \\neq 4\\): (U3) ist verletzt.'], ['x, y \\in \\mathbb{Z}', 'nein', '\\((1, 0) \\in U\\), aber \\(\\tfrac12 (1, 0) \\notin U\\): (U3) ist verletzt.']]);
+          return { q: 'Ist \\(U = \\{(x, y) \\in \\mathbb{R}^2 : ' + s[0] + '\\}\\) ein Untervektorraum?', choices: ['ja', 'nein'], answer: s[1], why: s[2] }; }
+        var z = Math.random() < .5 ? 0 : nz();
+        return { q: 'Ist \\(U = \\{(x, y, z) \\in \\mathbb{R}^3 : x ' + (a < 0 ? '- ' + (-a) : '+ ' + a) + 'y ' + (b < 0 ? '- ' + (-b) : '+ ' + b) + 'z = ' + z + '\\}\\) ein Untervektorraum des \\(\\mathbb{R}^3\\)?', choices: ['ja', 'nein'], answer: z === 0 ? 'ja' : 'nein',
+          why: z === 0 ? 'Eine Ebene durch den Ursprung (homogene lineare Gleichung) – Kern einer linearen Abbildung, also UVR.' : 'Der Nullvektor erfüllt die Gleichung nicht (\\(0 \\neq ' + z + '\\)) – wie Blatt 6, Aufgabe 2 (b).' };
+      } },
+      { id: 'lin', label: 'Linear?', make: function () {
+        var a = rnd(-3, 3) || 2, b = rnd(1, 4), F = [
+          ['(' + a + 'x + ' + b + 'y,\\ x)', true, 'Jede Komponente ist eine Linearkombination von \\(x\\) und \\(y\\) ohne Konstante – das ist ein Matrix-Vektor-Produkt, also linear (Proposition 6.11).'],
+          ['(y,\\ x)', true, 'Vertauschen der Koordinaten ist die Matrix \\(\\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix}\\), also linear – eine Spiegelung.'],
+          ['(x + ' + b + ',\\ y)', false, '\\(f(0, 0) = (' + b + ', 0) \\neq (0, 0)\\). Eine lineare Abbildung bildet \\(0\\) auf \\(0\\) ab (Lemma 6.9). Das ist eine Verschiebung, also nur affin-linear.'],
+          ['(x^2,\\ y)', false, '\\(f(2, 0) = (4, 0)\\), aber \\(2 f(1, 0) = (2, 0)\\). Quadrate zerstören die Verträglichkeit mit Vielfachen.'],
+          ['(xy,\\ 0)', false, '\\(f(1, 1) = (1, 0)\\), aber \\(f(2, 2) = (4, 0) \\neq 2 f(1, 1)\\).'],
+          ['(0,\\ 0)', true, 'Die Nullabbildung ist linear – sie ist der Nullvektor in \\(\\operatorname{Hom}(\\mathbb{R}^2, \\mathbb{R}^2)\\).'],
+          ['(|x|,\\ y)', false, '\\(f(-1, 0) = (1, 0)\\), aber \\(-f(1, 0) = (-1, 0)\\).']];
+        var f = pick(F);
+        return { q: 'Ist \\(f\\colon \\mathbb{R}^2 \\to \\mathbb{R}^2\\), \\(f(x, y) = ' + f[0] + '\\) linear?', choices: ['ja', 'nein'], answer: f[1] ? 'ja' : 'nein', why: f[2] };
       } }
     ],
     a3: [
