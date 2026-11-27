@@ -1106,3 +1106,11 @@ body{transition:background-color .3s ease,color .3s ease}
 .uv-bad{stroke:var(--warn);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:5 4}.uv-bad-head{fill:var(--warn)}
 .uv-miss{fill:none;stroke:var(--warn);stroke-width:2}
 .uv-probe{margin-top:.2rem;font-size:.84rem;line-height:1.6;color:var(--ink-soft)}
+
+/* Boxköpfe auf schmalen Bildschirmen: Art und Plus oben, Titel darunter in voller Breite */
+.box-title{min-width:0;overflow-wrap:break-word}
+@media (max-width:560px){
+  .box summary{flex-wrap:wrap;row-gap:.35rem;padding:.8rem .9rem}
+  .box summary::after{order:2}
+  .box-title{order:3;flex:1 1 100%}
+}
