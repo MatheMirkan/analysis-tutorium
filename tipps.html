@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tipps, Beweisen & FAQ · Mathematik-Tutorium – Mirkan Deniz Günkaya</title>
+  <meta name="description" content="Tipps für das Mathematikstudium, Grundprinzipien des Beweisens und häufige Fragen zum Tutorium von Mirkan Deniz Günkaya an der LMU München." />
+  <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="Mirkan Deniz Günkaya" />
+  <link rel="canonical" href="https://www.mirkan-analysis.de/tipps" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mathematik-Tutorium · Mirkan Deniz Günkaya" />
+  <meta property="og:title" content="Tipps, Beweisen & FAQ · Mathematik-Tutorium – Mirkan Deniz Günkaya" />
+  <meta property="og:description" content="Tipps für das Mathematikstudium, Grundprinzipien des Beweisens und häufige Fragen zum Tutorium von Mirkan Deniz Günkaya an der LMU München." />
+  <meta property="og:url" content="https://www.mirkan-analysis.de/tipps" />
+  <meta property="og:image" content="https://www.mirkan-analysis.de/assets/img/og.jpg" />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-normal-latin-74db058f.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-normal-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body id="top">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Mirkan Deniz Günkaya – Startseite">
+        <img class="brand-mark" src="/assets/img/logo-512.png" width="34" height="34" alt="" aria-hidden="true" />
+        <span class="brand-text">
+          <span class="brand-name">Mirkan Deniz Günkaya</span>
+          <span class="brand-sub">Mathematik-Tutorium</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
+        <a href="/">Startseite</a>
+        <span class="nav-group" aria-hidden="true">WiSe 26/27</span>
+        <a href="/analysis-3">Analysis III</a>
+        <a href="/lineare-algebra-1">Lineare Algebra I</a>
+        <span class="nav-group is-archive" aria-hidden="true">Archiv</span>
+        <a href="/analysis-1" class="is-archive">Analysis I</a>
+        <a href="/analysis-2" class="is-archive">Analysis II</a>
+        <a href="/tipps" aria-current="page">Tipps</a>
+        <a class="cta" href="https://mirkandeniz.de/kontakt">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dunkles Design einschalten" title="Hell / Dunkel"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="phero">
+      <div class="wrap">
+        <p class="eyebrow">Tipps · Beweisen · Häufige Fragen</p>
+        <h1 class="phero-title">Lernen, Beweisen<br /><em>&amp; Fragen.</em></h1>
+        <p class="phero-lead">Persönliche Hinweise zum Mathematikstudium, Grundprinzipien des Beweisens und Antworten auf die Fragen, die im Tutorium am häufigsten kommen.</p>
+        <nav class="quicknav" aria-label="Abschnitte">
+          <a href="#tipps">Tipps für das Studium</a>
+          <a href="#beweise">Hinweise zum Beweisen</a>
+          <a href="#faq">Häufige Fragen</a>
+        </nav>
+      </div>
+    </section>
+
+    <section id="tipps" class="sec">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Studium · Arbeitsweise · Haltung</p>
+          <h2 class="sec-title">Tipps für dein Mathematikstudium</h2>
+          <div class="sec-accent" aria-hidden="true"></div>
+          <p class="sec-intro">Mathematik an der Universität ist nicht nur ein Fach, sondern auch eine Denkweise. Die folgenden Hinweise sollen dir helfen, typische Schwierigkeiten realistischer einzuordnen, deinen Arbeitsstil bewusster zu entwickeln und langfristig stabiler zu lernen.</p>
+        </header>
+        <div class="panel reveal">
+          <p class="panel-lead">Das Mathematikstudium gehört für viele zu den anspruchsvolleren Studiengängen, nicht nur wegen seiner inhaltlichen Tiefe, sondern auch wegen der Art des Denkens, die es verlangt. Vieles ist abstrakter, präziser und begrifflich strenger als in der Schule. Gerade deshalb ist es wichtig, sich nicht nur auf einzelne Klausuren oder Aufgaben zu konzentrieren, sondern eine vernünftige mathematische Arbeitsweise zu entwickeln. Wer lernt, geduldig mit Definitionen zu arbeiten, Unsicherheit auszuhalten und Gedanken sauber zu formulieren, gewinnt mit der Zeit eine Sicherheit, die weit über das Bestehen einzelner Prüfungen hinausgeht.</p>
+        </div>
+        <div class="tips">
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">01</div>
+            <h3>Bleib kontinuierlich am Stoff</h3>
+            <p>Mathematik ist stark aufeinander aufgebaut. Wenn Grundlagen nicht sitzen, entstehen später schnell Verständnislücken, die immer größer werden. Regelmäßiges Mitdenken, Nacharbeiten und Wiederholen ist daher fast immer wirksamer als hektisches Lernen kurz vor einer Klausur.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">02</div>
+            <h3>Verstehe Definitionen wirklich</h3>
+            <p>Viele Probleme entstehen nicht an den großen Sätzen, sondern an unscharf verstandenen Begriffen. Wer Definitionen präzise kennt und inhaltlich wirklich durchdringt, erkennt Aufgabenstrukturen oft viel schneller und argumentiert wesentlich sicherer.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">03</div>
+            <h3>Rechne nicht nur nach, sondern denke selbst</h3>
+            <p>Es ist hilfreich, Musterlösungen anzuschauen, aber echtes Verständnis entsteht meist erst dann, wenn du selbst formulieren, begründen und strukturieren musst. Ein eigener unvollkommener Ansatz ist oft didaktisch wertvoller als ein bloß passiv gelesener perfekter Lösungsweg.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">04</div>
+            <h3>Verwirrung ist normal</h3>
+            <p>Gerade am Anfang wirkt Universitätsmathematik oft ungewohnt und fremd. Das bedeutet nicht, dass man ungeeignet ist. Es bedeutet nur, dass man gerade eine neue Denk- und Sprachform lernt. Geduld ist deshalb keine Nebenbedingung, sondern ein zentraler Teil des Lernprozesses.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">05</div>
+            <h3>Nutze Übungen als echtes Training</h3>
+            <p>Die Übungsblätter sind nicht bloß Begleitmaterial. Dort zeigt sich, ob du Begriffe anwenden, Aussagen richtig lesen und mathematische Gedanken sinnvoll strukturieren kannst. Wer nur Vorlesung hört, aber kaum selbst arbeitet, verpasst oft den eigentlichen Lernprozess.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">06</div>
+            <h3>Schreib sauber und bewusst</h3>
+            <p>Gute mathematische Notation ist kein Dekor, sondern Teil des Denkens. Eine klare Struktur, saubere Symbole und logisch getrennte Schritte helfen nicht nur anderen, sondern vor allem dir selbst dabei, präziser und kontrollierter zu argumentieren.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">07</div>
+            <h3>Sprich mathematische Gedanken laut aus</h3>
+            <p>Wer versucht, einen Satz oder Beweis verständlich zu erklären, merkt sehr schnell, welche Stellen noch unklar sind. Lautes Erklären ist deshalb ein einfaches, aber starkes Werkzeug, um Scheinsicherheit von echtem Verständnis zu unterscheiden.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">08</div>
+            <h3>Arbeite mit Beispielen und Gegenbeispielen</h3>
+            <p>Ein guter Zugang zu abstrakten Begriffen entsteht oft dadurch, dass man sich fragt: Was ist ein typisches Beispiel? Was wäre ein Randfall? Was ist ein Gegenbeispiel? Gerade dadurch gewinnt eine Definition Kontur und Bedeutung.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">09</div>
+            <h3>Austausch hilft – eigenes Denken bleibt Pflicht</h3>
+            <p>Lerngruppen, Tutorien und Gespräche mit anderen sind wertvoll. Trotzdem darf Mathematik nicht nur gemeinsam konsumiert werden. Du musst lernen, Gedanken auch allein zu entwickeln und ohne sofortige Hilfe durch schwierige Stellen zu gehen.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">10</div>
+            <h3>Frust gehört zum mathematischen Arbeiten dazu</h3>
+            <p>Nicht jeder Gedanke führt sofort ans Ziel. Sackgassen, Korrekturen und wiederholtes Neuansetzen sind normal. Gerade in diesen Phasen wächst oft das eigentliche Verständnis. Mathematik ist selten ein gerader Weg, sondern meist ein Prozess schrittweiser Klärung.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">11</div>
+            <h3>Plane realistisch statt perfekt</h3>
+            <p>Zu ambitionierte Lernpläne scheitern oft an der Realität. Besser ist ein ruhiger, konsistenter Rhythmus mit klaren Einheiten, Wiederholungen und echten Pausen. Ein tragfähiger Arbeitsstil ist langfristig stärker als kurzfristiger Perfektionismus.</p>
+          </article>
+          <article class="tip reveal">
+            <div class="tip-num" aria-hidden="true">12</div>
+            <h3>Lass dich nicht nur von Klausuren leiten</h3>
+            <p>Klausurvorbereitung ist wichtig, aber Mathematik besteht nicht nur aus Prüfungstaktik. Wer Inhalte wirklich durchdringt, profitiert langfristig viel stärker. Oft zahlt sich echtes Verständnis erst in späteren Semestern aus, wenn neue Themen auf alten Grundlagen aufbauen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="beweise" class="sec">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Präzision · Struktur · Argumentation</p>
+          <h2 class="sec-title">Hinweise zum Beweisen</h2>
+          <div class="sec-accent" aria-hidden="true"></div>
+          <p class="sec-intro">Ein mathematischer Beweis ist keine zufällige Sammlung von Formeln, sondern eine strukturierte, nachvollziehbare und logisch saubere Argumentation. Gerade am Anfang hilft es, sich einige Grundprinzipien immer wieder bewusst zu machen.</p>
+        </header>
+        <div class="panel reveal">
+          <p class="quote">„Was sich überhaupt sagen lässt, lässt sich klar sagen; und wovon man nicht reden kann, darüber muss man schweigen.“<span>— in Anlehnung an Ludwig Wittgenstein</span></p>
+          <p class="panel-lead">Viele Anfängerfehler beim Beweisen entstehen nicht aus mangelnder Intelligenz, sondern aus fehlender Erfahrung mit mathematischer Sprache. Ein guter Beweis lebt davon, dass das Ziel klar ist, die Voraussetzungen bewusst verwendet werden und jeder Übergang logisch nachvollziehbar bleibt. Man muss nicht sofort elegant schreiben können, aber man sollte früh lernen, unsaubere Argumente von tragfähigen Argumenten zu unterscheiden.</p>
+          <ul class="plist">
+            <li><strong>Formuliere in mathematisch vollständigen Sätzen.</strong> Formeln allein genügen meist nicht. Ein Beweis besteht aus Sprache und Symbolik. Es sollte immer klar sein, was gezeigt wird, warum ein Schritt zulässig ist und an welcher Stelle man sich gerade befindet.</li>
+            <li><strong>Kenne dein konkretes Beweisziel.</strong> Frage dich fortlaufend, was genau zu zeigen ist: eine Gleichheit, eine Inklusion, eine Stetigkeit, eine Existenz, eine Eindeutigkeit oder eine Abschätzung. Ohne klares Ziel wird die Argumentation schnell unsystematisch.</li>
+            <li><strong>Arbeite aktiv mit den Voraussetzungen.</strong> Sehr viele Beweise scheitern nicht an Kreativität, sondern daran, dass gegebene Annahmen gar nicht bewusst benutzt werden. Prüfe deshalb immer, welche Definitionen, Voraussetzungen oder bereits bekannten Aussagen dir zur Verfügung stehen.</li>
+            <li><strong>Nutze Definitionen vollständig und nicht nur gefühlt.</strong> Wer zeigen will, dass eine Funktion stetig oder eine Menge offen ist, muss die zugrunde liegende Definition exakt kennen und in ihrer logischen Struktur anwenden. Vage Vorstellungen reichen dafür selten aus.</li>
+            <li><strong>Trenne sauber zwischen Behauptung und bereits Bewiesenem.</strong> Schreibe keine Aussage so hin, als wäre sie schon gezeigt, obwohl genau das noch bewiesen werden muss. Gerade bei Äquivalenzen und Mengengleichheiten ist diese logische Sauberkeit zentral.</li>
+            <li><strong>Begründe Übergänge und nicht nur Rechnungen.</strong> Besonders in der Analysis werden oft Grenzübergänge, Abschätzungen oder Umformungen gemacht, ohne zu sagen, warum sie zulässig sind. Gute Lösungen nennen die verwendete Idee, Eigenschaft oder Aussage.</li>
+            <li><strong>Wähle eine Beweismethode, die zur Aussage passt.</strong> Manche Aussagen beweist man direkt, andere per Widerspruch, über Kontraposition, Induktion oder durch Zerlegung in Einzelschritte. Die Struktur der Aussage gibt oft Hinweise auf die passende Methode.</li>
+            <li><strong>Beispiele helfen beim Denken, ersetzen aber keinen Beweis.</strong> Ein Beispiel kann eine Vermutung plausibel machen oder die richtige Idee liefern. Es beweist aber keine allgemeine Aussage.</li>
+            <li><strong>Achte auf Quantoren und Reihenfolge.</strong> Wörter wie „für alle“, „es existiert“, „genau dann, wenn“ oder „mindestens“ sind mathematisch entscheidend. Kleine Unsauberkeiten an dieser Stelle können die gesamte Aussage verändern.</li>
+            <li><strong>Beende den Beweis bewusst.</strong> Ein sauberer Abschluss wie „Damit ist die Behauptung gezeigt“ rundet nicht nur formal ab, sondern macht auch deutlich, dass das Beweisziel tatsächlich erreicht wurde.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="sec">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Tutorium · Organisation · Material</p>
+          <h2 class="sec-title">Häufige Fragen</h2>
+          <div class="sec-accent" aria-hidden="true"></div>
+        </header>
+        <div class="faq reveal">
+          <details class="faq-item">
+            <summary>Wann und wo ist das Tutorium?</summary>
+            <p>Analysis III: freitags 10–12 Uhr, Lineare Algebra I: donnerstags 14–16 Uhr – beide im Mathematischen Institut, Raum B041. Kurzfristige Änderungen stehen auf der jeweiligen Kursseite.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Muss ich mich für das Tutorium anmelden?</summary>
+            <p>Die Einteilung in Übungs- und Tutoriumsgruppen läuft über die Vorlesung. Maßgeblich sind die Ankündigungen im Moodle-Kurs bzw. auf der Seite der Vorlesung – nicht diese Webseite.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kann ich kommen, wenn ich in einer anderen Gruppe bin?</summary>
+            <p>Schreib mir vorher kurz eine E-Mail. Wenn der Raum es zulässt, bist du gern willkommen – die Studierenden der eigenen Gruppe haben aber Vorrang.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wie bereite ich mich sinnvoll vor?</summary>
+            <p>Lies das Blatt vorher einmal durch und versuche, jede Aufgabe zu beginnen – auch wenn du nicht weit kommst. Notiere dir, <em>wo</em> du hängst, und schlage die passenden Definitionen im Skript nach. Mit einer konkreten Frage holst du aus dem Tutorium am meisten heraus.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wo finde ich Tafelbilder und Erklärungen?</summary>
+            <p>Auf den Seiten <a href="/analysis-3">Analysis III</a> und <a href="/lineare-algebra-1">Lineare Algebra I</a> unter „Tutoriumsunterlagen“, Woche für Woche. Ausführliche Erklärungen zu einem Blatt erscheinen erst nach der Besprechung bzw. nach der Abgabefrist.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Wo finde ich Altklausuren?</summary>
+            <p>In der passwortgeschützten <a href="https://gaf.fs.lmu.de/klausuren" target="_blank" rel="noopener noreferrer">Klausurensammlung der Fachschaft (GAF)</a> – mit deiner LMU-Kennung. Hier werden aus Datenschutzgründen keine Altklausuren veröffentlicht.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Sind die Materialien hier offiziell?</summary>
+            <p>Nein. Alles auf dieser Seite ist ein freiwilliges Zusatzangebot von mir als Tutor. Verbindlich sind die Vorlesung, das Skript und die Ankündigungen der Dozentinnen und Dozenten.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Speichert die Seite etwas über mich?</summary>
+            <p>Nein, es gibt kein Konto und kein Tracking. Dein Lernfortschritt bleibt nur in deinem Browser. Alle Details stehen im <a href="/datenschutz">Datenschutz</a>.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Ich habe einen Fehler gefunden – was tun?</summary>
+            <p>Schreib mir eine kurze E-Mail an <a href="mailto:M.Guenkaya@campus.lmu.de">M.Guenkaya@campus.lmu.de</a>, am besten mit Seite, Kapitel oder Blatt und Aufgabe. Im Übungsbereich gibt es dafür unter jeder Auswertung einen Link.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-min">
+      <div class="footer-rule" aria-hidden="true"></div>
+      <img class="footer-mark" src="/assets/img/logo-512.png" width="30" height="30" alt="" aria-hidden="true" />
+      <p class="footer-name"><a href="/">Mirkan Deniz Günkaya</a></p>
+      <p class="footer-sub">Mathematik-Tutorium · LMU München</p>
+      <nav class="footer-links" aria-label="Fußzeile">
+        <a href="/">Startseite</a>
+        <a href="/tipps">Tipps &amp; Beweisen</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="https://mirkandeniz.de/kontakt">Kontakt</a>
+      </nav>
+      <span class="footer-qed" title="q.e.d.">∎</span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

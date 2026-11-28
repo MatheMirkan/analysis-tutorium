@@ -5,15 +5,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mirkan Deniz Günkaya · Mathematik-Tutorium</title>
-  <meta name="description" content="Persönliches Mathematik-Tutorium an der LMU München: Analysis I, II und III sowie Lineare Algebra I für Informatiker – klare Erklärungen, Tafelbilder und sorgfältig geordnete Materialien an einem Ort." />
-  <meta name="theme-color" content="#f7f5f1" />
+  <meta name="description" content="Mathematik-Tutorium an der LMU München: Analysis III und Lineare Algebra I mit Lernpfad und Übungsbereich, dazu das Archiv zu Analysis I und II." />
+  <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
   <meta name="author" content="Mirkan Deniz Günkaya" />
   <link rel="canonical" href="https://www.mirkan-analysis.de/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Mathematik-Tutorium · Mirkan Deniz Günkaya" />
   <meta property="og:title" content="Mirkan Deniz Günkaya · Mathematik-Tutorium" />
-  <meta property="og:description" content="Persönliches Mathematik-Tutorium an der LMU München: Analysis I, II und III sowie Lineare Algebra I für Informatiker – klare Erklärungen, Tafelbilder und sorgfältig geordnete Materialien an einem Ort." />
+  <meta property="og:description" content="Mathematik-Tutorium an der LMU München: Analysis III und Lineare Algebra I mit Lernpfad und Übungsbereich, dazu das Archiv zu Analysis I und II." />
   <meta property="og:url" content="https://www.mirkan-analysis.de/" />
   <meta property="og:image" content="https://www.mirkan-analysis.de/assets/img/og.jpg" />
   <meta property="og:locale" content="de_DE" />
@@ -22,13 +23,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
 
   <link rel="preload" href="/assets/fonts/cormorant-garamond-normal-latin-74db058f.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/inter-normal-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/css/fonts.css" />
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
-
 <body id="top">
   <a class="skip" href="#main">Zum Inhalt springen</a>
   <!-- ===== Intro-Overlay (nur Startseite) ===== -->
@@ -40,10 +41,9 @@
     <div class="hint">Klicken oder scrollen zum Überspringen</div>
   </div>
   <!-- ===== /Intro-Overlay ===== -->
-
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="index.html" aria-label="Mirkan Deniz Günkaya – Startseite">
+      <a class="brand" href="/" aria-label="Mirkan Deniz Günkaya – Startseite">
         <img class="brand-mark" src="/assets/img/logo-512.png" width="34" height="34" alt="" aria-hidden="true" />
         <span class="brand-text">
           <span class="brand-name">Mirkan Deniz Günkaya</span>
@@ -51,19 +51,21 @@
         </span>
       </a>
       <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
-        <a href="index.html" aria-current="page">Startseite</a>
-        <a href="materialien.html">Analysis I</a>
-        <a href="materialien-2.html">Analysis II</a>
-        <a href="analysis-3.html">Analysis III</a>
-        <a href="lineare-algebra-1.html">Lineare Algebra I</a>
-        <a href="tipps_faq.html">Tipps &amp; Datenschutz</a>
+        <a href="/" aria-current="page">Startseite</a>
+        <span class="nav-group" aria-hidden="true">WiSe 26/27</span>
+        <a href="/analysis-3">Analysis III</a>
+        <a href="/lineare-algebra-1">Lineare Algebra I</a>
+        <span class="nav-group is-archive" aria-hidden="true">Archiv</span>
+        <a href="/analysis-1" class="is-archive">Analysis I</a>
+        <a href="/analysis-2" class="is-archive">Analysis II</a>
+        <a href="/tipps">Tipps</a>
         <a class="cta" href="https://mirkandeniz.de/kontakt">Kontakt</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dunkles Design einschalten" title="Hell / Dunkel"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
-        <span></span><span></span><span></span>
-      </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -75,25 +77,20 @@
         <div class="hero-copy reveal">
           <p class="eyebrow">Analysis · Lineare Algebra · Tutorium an der LMU</p>
           <h1 class="hero-title">Vom Schulstoff<br /><em>zum Beweis.</em></h1>
-          <p class="hero-lead">
-            Ein persönlicher Begleiter durch Analysis I bis III und Lineare Algebra I – mit klaren
-            Erklärungen, nachvollziehbaren Tafelbildern und sorgfältig geordneten Materialien an einem Ort.
-            Damit aus abstrakten Definitionen, Grenzwerten und Beweisen kein bloßes Auswendiglernen
-            wird, sondern Schritt für Schritt ein echtes, tragfähiges Verständnis entsteht.
-          </p>
+          <p class="hero-lead">Ein persönlicher Begleiter durch Analysis und Lineare Algebra – mit klaren Erklärungen, Tafelbildern und einem Übungsbereich zum Selbsttesten. Damit aus Definitionen und Beweisen echtes Verständnis wird.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#kurse">Zu den Veranstaltungen <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#ueben">Jetzt üben</a>
+            <a class="btn btn-primary" href="#aktuell">Zu den aktuellen Veranstaltungen <span class="arr" aria-hidden="true">→</span></a>
+            <a class="btn-text" href="#ueben">Direkt üben <span class="arr" aria-hidden="true">→</span></a>
           </div>
-          <p class="hero-meta">
-            <span>Analysis I</span><i aria-hidden="true">·</i><span>Analysis II</span><i aria-hidden="true">·</i><span>Analysis III</span><i aria-hidden="true">·</i><span>Lineare Algebra I</span>
-          </p>
         </div>
 
         <div class="hero-visual reveal">
           <figure>
             <div class="hero-frame">
-              <img src="/assets/img/tafel-hero-1400.jpg" srcset="/assets/img/tafel-hero-800.jpg 800w, /assets/img/tafel-hero-1400.jpg 1400w" sizes="(max-width: 980px) 90vw, 520px" width="1400" height="1400" fetchpriority="high" alt="Tafelbild aus dem Mathematik-Tutorium von Mirkan Deniz Günkaya" />
+              <picture>
+                <source type="image/webp" srcset="/assets/img/tafel-hero-800.webp 800w, /assets/img/tafel-hero-1400.webp 1400w" sizes="(max-width: 980px) 90vw, 520px" />
+                <img src="/assets/img/tafel-hero-1400.jpg" srcset="/assets/img/tafel-hero-800.jpg 800w, /assets/img/tafel-hero-1400.jpg 1400w" sizes="(max-width: 980px) 90vw, 520px" width="1400" height="1400" fetchpriority="high" decoding="async" alt="Tafelbild aus dem Mathematik-Tutorium von Mirkan Deniz Günkaya" />
+              </picture>
             </div>
           </figure>
         </div>
@@ -102,66 +99,56 @@
 
     <div class="rule"></div>
 
-    <!-- EXPLORE -->
-    <section class="sec" id="kurse">
+    <section class="sec" id="aktuell">
       <div class="wrap">
         <header class="sec-head reveal">
-          <p class="eyebrow">Überblick</p>
-          <h2 class="sec-title">Was du hier findest</h2>
-          <p class="sec-sub">Vier Veranstaltungen, ein Ort: Materialien, Tafelbilder und Hinweise aus meinen Tutorien – geordnet nach Semester, damit du strukturierter lernst und Zusammenhänge klarer siehst.</p>
+          <p class="eyebrow">Aktuelles Semester · WiSe 2026/27</p>
+          <h2 class="sec-title">Meine Tutorien in diesem Semester</h2>
+          <p class="sec-sub">Zu beiden Veranstaltungen gibt es einen Lernpfad Kapitel für Kapitel, die Tafelbilder jeder Woche und einen Übungsbereich mit Klausurmodus.</p>
           <div class="sec-accent" aria-hidden="true"></div>
         </header>
-
-        <div class="thread semester reveal">
-          <div class="thread-head">
-            <p class="eyebrow">Semesterfaden</p>
-            <p>Mein Weg als Tutor an der LMU – vom ersten Grenzwert bis zur Linearen Algebra.</p>
-          </div>
-          <svg class="thread-svg" viewBox="0 0 1000 70" aria-hidden="true">
-            <path class="path" pathLength="1" d="M166.7 42 C333.4 42 333.4 26 500 26 C666.6 26 666.6 44 833.3 44"/>
-            <circle class="node d1" cx="166.7" cy="42" r="9"/><circle class="node-core d1" cx="166.7" cy="42" r="3.5"/>
-            <circle class="node d3" cx="500" cy="26" r="9"/><circle class="node-core d3" cx="500" cy="26" r="3.5"/>
-            <circle class="node-ring d5" cx="833.3" cy="44" r="9"/>
-            <circle class="node d5" cx="833.3" cy="44" r="9"/><circle class="node-core d5" cx="833.3" cy="44" r="3.5"/>
-          </svg>
-          <div class="thread-labels" style="--n:3">
-            <span><b>Wintersemester 2025/26</b>Analysis I</span>
-            <span><b>Sommersemester 2026</b>Analysis II</span>
-            <span><b>Wintersemester 2026/27</b>Analysis III &amp; Lineare Algebra I</span>
-          </div>
-        </div>
-
-        <div class="grid4 courses">
-          <a class="tile reveal" href="materialien.html">
-            <span class="tile-tag">Wintersemester 2025/26</span>
-            <h3>Analysis I</h3>
-            <p>Tutoriumsblätter, Mini-Klausur, alte Skripte und über 40 Hilfsmaterialien – vom Zahlbegriff bis zur Differentialrechnung.</p>
-            <span class="tile-status is-live">Materialien online</span>
-            <span class="tile-go">Öffnen <span class="arr" aria-hidden="true">→</span></span>
-          </a>
-          <a class="tile reveal" href="materialien-2.html">
-            <span class="tile-tag">Sommersemester 2026</span>
-            <h3>Analysis II</h3>
-            <p>Tutoriumsblätter, Bonusaufgaben, Zusammenfassungen und Skripte – von der Integration bis zu den lokalen Extrema.</p>
-            <span class="tile-status is-live">Materialien online</span>
-            <span class="tile-go">Öffnen <span class="arr" aria-hidden="true">→</span></span>
-          </a>
-          <a class="tile reveal" href="analysis-3.html">
-            <span class="tile-tag">Wintersemester 2026/27</span>
+        <div class="grid2 courses">
+          <a class="tile tile-current reveal" href="/analysis-3">
+            <span class="tile-badge">Interaktiver Lernpfad &amp; Übungsbereich</span>
             <h3>Analysis III</h3>
-            <p>Kapitel 17 und 18: vom Fixpunktsatz über Lagrange bis zum Fortsetzungssatz von Carathéodory – mit Skizzen zum Anfassen und Wissens-Checks. Dazu Skripte, Übungen mit Lösungen und Hilfsmaterial.</p>
+            <p>Vom Fixpunktsatz über Lagrange bis zur Maßtheorie und zum Fortsetzungssatz von Carathéodory – mit Skizzen zum Anfassen und Wissens-Checks.</p>
             <span class="tile-when"><b>Tutorium</b> freitags, 10–12 Uhr<br>Mathematisches Institut, B041</span>
-            <span class="tile-status is-live">Materialien &amp; Übungen</span>
             <span class="tile-go">Öffnen <span class="arr" aria-hidden="true">→</span></span>
           </a>
-          <a class="tile reveal" href="lineare-algebra-1.html">
-            <span class="tile-tag">Wintersemester 2026/27</span>
+          <a class="tile tile-current reveal" href="/lineare-algebra-1">
+            <span class="tile-badge">Interaktiver Lernpfad &amp; Übungsbereich</span>
             <h3>Lineare Algebra I</h3>
-            <p>Für Informatikerinnen und Informatiker. Von Logik, Mengen, Relationen und Abbildungen über Gruppen, Körper und Matrizen bis zu Vektorräumen und linearen Abbildungen – jedes Kapitel mit Skizze zum Anfassen und Wissens-Check. Dazu Skript, Übungen mit Lösungen und eine Satz-Übersicht.</p>
+            <p>Für Informatikerinnen und Informatiker: von Logik und Mengen über Gruppen, Körper und Matrizen bis zu Vektorräumen und linearen Abbildungen.</p>
             <span class="tile-when"><b>Tutorium</b> donnerstags, 14–16 Uhr<br>Mathematisches Institut, B041</span>
-            <span class="tile-status is-live">Materialien &amp; Übungen</span>
             <span class="tile-go">Öffnen <span class="arr" aria-hidden="true">→</span></span>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec-tight" id="tutorium">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Über das Tutorium</p>
+          <h2 class="sec-title">Drei Prinzipien</h2>
+          <div class="sec-accent" aria-hidden="true"></div>
+        </header>
+        <div class="principles">
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">I</span>
+            <h3>Ideen statt Auswendiglernen</h3>
+            <p>Ein Beweis wird erst verständlich, wenn man sieht, wie man auf die entscheidende Idee kommt. Deshalb zerlegen wir Aufgaben in kleine Schritte und fragen bei jedem: Warum funktioniert das?</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">II</span>
+            <h3>Erst anschaulich, dann allgemein</h3>
+            <p>Bilder, Skizzen und niedrige Dimensionen machen eine Idee greifbar. Erst wenn sie im ℝ² sitzt, formulieren wir sie abstrakt – und dann sauber.</p>
+          </article>
+          <article class="principle reveal">
+            <span class="principle-no" aria-hidden="true">III</span>
+            <h3>Brücke von der Schule zur Uni</h3>
+            <p>Vom anschaulichen, fast schulischen Denken zum präzisen Niveau der Universität – mit Blick auf Anwendungen, damit Zusammenhänge klar werden.</p>
+          </article>
         </div>
 
         <div class="practice reveal" id="ueben">
@@ -178,23 +165,37 @@
             <p class="practice-note">Kostenlos, ohne Anmeldung. Dein Stand bleibt nur in deinem Browser.</p>
           </div>
           <div class="practice-go">
-            <a class="practice-btn" href="analysis-3.html#testen"><span class="practice-btn-tag">Wintersemester 2026/27</span><span class="practice-btn-name">Analysis III üben</span><span class="arr" aria-hidden="true">→</span></a>
-            <a class="practice-btn" href="lineare-algebra-1.html#testen"><span class="practice-btn-tag">Wintersemester 2026/27</span><span class="practice-btn-name">Lineare Algebra I üben</span><span class="arr" aria-hidden="true">→</span></a>
+            <a class="practice-btn" href="/analysis-3#testen"><span class="practice-btn-tag">Wintersemester 2026/27</span><span class="practice-btn-name">Analysis III üben</span><span class="arr" aria-hidden="true">→</span></a>
+            <a class="practice-btn" href="/lineare-algebra-1#testen"><span class="practice-btn-tag">Wintersemester 2026/27</span><span class="practice-btn-name">Lineare Algebra I üben</span><span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="grid4 more">
-          <a class="tile tile-quiet reveal" href="tipps_faq.html">
-            <span class="tile-tag">Hilfe</span>
-            <h3>Tipps &amp; Datenschutz</h3>
-            <p>Hinweise zum Lernen und Beweisen sowie Informationen zur Nutzung der Webseite und zum Datenschutz.</p>
-            <span class="tile-go">Öffnen <span class="arr" aria-hidden="true">→</span></span>
+    <div class="rule"></div>
+
+    <section class="sec" id="archiv">
+      <div class="wrap">
+        <header class="sec-head reveal">
+          <p class="eyebrow">Archiv · Frühere Semester</p>
+          <h2 class="sec-title">Analysis I und II</h2>
+          <p class="sec-sub">Alle Tafelbilder, Klausurvorbereitungen und Zusatzmaterialien aus meinen früheren Tutorien – ruhig geordnet zum Nachschlagen.</p>
+          <div class="sec-accent" aria-hidden="true"></div>
+        </header>
+        <div class="grid2 courses">
+          <a class="tile tile-archive reveal" href="/analysis-1">
+            <span class="tile-badge is-archive">Tutoriums- &amp; Materialarchiv</span>
+            <span class="tile-tag">Wintersemester 2025/26</span>
+            <h3>Analysis I</h3>
+            <p>Vom Zahlbegriff bis zur Differentialrechnung: Tafelbilder aller Tutorien, Mini-Klausur mit Lösung, eigene Erklärungen und Zusatzmaterial.</p>
+            <span class="tile-go">Zum Archiv <span class="arr" aria-hidden="true">→</span></span>
           </a>
-          <a class="tile tile-quiet reveal" href="mailto:M.Guenkaya@campus.lmu.de">
-            <span class="tile-tag">Kontakt</span>
-            <h3>Fragen zum Tutorium?</h3>
-            <p>Schreib mir einfach eine E-Mail an M.Guenkaya@campus.lmu.de – inhaltlich oder organisatorisch, am besten mit Blatt und Aufgabe.</p>
-            <span class="tile-go">E-Mail schreiben <span class="arr" aria-hidden="true">→</span></span>
+          <a class="tile tile-archive reveal" href="/analysis-2">
+            <span class="tile-badge is-archive">Tutoriums- &amp; Materialarchiv</span>
+            <span class="tile-tag">Sommersemester 2026</span>
+            <h3>Analysis II</h3>
+            <p>Von metrischen Räumen bis zu den lokalen Extrema: Tafelbilder, Bonusaufgaben, Mini-Test mit Lösungen und Zusammenfassungen.</p>
+            <span class="tile-go">Zum Archiv <span class="arr" aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
@@ -202,48 +203,42 @@
 
     <div class="rule"></div>
 
-    <!-- PHILOSOPHIE -->
-    <section class="sec" id="tutorium">
-      <div class="wrap about-grid">
-        <aside class="about-aside reveal">
-          <p class="eyebrow">Über das Tutorium</p>
-          <h2 class="about-title">Worum es im Tutorium geht</h2>
-          <div class="about-rule" aria-hidden="true"></div>
-        </aside>
-        <div class="about-body reveal">
-          <p>
-            Im Tutorium geht es mir vor allem darum, Mathematik wirklich verständlich zu machen.
-            Ich versuche immer wieder, ein Thema auf ganz unterschiedlichen Wegen zu erklären – denn
-            nicht jeder Gedanke erschließt sich über denselben Zugang. Dabei helfen mir oft anschauliche
-            Bilder und Visualisierungen, und ich gehe gerne zunächst in einfache, niedrige Dimensionen,
-            um eine Idee greifbar zu machen, bevor wir sie allgemein und abstrakt formulieren.
-          </p>
-          <p>
-            Besonders wichtig ist mir, dass man Beweise nicht einfach auswendig lernt, sondern versteht,
-            wie man überhaupt auf die entscheidenden Ideen kommt. Diese Ideenentwicklung ist für mich der
-            eigentliche Kern: zu erkennen, warum ein Ansatz funktioniert und wie man selbst darauf kommen
-            kann – das ist viel wertvoller, als einen fertigen Beweis nur von oben nach unten nachzuvollziehen.
-            Deshalb zerlege ich Aufgaben gerne in kleinere Teilschritte, sodass man ein Problem Stück für
-            Stück durchdringt und an jeder Stelle wirklich versteht, was passiert.
-          </p>
-          <p>
-            Gleichzeitig behandle ich im Tutorium sehr gerne auch vertiefende Aspekte – nicht nur rein
-            innermathematisch, sondern bewusst auch mit Blick auf Anwendungen, damit Zusammenhänge noch
-            klarer und greifbarer werden. Dabei schlage ich immer wieder eine Brücke zwischen anschaulichem,
-            fast schulischem Denken und dem höheren, präzisen Niveau der Universität – gerade im ersten Teil
-            der Analysis –, sodass der Einstieg leichter gelingt und das Ganze trotzdem mathematisch sauber bleibt.
-          </p>
+    <section class="sec" id="kontakt">
+      <div class="wrap">
+        <div class="grid2 more">
+          <a class="tile tile-quiet reveal" href="/tipps">
+            <span class="tile-tag">Hilfe</span>
+            <h3>Tipps, Beweisen &amp; FAQ</h3>
+            <p>Hinweise zum Lernen und Beweisen und Antworten auf die häufigsten Fragen zum Tutorium.</p>
+            <span class="tile-go">Öffnen <span class="arr" aria-hidden="true">→</span></span>
+          </a>
+          <div class="tile tile-quiet contact-tile reveal">
+            <span class="tile-tag">Kontakt</span>
+            <h3>Fragen zum Tutorium?</h3>
+            <p>Schreib mir eine E-Mail – inhaltlich oder organisatorisch, am besten mit Veranstaltung, Blatt und Aufgabe im Betreff.</p>
+            <div class="contact-row">
+              <code class="contact-mail">M.Guenkaya@campus.lmu.de</code>
+              <button class="copy-btn" type="button" data-copy="M.Guenkaya@campus.lmu.de" aria-label="E-Mail-Adresse kopieren">Kopieren</button>
+            </div>
+            <a class="tile-go" href="mailto:M.Guenkaya@campus.lmu.de?subject=%5BTutorium%5D%20Veranstaltung%20%E2%80%93%20Blatt%20__%2C%20Aufgabe%20__">E-Mail mit Betreff-Vorlage schreiben <span class="arr" aria-hidden="true">→</span></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer reveal">
+  <footer class="footer">
     <div class="wrap footer-min">
       <div class="footer-rule" aria-hidden="true"></div>
       <img class="footer-mark" src="/assets/img/logo-512.png" width="30" height="30" alt="" aria-hidden="true" />
-      <p class="footer-name"><a href="index.html">Mirkan Deniz Günkaya</a></p>
+      <p class="footer-name"><a href="/">Mirkan Deniz Günkaya</a></p>
       <p class="footer-sub">Mathematik-Tutorium · LMU München</p>
+      <nav class="footer-links" aria-label="Fußzeile">
+        <a href="/">Startseite</a>
+        <a href="/tipps">Tipps &amp; Beweisen</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="https://mirkandeniz.de/kontakt">Kontakt</a>
+      </nav>
       <span class="footer-qed" title="q.e.d.">∎</span>
     </div>
   </footer>
@@ -257,7 +252,6 @@
   <span class="sym">&#8477;</span><span class="sym">&#8804;</span><span class="sym">&#8594;</span><span class="sym">&#8721;</span><span class="sym">f&#8242;</span><span class="sym">&#8730;</span><span class="sym">&#960;</span>
 </div>
 <!-- ===== /Mathe-Marginalien ===== -->
-  
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

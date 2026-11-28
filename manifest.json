@@ -1,0 +1,15 @@
+{
+  "name": "Mathematik-Tutorium · Mirkan Deniz Günkaya",
+  "short_name": "Tutorium",
+  "description": "Analysis III und Lineare Algebra I mit Lernpfad und Übungsbereich – auch offline.",
+  "lang": "de",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f1",
+  "theme_color": "#f7f5f1",
+  "icons": [
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

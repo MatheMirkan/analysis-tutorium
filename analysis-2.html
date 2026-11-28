@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t)})();</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis II · Archiv – Mirkan Deniz Günkaya</title>
+  <meta name="description" content="Archiv des Analysis-II-Tutoriums (SoSe 2026) an der LMU München: Tafelbilder, Bonusaufgaben, Mini-Test, Zusammenfassungen, Visualisierungen und alte Skripte." />
+  <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="Mirkan Deniz Günkaya" />
+  <link rel="canonical" href="https://www.mirkan-analysis.de/analysis-2" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mathematik-Tutorium · Mirkan Deniz Günkaya" />
+  <meta property="og:title" content="Analysis II · Archiv – Mirkan Deniz Günkaya" />
+  <meta property="og:description" content="Archiv des Analysis-II-Tutoriums (SoSe 2026) an der LMU München: Tafelbilder, Bonusaufgaben, Mini-Test, Zusammenfassungen, Visualisierungen und alte Skripte." />
+  <meta property="og:url" content="https://www.mirkan-analysis.de/analysis-2" />
+  <meta property="og:image" content="https://www.mirkan-analysis.de/assets/img/og.jpg" />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
+
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-normal-latin-74db058f.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/inter-normal-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/css/fonts.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body id="top">
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Mirkan Deniz Günkaya – Startseite">
+        <img class="brand-mark" src="/assets/img/logo-512.png" width="34" height="34" alt="" aria-hidden="true" />
+        <span class="brand-text">
+          <span class="brand-name">Mirkan Deniz Günkaya</span>
+          <span class="brand-sub">Mathematik-Tutorium</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
+        <a href="/">Startseite</a>
+        <span class="nav-group" aria-hidden="true">WiSe 26/27</span>
+        <a href="/analysis-3">Analysis III</a>
+        <a href="/lineare-algebra-1">Lineare Algebra I</a>
+        <span class="nav-group is-archive" aria-hidden="true">Archiv</span>
+        <a href="/analysis-1" class="is-archive">Analysis I</a>
+        <a href="/analysis-2" class="is-archive" aria-current="page">Analysis II</a>
+        <a href="/tipps">Tipps</a>
+        <a class="cta" href="https://mirkandeniz.de/kontakt">Kontakt</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dunkles Design einschalten" title="Hell / Dunkel"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="phero phero-archive">
+      <div class="wrap phero-grid">
+        <div class="phero-copy">
+          <p class="eyebrow">Archiv · Sommersemester 2026</p>
+          <h1 class="phero-title">Analysis II<br /><em>im Archiv.</em></h1>
+          <p class="phero-lead">Alle Unterlagen aus meinem Analysis-II-Tutorium im Sommersemester 2026 – nach Art geordnet. Zum Wiederholen, Nachschlagen und für die Klausur.</p>
+          <p class="archive-note"><span class="badge-arch">Tutoriums- &amp; Materialarchiv</span> Dieses Semester ist abgeschlossen. Aktuell laufen <a href="/analysis-3">Analysis III</a> und <a href="/lineare-algebra-1">Lineare Algebra I</a> mit Lernpfad und Übungsbereich.</p>
+          <nav class="quicknav" aria-label="Abschnitte">
+            <a href="#tutorium">Tutoriumsunterlagen</a>
+            <a href="#bonus">Bonusaufgaben &amp; Mini-Test</a>
+            <a href="#zusammenfassungen">Zusammenfassungen</a>
+            <a href="#visualisierungen">Visualisierungen &amp; Vorlesungsbeilagen</a>
+            <a href="#skripte">Alte Skripte &amp; Übungen</a>
+          </nav>
+        </div>
+        <div class="phero-visual reveal">
+          <div class="sketch-frame sketch-static">
+<svg class="sketch is-active" viewBox="0 0 420 260" role="img" aria-label="Skizze: Fläche unter einer Kurve, angenähert durch Riemann-Rechtecke">
+
+  <rect class="bar d2" x="80.0" y="134.0" width="40.0" height="96.0"/>
+  <rect class="bar d3" x="120.0" y="109.0" width="40.0" height="121.0"/>
+  <rect class="bar d4" x="160.0" y="97.4" width="40.0" height="132.6"/>
+  <rect class="bar d5" x="200.0" y="101.1" width="40.0" height="128.9"/>
+  <rect class="bar d6" x="240.0" y="117.7" width="40.0" height="112.3"/>
+  <rect class="bar d7" x="280.0" y="141.2" width="40.0" height="88.8"/>
+  <rect class="bar d8" x="320.0" y="163.9" width="40.0" height="66.1"/>
+  <path class="ln ln-soft" pathLength="1" d="M40 230 H400"/>
+  <path class="ln d1" pathLength="1" d="M40.0 183.7 L44.5 179.9 L49.0 176.2 L53.5 172.3 L58.0 168.5 L62.5 164.7 L67.0 160.8 L71.5 157.0 L76.0 153.2 L80.5 149.5 L85.0 145.8 L89.5 142.2 L94.0 138.6 L98.5 135.2 L103.0 131.8 L107.5 128.5 L112.0 125.4 L116.5 122.4 L121.0 119.5 L125.5 116.8 L130.0 114.2 L134.5 111.8 L139.0 109.5 L143.5 107.4 L148.0 105.5 L152.5 103.8 L157.0 102.3 L161.5 100.9 L166.0 99.8 L170.5 98.8 L175.0 98.0 L179.5 97.5 L184.0 97.1 L188.5 96.9 L193.0 97.0 L197.5 97.2 L202.0 97.6 L206.5 98.2 L211.0 99.0 L215.5 99.9 L220.0 101.1 L224.5 102.4 L229.0 103.8 L233.5 105.5 L238.0 107.2 L242.5 109.1 L247.0 111.2 L251.5 113.3 L256.0 115.6 L260.5 117.9 L265.0 120.4 L269.5 122.9 L274.0 125.5 L278.5 128.1 L283.0 130.8 L287.5 133.6 L292.0 136.3 L296.5 139.1 L301.0 141.8 L305.5 144.6 L310.0 147.3 L314.5 150.0 L319.0 152.6 L323.5 155.2 L328.0 157.7 L332.5 160.1 L337.0 162.4 L341.5 164.6 L346.0 166.7 L350.5 168.7 L355.0 170.5 L359.5 172.2 L364.0 173.8 L368.5 175.2 L373.0 176.4 L377.5 177.5 L382.0 178.4 L386.5 179.1 L391.0 179.6 L395.5 180.0 L400.0 180.1"/>
+  <path class="ln ln-gold d3" pathLength="1" d="M80 230 V238 M360 230 V238"/>
+  <text class="lbl lbl-gold d4" x="76" y="254">a</text>
+  <text class="lbl lbl-gold d4" x="356" y="254">b</text>
+  <text class="lbl lbl-gold d6" x="250" y="60">∫ₐᵇ f(x) dx</text>
+  <text class="lbl d7" x="56" y="60">Riemann-Summe</text>
+</svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="thread reveal">
+        <div class="thread-head">
+          <p class="eyebrow">Goldener Faden</p>
+          <p>Der goldene Faden durch das Semester – Kapitel 11 bis 16 deiner Vorlesung.</p>
+        </div>
+        <svg class="thread-svg" viewBox="0 0 1000 70" aria-hidden="true">
+  <path class="path" pathLength="1" d="M83.3 24 C166.7 24 166.7 50 250.0 50 C333.4 50 333.4 24 416.7 24 C500.0 24 500.0 50 583.3 50 C666.6 50 666.6 24 750.0 24 C833.4 24 833.4 50 916.7 50"/>
+  <circle class="node d1" cx="83.3" cy="24" r="9"/><circle class="node-core d1" cx="83.3" cy="24" r="3.5"/>
+  <circle class="node d2" cx="250.0" cy="50" r="9"/><circle class="node-core d2" cx="250.0" cy="50" r="3.5"/>
+  <circle class="node d3" cx="416.7" cy="24" r="9"/><circle class="node-core d3" cx="416.7" cy="24" r="3.5"/>
+  <circle class="node d4" cx="583.3" cy="50" r="9"/><circle class="node-core d4" cx="583.3" cy="50" r="3.5"/>
+  <circle class="node d5" cx="750.0" cy="24" r="9"/><circle class="node-core d5" cx="750.0" cy="24" r="3.5"/>
+  <circle class="node d6" cx="916.7" cy="50" r="9"/><circle class="node-core d6" cx="916.7" cy="50" r="3.5"/>
+</svg>
+        <div class="thread-labels" style="--n:6">
+          <span><b>11</b>Integration</span>
+          <span><b>12</b>Taylor-Polynome &amp; Reihen</span>
+          <span><b>13</b>Metrische &amp; normierte Räume</span>
+          <span><b>14</b>Differentialrechnung</span>
+          <span><b>15</b>Satz von Taylor im ℝⁿ</span>
+          <span><b>16</b>Lokale Extrema</span>
+        </div>
+      </div>
+      <div class="arch-list">
+        <details class="arch" id="tutorium" open>
+          <summary><span class="arch-eyebrow">SoSe 2026</span><span class="arch-title">Tutoriumsunterlagen</span><span class="arch-count">13 Dateien</span></summary>
+          <p class="arch-sub">Tafelbilder und Ausarbeitungen aus allen Tutorien – in der Reihenfolge der Termine.</p>
+          <ul class="matlist">
+            <li><a class="matlink" href="/Tutorium-2-1.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">1. Tutorium · 24.04.2026</span><span class="filemeta">Tafelbilder · PDF · 6 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Taylor-L%C3%B6sung%20der%20Aufgabe%202.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Blatt 1, Aufgabe 2: zweite Ableitung als Grenzwert – ausführliche Lösung</span><span class="filemeta">Ausarbeitung · PDF · 13 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-3.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">2./3. Tutorium · 08.05.2026</span><span class="filemeta">Tafelbilder · PDF · 8 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-3-Ausarbeitung.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">2./3. Tutorium – Ausarbeitung der Votieraufgaben von Blatt 2 und 3</span><span class="filemeta">Ausarbeitung · PDF · 19 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-4.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">4. Tutorium · 15.05.2026</span><span class="filemeta">Tafelbilder · PDF · 6 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-5.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">5. Tutorium · 22.05.2026</span><span class="filemeta">Tafelbilder · PDF · 4 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-6.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">6. Tutorium · 29.05.2026</span><span class="filemeta">Tafelbilder · PDF · 4 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium%202-7.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">7. Tutorium · 05.06.2026</span><span class="filemeta">Tafelbilder · PDF · 2 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-8.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">8. Tutorium · 12.06.2026</span><span class="filemeta">Tafelbilder · PDF · 2 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-9.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">9. Tutorium · 19.06.2026</span><span class="filemeta">Tafelbilder · PDF · 4 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium%20Kompaktheit.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Kompaktheit – ein Begriff, zwei Gesichter (Heine–Borel)</span><span class="filemeta">Erklärblatt · PDF · 11 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-10.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">10. Tutorium · 26.06.2026</span><span class="filemeta">Tafelbilder · PDF · 3 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Tutorium-2-11.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">11. Tutorium · 03.07.2026</span><span class="filemeta">Tafelbilder · PDF · 3 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </details>
+        <details class="arch" id="bonus">
+          <summary><span class="arch-eyebrow">Eigenes Material</span><span class="arch-title">Bonusaufgaben &amp; Mini-Test</span><span class="arch-count">4 Dateien</span></summary>
+          <p class="arch-sub">Zusätzliche Aufgaben mit Lösungen und ein Mini-Test zur Klausurvorbereitung.</p>
+          <ul class="matlist">
+            <li><a class="matlink" href="/Ana-2-Bonusaufgaben-1.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">1. Bonusaufgaben: Taylorreihen durch Komposition, topologische Begriffe</span><span class="filemeta">Aufgaben mit Lösungen · PDF · 7 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/2.Bonusaufgaben%20mit%20L%C3%B6sungen.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">2. Bonusaufgaben: metrische und normierte Räume</span><span class="filemeta">Aufgaben mit Lösungen · PDF · 10 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Analysis-II-Tutorium-Aufgabenblatt.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">3. Bonusaufgaben: Normen, Topologie und Stetigkeit</span><span class="filemeta">Aufgaben mit Lösungen · PDF · 13 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Mini-Test_Analysis_II.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Mini-Test Analysis II – Probeklausur mit Lösungen</span><span class="filemeta">Klausur · PDF · 8 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </details>
+        <details class="arch" id="zusammenfassungen">
+          <summary><span class="arch-eyebrow">Fremde Quellen</span><span class="arch-title">Zusammenfassungen</span><span class="arch-count">4 Dateien</span></summary>
+          <p class="arch-sub">Kompakte Übersichten anderer Autorinnen und Autoren zum Nachschlagen.</p>
+          <ul class="matlist">
+            <li><a class="matlink" href="/Ana-2-Zusammenfassung-1.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Spickzettel Analysis II (T. Baumann)</span><span class="filemeta">Zusammenfassung · PDF · 6 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Ana-2-Zusammenfassung-2.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Elemente der Analysis II – die wichtigsten Definitionen und Ergebnisse (J. Wengenroth)</span><span class="filemeta">Zusammenfassung · PDF · 10 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Ana-2-Zusammenfassung-4.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Zusammenfassung Analysis II (ETH Zürich)</span><span class="filemeta">Zusammenfassung · PDF · 18 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Ana-2-Zusammenfassung-3.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Ausführliche Zusammenfassung der Vorlesung Analysis 2 (Universität Bonn)</span><span class="filemeta">Zusammenfassung · PDF · 85 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </details>
+        <details class="arch" id="visualisierungen">
+          <summary><span class="arch-eyebrow">Fremde Quellen</span><span class="arch-title">Visualisierungen &amp; Vorlesungsbeilagen</span><span class="arch-count">9 Dateien</span></summary>
+          <p class="arch-sub">Bilder zu Flächen, Sattelpunkten und Vektorfeldern sowie Lösungen zu den Aktivierungselementen.</p>
+          <ul class="matlist">
+            <li><a class="matlink" href="/flaechen-im-raum.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Flächen im ℝ³: Graph, Parametrisierung, Niveaufläche</span><span class="filemeta">Visualisierung · PDF · 6 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/linearisierung.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Tangentialebenen am Beispiel der Sphäre</span><span class="filemeta">Visualisierung · PDF · 2 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/sattel.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Sattelpunkt von f(x, y) = x² − y²</span><span class="filemeta">Visualisierung · PDF · 1 Seite</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/vektorfeld.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Ein Vektorfeld in der Ebene</span><span class="filemeta">Visualisierung · PDF · 1 Seite</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/farbskalengraphiken.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Farbskala für komplexe Funktionen</span><span class="filemeta">Visualisierung · PDF · 3 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/lsg-aktivierungselemente1.1.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Aktivierungselemente zu Abschnitt 1.1 – Lösungen (F. Merkl)</span><span class="filemeta">Lösungen · PDF · 3 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/lsg-aktivierungselemente1.2.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Aktivierungselement zu Abschnitt 1.2 – Lösung (F. Merkl)</span><span class="filemeta">Lösungen · PDF · 1 Seite</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/lsg-aktivierungselemente1.3.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Aktivierungselemente zu Abschnitt 1.3 und 1.4 – Lösungen (F. Merkl)</span><span class="filemeta">Lösungen · PDF · 7 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/lsg-aktivierungselemente1.5.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Aktivierungselemente zu Abschnitt 1.5 – Lösungen (F. Merkl)</span><span class="filemeta">Lösungen · PDF · 5 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+          </ul>
+        </details>
+        <details class="arch" id="skripte">
+          <summary><span class="arch-eyebrow">Fremde Quellen</span><span class="arch-title">Alte Skripte &amp; Übungen</span><span class="arch-count">4 Dateien</span></summary>
+          <p class="arch-sub">Frühere Vorlesungsskripte zur Analysis II und eine komplette Übungsserie.</p>
+          <ul class="matlist">
+            <li><a class="matlink" href="/skript-merkl.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Analysis 2 – Prof. Dr. Franz Merkl</span><span class="filemeta">Skript · PDF · 205 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Skript-M%C3%BCller.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Analysis II – Prof. Dr. D. Müller</span><span class="filemeta">Skript · PDF · 145 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/AnalysisII-Skript-Georg-Tamme.pdf" target="_blank" rel="noopener"><span class="matmain"><span class="fileicon" aria-hidden="true">PDF</span><span class="filelabel"><span class="filetitle">Analysis II – Georg Tamme</span><span class="filemeta">Skript · PDF · 80 Seiten</span></span></span><span class="matarrow" aria-hidden="true">→</span></a></li>
+            <li><a class="matlink" href="/Merkl-%C3%9Cbung-Ana-2-L%C3%B6sunge.zip" download><span class="matmain"><span class="fileicon" aria-hidden="true">ZIP</span><span class="filelabel"><span class="filetitle">Übungsblätter mit Lösungen – Franz Merkl, SoSe 2013</span><span class="filemeta">Archiv · ZIP · 10 MB</span></span></span><span class="matarrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+        </details>
+      </div>
+        <div class="access-row">
+          <article class="access">
+            <h2>Bücher</h2>
+            <p>Lehrbücher werden hier aus urheberrechtlichen Gründen nicht bereitgestellt. Mit deiner LMU-Kennung erreichst du viele Lehrbücher kostenlos über SpringerLink.</p>
+            <a class="btn btn-ghost" href="https://link.springer.com/" target="_blank" rel="noopener noreferrer">SpringerLink öffnen <span class="arr" aria-hidden="true">→</span></a>
+          </article>
+          <article class="access">
+            <h2>Altklausuren</h2>
+            <p>Altklausuren gibt es nicht hier, sondern in der passwortgeschützten Klausurensammlung der Fachschaft – Zugang mit LMU-Kennung.</p>
+            <a class="btn btn-ghost" href="https://gaf.fs.lmu.de/klausuren" target="_blank" rel="noopener noreferrer">Zu den Altklausuren (GAF) <span class="arr" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      <p class="fnote">Fremde Skripte, Zusammenfassungen und Übungen stammen aus früheren Semestern und anderen Hochschulen; sie dienen ausschließlich dem persönlichen Selbststudium. Die Herkunft steht jeweils dabei. Alle Angaben ohne Gewähr.</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-min">
+      <div class="footer-rule" aria-hidden="true"></div>
+      <img class="footer-mark" src="/assets/img/logo-512.png" width="30" height="30" alt="" aria-hidden="true" />
+      <p class="footer-name"><a href="/">Mirkan Deniz Günkaya</a></p>
+      <p class="footer-sub">Mathematik-Tutorium · LMU München</p>
+      <nav class="footer-links" aria-label="Fußzeile">
+        <a href="/">Startseite</a>
+        <a href="/tipps">Tipps &amp; Beweisen</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="https://mirkandeniz.de/kontakt">Kontakt</a>
+      </nav>
+      <span class="footer-qed" title="q.e.d.">∎</span>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

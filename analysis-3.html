@@ -6,13 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Analysis III · Lernpfad – Mirkan Deniz Günkaya</title>
   <meta name="description" content="Analysis III – Lernpfad mit Verständnisboxen, interaktiven Skizzen und Wissens-Checks. Tutorium freitags 10–12 Uhr, Mathematisches Institut, Raum B041. Wintersemester 2026/27." />
-  <meta name="theme-color" content="#f7f5f1" />
+  <meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
   <meta name="author" content="Mirkan Deniz Günkaya" />
-  <link rel="canonical" href="https://www.mirkan-analysis.de/analysis-3.html" />
+  <link rel="canonical" href="https://www.mirkan-analysis.de/analysis-3" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mathematik-Tutorium · Mirkan Deniz Günkaya" />
+  <meta property="og:title" content="Analysis III · Lernpfad – Mirkan Deniz Günkaya" />
+  <meta property="og:description" content="Analysis III – Lernpfad mit Verständnisboxen, interaktiven Skizzen und Wissens-Checks. Tutorium freitags 10–12 Uhr, Mathematisches Institut, Raum B041. Wintersemester 2026/27." />
+  <meta property="og:url" content="https://www.mirkan-analysis.de/analysis-3" />
+  <meta property="og:image" content="https://www.mirkan-analysis.de/assets/img/og.jpg" />
+  <meta property="og:locale" content="de_DE" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="/manifest.json" />
 
   <link rel="preload" href="/assets/fonts/cormorant-garamond-normal-latin-74db058f.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/inter-normal-latin-f11d729b.woff2" as="font" type="font/woff2" crossorigin />
@@ -20,14 +31,11 @@
   <link rel="stylesheet" href="/assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="/assets/css/style.css" />
 </head>
-
 <body id="top">
   <a class="skip" href="#main">Zum Inhalt springen</a>
-
-
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="index.html" aria-label="Mirkan Deniz Günkaya – Startseite">
+      <a class="brand" href="/" aria-label="Mirkan Deniz Günkaya – Startseite">
         <img class="brand-mark" src="/assets/img/logo-512.png" width="34" height="34" alt="" aria-hidden="true" />
         <span class="brand-text">
           <span class="brand-name">Mirkan Deniz Günkaya</span>
@@ -35,19 +43,21 @@
         </span>
       </a>
       <nav class="nav-links" id="navlinks" aria-label="Hauptnavigation">
-        <a href="index.html">Startseite</a>
-        <a href="materialien.html">Analysis I</a>
-        <a href="materialien-2.html">Analysis II</a>
-        <a href="analysis-3.html" aria-current="page">Analysis III</a>
-        <a href="lineare-algebra-1.html">Lineare Algebra I</a>
-        <a href="tipps_faq.html">Tipps &amp; Datenschutz</a>
+        <a href="/">Startseite</a>
+        <span class="nav-group" aria-hidden="true">WiSe 26/27</span>
+        <a href="/analysis-3" aria-current="page">Analysis III</a>
+        <a href="/lineare-algebra-1">Lineare Algebra I</a>
+        <span class="nav-group is-archive" aria-hidden="true">Archiv</span>
+        <a href="/analysis-1" class="is-archive">Analysis I</a>
+        <a href="/analysis-2" class="is-archive">Analysis II</a>
+        <a href="/tipps">Tipps</a>
         <a class="cta" href="https://mirkandeniz.de/kontakt">Kontakt</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dunkles Design einschalten" title="Hell / Dunkel"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
-        <span></span><span></span><span></span>
-      </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navlinks">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
@@ -684,12 +694,18 @@
     </section>
   </main>
 
-  <footer class="footer reveal">
+  <footer class="footer">
     <div class="wrap footer-min">
       <div class="footer-rule" aria-hidden="true"></div>
       <img class="footer-mark" src="/assets/img/logo-512.png" width="30" height="30" alt="" aria-hidden="true" />
-      <p class="footer-name"><a href="index.html">Mirkan Deniz Günkaya</a></p>
+      <p class="footer-name"><a href="/">Mirkan Deniz Günkaya</a></p>
       <p class="footer-sub">Mathematik-Tutorium · LMU München</p>
+      <nav class="footer-links" aria-label="Fußzeile">
+        <a href="/">Startseite</a>
+        <a href="/tipps">Tipps &amp; Beweisen</a>
+        <a href="/datenschutz">Datenschutz</a>
+        <a href="https://mirkandeniz.de/kontakt">Kontakt</a>
+      </nav>
       <span class="footer-qed" title="q.e.d.">∎</span>
     </div>
   </footer>
