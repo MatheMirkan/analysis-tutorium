@@ -55,6 +55,7 @@
     if (fill) fill.style.width = (chips.length ? (done / chips.length) * 100 : 0) + '%';
     if (txt) txt.textContent = done + ' von ' + chips.length + ' Wissens-Checks bestanden';
     updateKlausurBest();
+    try { document.dispatchEvent(new CustomEvent('lernpfad:update')); } catch (e) {}
   }
   document.querySelectorAll('.lp-reset').forEach(function (b) {
     b.addEventListener('click', function () {

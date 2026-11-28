@@ -2,31 +2,645 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/kontakt.html", "destination": "https://mirkandeniz.de/kontakt", "permanent": true },
-    { "source": "/kontakt", "destination": "https://mirkandeniz.de/kontakt", "permanent": true },
-    { "source": "/materialien.html", "destination": "/analysis-1", "permanent": true },
-    { "source": "/materialien", "destination": "/analysis-1", "permanent": true },
-    { "source": "/materialien-2.html", "destination": "/analysis-2", "permanent": true },
-    { "source": "/materialien-2", "destination": "/analysis-2", "permanent": true },
-    { "source": "/tipps_faq.html", "destination": "/tipps", "permanent": true },
-    { "source": "/tipps_faq", "destination": "/tipps", "permanent": true }
+    {
+      "source": "/kontakt.html",
+      "destination": "https://mirkandeniz.de/kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/kontakt",
+      "destination": "https://mirkandeniz.de/kontakt",
+      "permanent": true
+    },
+    {
+      "source": "/materialien.html",
+      "destination": "/analysis-1",
+      "permanent": true
+    },
+    {
+      "source": "/materialien",
+      "destination": "/analysis-1",
+      "permanent": true
+    },
+    {
+      "source": "/materialien-2.html",
+      "destination": "/analysis-2",
+      "permanent": true
+    },
+    {
+      "source": "/materialien-2",
+      "destination": "/analysis-2",
+      "permanent": true
+    },
+    {
+      "source": "/tipps_faq.html",
+      "destination": "/tipps",
+      "permanent": true
+    },
+    {
+      "source": "/tipps_faq",
+      "destination": "/tipps",
+      "permanent": true
+    },
+    {
+      "source": "/analysis-3-material/:file*",
+      "destination": "/assets/downloads/analysis-3/:file*",
+      "permanent": true
+    },
+    {
+      "source": "/lineare-algebra-1-material/:file*",
+      "destination": "/assets/downloads/lineare-algebra-1/:file*",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-1.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-1.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-2.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-3.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-3.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-4.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-5.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-5.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-6.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-6.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-7.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-7.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-8.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-8.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-9.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-9.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-10.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-10.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-11.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-11.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-12.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-12.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-13.pdf",
+      "destination": "/assets/downloads/analysis-1/tutorium-13.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Analysis-Mini-Klausur.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis-mini-klausur.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Analysis-Mini-Klausur-Lösung.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis-mini-klausur-loesung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Klausur_Tutorium.pdf",
+      "destination": "/assets/downloads/analysis-1/klausur-tutorium.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Ordnung-Körper.pdf",
+      "destination": "/assets/downloads/analysis-1/ordnung-koerper.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Erklärung \\+ Aufgabe \\+ Musterlösung.pdf",
+      "destination": "/assets/downloads/analysis-1/erklaerung-aufgabe-musterloesung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/ehrliche-hinweise.pdf",
+      "destination": "/assets/downloads/analysis-1/ehrliche-hinweise.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Zusammenfassung-Analysis-1-A.pdf",
+      "destination": "/assets/downloads/analysis-1/zusammenfassung-analysis-1-a.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Zusammenfassung-Analysis-1-B.pdf",
+      "destination": "/assets/downloads/analysis-1/zusammenfassung-analysis-1-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Zusammenfassung-Analysis-1-C.pdf",
+      "destination": "/assets/downloads/analysis-1/zusammenfassung-analysis-1-c.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Zusammenfassung-Analysis-1-D.pdf",
+      "destination": "/assets/downloads/analysis-1/zusammenfassung-analysis-1-d.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Formelsammlung-Analysis-E.pdf",
+      "destination": "/assets/downloads/analysis-1/formelsammlung-analysis-e.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Formelsammlung-Analysis-C.pdf",
+      "destination": "/assets/downloads/analysis-1/formelsammlung-analysis-c.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Formelsammlung-Analysis-A.pdf",
+      "destination": "/assets/downloads/analysis-1/formelsammlung-analysis-a.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Formelsammlung-Analysis-D.pdf",
+      "destination": "/assets/downloads/analysis-1/formelsammlung-analysis-d.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Formelsammlung-Analysis-B.pdf",
+      "destination": "/assets/downloads/analysis-1/formelsammlung-analysis-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Formelsammlung-Integralrechnung.pdf",
+      "destination": "/assets/downloads/analysis-1/formelsammlung-integralrechnung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Wichtige-Reihen-ihre-Grenzwerte.pdf",
+      "destination": "/assets/downloads/analysis-1/wichtige-reihen-ihre-grenzwerte.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Wichtige-Begriffe.pdf",
+      "destination": "/assets/downloads/analysis-1/wichtige-begriffe.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Vollstaendigkeitsaxiom.pdf",
+      "destination": "/assets/downloads/analysis-1/vollstaendigkeitsaxiom.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Vollstaendigkeitsaxiom-B.pdf",
+      "destination": "/assets/downloads/analysis-1/vollstaendigkeitsaxiom-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Folgen-Konvergenz-B.pdf",
+      "destination": "/assets/downloads/analysis-1/folgen-konvergenz-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Folgen-Konvergenz.pdf",
+      "destination": "/assets/downloads/analysis-1/folgen-konvergenz.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Folge-Reihe-Grenzwerte.pdf",
+      "destination": "/assets/downloads/analysis-1/folge-reihe-grenzwerte.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Konvergenzkriterien-für-Reihen.pdf",
+      "destination": "/assets/downloads/analysis-1/konvergenzkriterien-fuer-reihen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Konvergenzradius-A.pdf",
+      "destination": "/assets/downloads/analysis-1/konvergenzradius-a.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Vertauschen-von-Limiten.pdf",
+      "destination": "/assets/downloads/analysis-1/vertauschen-von-limiten.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Gleichmaeßige-Konvergenz.pdf",
+      "destination": "/assets/downloads/analysis-1/gleichmaessige-konvergenz.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Funktionen und Stetigkeit.pdf",
+      "destination": "/assets/downloads/analysis-1/funktionen-und-stetigkeit.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Stetige-Abbildungen.pdf",
+      "destination": "/assets/downloads/analysis-1/stetige-abbildungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Exponentialfunktion.pdf",
+      "destination": "/assets/downloads/analysis-1/exponentialfunktion.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Stetigkeit-der-Exponentialfunktion.pdf",
+      "destination": "/assets/downloads/analysis-1/stetigkeit-der-exponentialfunktion.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Gammafunktion-A.pdf",
+      "destination": "/assets/downloads/analysis-1/gammafunktion-a.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Gammafunktion-B.pdf",
+      "destination": "/assets/downloads/analysis-1/gammafunktion-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Induktion-Aufgaben-Lösungen-A.pdf",
+      "destination": "/assets/downloads/analysis-1/induktion-aufgaben-loesungen-a.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Induktion-Aufgaben-Lösungen-B.pdf",
+      "destination": "/assets/downloads/analysis-1/induktion-aufgaben-loesungen-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Summenzeichen-Aufgaben-Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-1/summenzeichen-aufgaben-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Konvergenzradius-B.pdf",
+      "destination": "/assets/downloads/analysis-1/konvergenzradius-b.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Konvergenzradius-C.pdf",
+      "destination": "/assets/downloads/analysis-1/konvergenzradius-c.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Konvergenzradius-D.pdf",
+      "destination": "/assets/downloads/analysis-1/konvergenzradius-d.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Stetigkeit-Aufgaben-Lösung.pdf",
+      "destination": "/assets/downloads/analysis-1/stetigkeit-aufgaben-loesung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Integral-Aufgaben-Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-1/integral-aufgaben-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Examination-questions.pdf",
+      "destination": "/assets/downloads/analysis-1/examination-questions.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Analysis-Aufgaben-Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis-aufgaben-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/analysis1-skript-peter-mueller.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis1-skript-peter-mueller.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/analysis1-skript-franz-merkl.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis1-skript-franz-merkl.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/analysis1-skript-frank-rupert.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis1-skript-frank-rupert.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/analysis1-skript-lars-diening.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis1-skript-lars-diening.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/uebungsskript.pdf",
+      "destination": "/assets/downloads/analysis-1/uebungsskript.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/WS1617-Merkl.zip",
+      "destination": "/assets/downloads/analysis-1/ws1617-merkl.zip",
+      "permanent": true
+    },
+    {
+      "source": "/WS2021-Merkl.zip",
+      "destination": "/assets/downloads/analysis-1/ws2021-merkl.zip",
+      "permanent": true
+    },
+    {
+      "source": "/WS2122-Rupert.zip",
+      "destination": "/assets/downloads/analysis-1/ws2122-rupert.zip",
+      "permanent": true
+    },
+    {
+      "source": "/lösung-aktivierungselemente-merkl.zip",
+      "destination": "/assets/downloads/analysis-1/loesung-aktivierungselemente-merkl.zip",
+      "permanent": true
+    },
+    {
+      "source": "/martin-schottenloher.zip",
+      "destination": "/assets/downloads/analysis-1/martin-schottenloher.zip",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-1.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-1.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Taylor-Lösung der Aufgabe 2.pdf",
+      "destination": "/assets/downloads/analysis-2/taylor-loesung-der-aufgabe-2.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-3.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-3.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-3-Ausarbeitung.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-3-ausarbeitung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-4.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-5.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-5.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-6.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-6.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium 2-7.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-7.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-8.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-8.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-9.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-9.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium Kompaktheit.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-kompaktheit.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-10.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-10.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium-2-11.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-11.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Ana-2-Bonusaufgaben-1.pdf",
+      "destination": "/assets/downloads/analysis-2/ana-2-bonusaufgaben-1.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2.Bonusaufgaben mit Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-2/2-bonusaufgaben-mit-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Analysis-II-Tutorium-Aufgabenblatt.pdf",
+      "destination": "/assets/downloads/analysis-2/analysis-ii-tutorium-aufgabenblatt.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Mini-Test_Analysis_II.pdf",
+      "destination": "/assets/downloads/analysis-2/mini-test-analysis-ii.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Ana-2-Zusammenfassung-1.pdf",
+      "destination": "/assets/downloads/analysis-2/ana-2-zusammenfassung-1.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Ana-2-Zusammenfassung-2.pdf",
+      "destination": "/assets/downloads/analysis-2/ana-2-zusammenfassung-2.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Ana-2-Zusammenfassung-4.pdf",
+      "destination": "/assets/downloads/analysis-2/ana-2-zusammenfassung-4.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Ana-2-Zusammenfassung-3.pdf",
+      "destination": "/assets/downloads/analysis-2/ana-2-zusammenfassung-3.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/flaechen-im-raum.pdf",
+      "destination": "/assets/downloads/analysis-2/flaechen-im-raum.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/linearisierung.pdf",
+      "destination": "/assets/downloads/analysis-2/linearisierung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/sattel.pdf",
+      "destination": "/assets/downloads/analysis-2/sattel.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/vektorfeld.pdf",
+      "destination": "/assets/downloads/analysis-2/vektorfeld.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/farbskalengraphiken.pdf",
+      "destination": "/assets/downloads/analysis-2/farbskalengraphiken.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/lsg-aktivierungselemente1.1.pdf",
+      "destination": "/assets/downloads/analysis-2/lsg-aktivierungselemente1-1.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/lsg-aktivierungselemente1.2.pdf",
+      "destination": "/assets/downloads/analysis-2/lsg-aktivierungselemente1-2.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/lsg-aktivierungselemente1.3.pdf",
+      "destination": "/assets/downloads/analysis-2/lsg-aktivierungselemente1-3.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/lsg-aktivierungselemente1.5.pdf",
+      "destination": "/assets/downloads/analysis-2/lsg-aktivierungselemente1-5.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/skript-merkl.pdf",
+      "destination": "/assets/downloads/analysis-2/skript-merkl.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Skript-Müller.pdf",
+      "destination": "/assets/downloads/analysis-2/skript-mueller.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/AnalysisII-Skript-Georg-Tamme.pdf",
+      "destination": "/assets/downloads/analysis-2/analysisii-skript-georg-tamme.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Merkl-Übung-Ana-2-Lösunge.zip",
+      "destination": "/assets/downloads/analysis-2/merkl-uebung-ana-2-loesunge.zip",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+        }
       ]
     },
-    { "source": "/assets/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/assets/vendor/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/assets/img/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] },
-    { "source": "/assets/downloads/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }] },
-    { "source": "/assets/(css|js)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }] },
-    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }, { "key": "Service-Worker-Allowed", "value": "/" }] },
-    { "source": "/manifest.json", "headers": [{ "key": "Content-Type", "value": "application/manifest+json" }] }
+    {
+      "source": "/assets/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/downloads/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    }
   ]
 }

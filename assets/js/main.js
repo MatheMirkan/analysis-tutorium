@@ -53,6 +53,19 @@
     if (b) { e.preventDefault(); window.copyText(b.getAttribute('data-copy'), b); }
   });
 
+  /* ---------- Drucken: alle aufklappbaren Abschnitte öffnen, danach zurücksetzen ---------- */
+  var printOpened = [];
+  window.addEventListener('beforeprint', function () {
+    printOpened = Array.prototype.filter.call(document.querySelectorAll('details:not([open])'), function (d) { return !d.closest('[data-uebung], .quiz, .klausur'); });
+    printOpened.forEach(function (d) { d.open = true; });
+  });
+  window.addEventListener('afterprint', function () { printOpened.forEach(function (d) { d.open = false; }); printOpened = []; });
+
+  /* ---------- Offline-Modus (Service Worker) ---------- */
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
+  }
+
   /* ---------- Jahreszahl im Footer ---------- */
   document.querySelectorAll('[data-year]').forEach(function (el) {
     el.textContent = new Date().getFullYear();
