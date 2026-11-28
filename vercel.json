@@ -48,17 +48,7 @@
       "permanent": true
     },
     {
-      "source": "/analysis-3-material%2F%3Afile\\*",
-      "destination": "/assets/downloads/analysis-3/:file*",
-      "permanent": true
-    },
-    {
       "source": "/lineare-algebra-1-material/:file*",
-      "destination": "/assets/downloads/lineare-algebra-1/:file*",
-      "permanent": true
-    },
-    {
-      "source": "/lineare-algebra-1-material%2F%3Afile\\*",
       "destination": "/assets/downloads/lineare-algebra-1/:file*",
       "permanent": true
     },
