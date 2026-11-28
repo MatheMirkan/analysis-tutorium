@@ -48,7 +48,17 @@
       "permanent": true
     },
     {
+      "source": "/analysis-3-material%2F%3Afile\\*",
+      "destination": "/assets/downloads/analysis-3/:file*",
+      "permanent": true
+    },
+    {
       "source": "/lineare-algebra-1-material/:file*",
+      "destination": "/assets/downloads/lineare-algebra-1/:file*",
+      "permanent": true
+    },
+    {
+      "source": "/lineare-algebra-1-material%2F%3Afile\\*",
       "destination": "/assets/downloads/lineare-algebra-1/:file*",
       "permanent": true
     },
@@ -128,6 +138,11 @@
       "permanent": true
     },
     {
+      "source": "/Analysis-Mini-Klausur-L%C3%B6sung.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis-mini-klausur-loesung.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Klausur_Tutorium.pdf",
       "destination": "/assets/downloads/analysis-1/klausur-tutorium.pdf",
       "permanent": true
@@ -138,7 +153,17 @@
       "permanent": true
     },
     {
+      "source": "/Ordnung-K%C3%B6rper.pdf",
+      "destination": "/assets/downloads/analysis-1/ordnung-koerper.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Erklärung \\+ Aufgabe \\+ Musterlösung.pdf",
+      "destination": "/assets/downloads/analysis-1/erklaerung-aufgabe-musterloesung.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Erkl%C3%A4rung%20\\+%20Aufgabe%20\\+%20Musterl%C3%B6sung.pdf",
       "destination": "/assets/downloads/analysis-1/erklaerung-aufgabe-musterloesung.pdf",
       "permanent": true
     },
@@ -238,6 +263,11 @@
       "permanent": true
     },
     {
+      "source": "/Konvergenzkriterien-f%C3%BCr-Reihen.pdf",
+      "destination": "/assets/downloads/analysis-1/konvergenzkriterien-fuer-reihen.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Konvergenzradius-A.pdf",
       "destination": "/assets/downloads/analysis-1/konvergenzradius-a.pdf",
       "permanent": true
@@ -253,7 +283,17 @@
       "permanent": true
     },
     {
+      "source": "/Gleichmae%C3%9Fige-Konvergenz.pdf",
+      "destination": "/assets/downloads/analysis-1/gleichmaessige-konvergenz.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Funktionen und Stetigkeit.pdf",
+      "destination": "/assets/downloads/analysis-1/funktionen-und-stetigkeit.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Funktionen%20und%20Stetigkeit.pdf",
       "destination": "/assets/downloads/analysis-1/funktionen-und-stetigkeit.pdf",
       "permanent": true
     },
@@ -288,12 +328,27 @@
       "permanent": true
     },
     {
+      "source": "/Induktion-Aufgaben-L%C3%B6sungen-A.pdf",
+      "destination": "/assets/downloads/analysis-1/induktion-aufgaben-loesungen-a.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Induktion-Aufgaben-Lösungen-B.pdf",
       "destination": "/assets/downloads/analysis-1/induktion-aufgaben-loesungen-b.pdf",
       "permanent": true
     },
     {
+      "source": "/Induktion-Aufgaben-L%C3%B6sungen-B.pdf",
+      "destination": "/assets/downloads/analysis-1/induktion-aufgaben-loesungen-b.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Summenzeichen-Aufgaben-Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-1/summenzeichen-aufgaben-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Summenzeichen-Aufgaben-L%C3%B6sungen.pdf",
       "destination": "/assets/downloads/analysis-1/summenzeichen-aufgaben-loesungen.pdf",
       "permanent": true
     },
@@ -318,7 +373,17 @@
       "permanent": true
     },
     {
+      "source": "/Stetigkeit-Aufgaben-L%C3%B6sung.pdf",
+      "destination": "/assets/downloads/analysis-1/stetigkeit-aufgaben-loesung.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Integral-Aufgaben-Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-1/integral-aufgaben-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Integral-Aufgaben-L%C3%B6sungen.pdf",
       "destination": "/assets/downloads/analysis-1/integral-aufgaben-loesungen.pdf",
       "permanent": true
     },
@@ -329,6 +394,11 @@
     },
     {
       "source": "/Analysis-Aufgaben-Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-1/analysis-aufgaben-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Analysis-Aufgaben-L%C3%B6sungen.pdf",
       "destination": "/assets/downloads/analysis-1/analysis-aufgaben-loesungen.pdf",
       "permanent": true
     },
@@ -378,6 +448,11 @@
       "permanent": true
     },
     {
+      "source": "/l%C3%B6sung-aktivierungselemente-merkl.zip",
+      "destination": "/assets/downloads/analysis-1/loesung-aktivierungselemente-merkl.zip",
+      "permanent": true
+    },
+    {
       "source": "/martin-schottenloher.zip",
       "destination": "/assets/downloads/analysis-1/martin-schottenloher.zip",
       "permanent": true
@@ -389,6 +464,11 @@
     },
     {
       "source": "/Taylor-Lösung der Aufgabe 2.pdf",
+      "destination": "/assets/downloads/analysis-2/taylor-loesung-der-aufgabe-2.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Taylor-L%C3%B6sung%20der%20Aufgabe%202.pdf",
       "destination": "/assets/downloads/analysis-2/taylor-loesung-der-aufgabe-2.pdf",
       "permanent": true
     },
@@ -423,6 +503,11 @@
       "permanent": true
     },
     {
+      "source": "/Tutorium%202-7.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-2-7.pdf",
+      "permanent": true
+    },
+    {
       "source": "/Tutorium-2-8.pdf",
       "destination": "/assets/downloads/analysis-2/tutorium-2-8.pdf",
       "permanent": true
@@ -434,6 +519,11 @@
     },
     {
       "source": "/Tutorium Kompaktheit.pdf",
+      "destination": "/assets/downloads/analysis-2/tutorium-kompaktheit.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/Tutorium%20Kompaktheit.pdf",
       "destination": "/assets/downloads/analysis-2/tutorium-kompaktheit.pdf",
       "permanent": true
     },
@@ -454,6 +544,11 @@
     },
     {
       "source": "/2.Bonusaufgaben mit Lösungen.pdf",
+      "destination": "/assets/downloads/analysis-2/2-bonusaufgaben-mit-loesungen.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/2.Bonusaufgaben%20mit%20L%C3%B6sungen.pdf",
       "destination": "/assets/downloads/analysis-2/2-bonusaufgaben-mit-loesungen.pdf",
       "permanent": true
     },
@@ -543,12 +638,22 @@
       "permanent": true
     },
     {
+      "source": "/Skript-M%C3%BCller.pdf",
+      "destination": "/assets/downloads/analysis-2/skript-mueller.pdf",
+      "permanent": true
+    },
+    {
       "source": "/AnalysisII-Skript-Georg-Tamme.pdf",
       "destination": "/assets/downloads/analysis-2/analysisii-skript-georg-tamme.pdf",
       "permanent": true
     },
     {
       "source": "/Merkl-Übung-Ana-2-Lösunge.zip",
+      "destination": "/assets/downloads/analysis-2/merkl-uebung-ana-2-loesunge.zip",
+      "permanent": true
+    },
+    {
+      "source": "/Merkl-%C3%9Cbung-Ana-2-L%C3%B6sunge.zip",
       "destination": "/assets/downloads/analysis-2/merkl-uebung-ana-2-loesunge.zip",
       "permanent": true
     }
