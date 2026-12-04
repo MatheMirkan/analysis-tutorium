@@ -1455,8 +1455,214 @@
     draw();
   }
 
+  /* ---------- Interaktive Skizze: Gauß-Werkstatt (§ 7) ---------- */
+  function gaussExplorable(host) {
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
+    function Q(p, q) { if (q === undefined) q = 1; if (q < 0) { p = -p; q = -q; } var g = gcd(p, q); return { p: p / g, q: q / g }; }
+    var add = function (a, b) { return Q(a.p * b.q + b.p * a.q, a.q * b.q); };
+    var mul = function (a, b) { return Q(a.p * b.p, a.q * b.q); };
+    var inv = function (a) { return Q(a.q, a.p); };
+    var neg = function (a) { return Q(-a.p, a.q); };
+    var isZ = function (a) { return a.p === 0; };
+    var str = function (a) { return a.q === 1 ? String(a.p).replace('-', '−') : (a.p < 0 ? '−' : '') + Math.abs(a.p) + '/' + a.q; };
+    var presets = {
+      eindeutig: { label: 'eindeutig lösbar', m: [[2, 1, -1, 1], [1, -1, 2, 5], [3, 2, 1, 10]] },
+      frei: { label: 'freie Variable', m: [[1, 2, -1, 3], [2, 4, 1, 9], [1, 2, 2, 6]] },
+      unloesbar: { label: 'unlösbar', m: [[1, 1, 1, 2], [1, 2, 3, 3], [2, 3, 4, 7]] },
+      blatt: { label: 'Blatt 7, A1 (a)', m: [[1, -4, 0, 0, 7, 0], [0, 0, 1, 0, -2, 0], [0, 0, 0, 1, 3, 0], [0, 0, 0, 0, 0, 0]] }
+    };
+    host.innerHTML =
+      '<div class="gauss">' +
+      '<div class="ex-presets">' + Object.keys(presets).map(function (k) { return '<button type="button" data-gp="' + k + '">' + presets[k].label + '</button>'; }).join('') + '<button type="button" data-gp="zufall">Zufallssystem</button></div>' +
+      '<div class="gauss-wrap"><table class="gauss-m" aria-label="Erweiterte Koeffizientenmatrix"></table></div>' +
+      '<p class="gauss-op" aria-live="polite"></p>' +
+      '<div class="ex-presets"><button type="button" class="is-on" data-gs="next">Nächster Schritt →</button><button type="button" data-gs="all">Bis zum Ende</button><button type="button" data-gs="reset">Von vorn</button></div>' +
+      '<div class="gauss-res" aria-live="polite"></div></div>';
+    var tbl = host.querySelector('.gauss-m'), opEl = host.querySelector('.gauss-op'), resEl = host.querySelector('.gauss-res');
+    var M, start, rows, cols, r, c, changed, done, steps;
+    function load(m) { start = m.map(function (row) { return row.slice(); }); reset(); }
+    function reset() {
+      M = start.map(function (row) { return row.map(function (x) { return Q(x); }); });
+      rows = M.length; cols = M[0].length; r = 0; c = 0; changed = -1; done = false; steps = 0; phase = null;
+      opEl.textContent = 'Ausgangsmatrix (A | b). Klicke auf „Nächster Schritt“.'; resEl.innerHTML = ''; draw();
+    }
+    var phase = null; /* null: Kopf suchen; {row, col, i}: unter/über dem Kopf ausräumen */
+    function step() {
+      if (done) return false;
+      if (phase) {
+        while (phase.i < rows && (phase.i === phase.row || isZ(M[phase.i][phase.col]))) phase.i++;
+        if (phase.i < rows) {
+          var i = phase.i, f = neg(M[i][phase.col]);
+          M[i] = M[i].map(function (x, j) { return add(x, mul(f, M[phase.row][j])); });
+          changed = i; opEl.innerHTML = '<b>A<sub>' + (phase.row + 1) + ',' + (i + 1) + ',' + str(f) + '</b>: das ' + str(f) + '-Fache von Zeile ' + (phase.row + 1) + ' zu Zeile ' + (i + 1) + ' addieren – die Spalte des Kopfes wird dort 0.';
+          phase.i++; steps++; draw(); return true;
+        }
+        phase = null; r++; c++;
+      }
+      while (c < cols - 1) {
+        var p = -1;
+        for (var k = r; k < rows; k++) if (!isZ(M[k][c])) { p = k; break; }
+        if (p < 0) { c++; continue; }
+        if (p !== r) { var t = M[p]; M[p] = M[r]; M[r] = t; changed = r; opEl.innerHTML = '<b>V<sub>' + (r + 1) + ',' + (p + 1) + '</b>: Zeilen ' + (r + 1) + ' und ' + (p + 1) + ' tauschen, damit oben ein Eintrag ≠ 0 steht.'; steps++; draw(); return true; }
+        if (!(M[r][c].p === 1 && M[r][c].q === 1)) {
+          var l = inv(M[r][c]); M[r] = M[r].map(function (x) { return mul(x, l); });
+          changed = r; opEl.innerHTML = '<b>M<sub>' + (r + 1) + ',' + str(l) + '</b>: Zeile ' + (r + 1) + ' mit ' + str(l) + ' multiplizieren – der Kopf wird 1.'; phase = { row: r, col: c, i: 0 }; steps++; draw(); return true;
+        }
+        phase = { row: r, col: c, i: 0 }; return step();
+      }
+      done = true; changed = -1; finish(); draw(); return false;
+    }
+    function finish() {
+      var heads = [];
+      M.forEach(function (row) { for (var j = 0; j < cols; j++) if (!isZ(row[j])) { heads.push(j); break; } });
+      var n = cols - 1, rr = heads.length, unl = heads.indexOf(n) >= 0;
+      var S = []; for (var j = 0; j < n; j++) if (heads.indexOf(j) < 0) S.push(j);
+      var kz = 'r = ' + rr + (rr ? ', ' + heads.map(function (h, i) { return 'j' + '₁₂₃₄₅₆'[i] + ' = ' + (h + 1); }).join(', ') : '');
+      var html = '<p><b>Normierte ZSF erreicht</b> (' + steps + ' Umformungen). Kennzahlen: ' + kz + '.</p>';
+      if (unl) html += '<p class="gauss-bad">Ein Kopf steht in der b-Spalte: Die Zeile heißt 0 = 1. Das System ist <b>unlösbar</b>, 𝓛 = ∅ (Satz 7.5).</p>';
+      else {
+        var w = []; for (j = 0; j < n; j++) w.push(Q(0));
+        heads.forEach(function (h, i) { w[h] = M[i][n]; });
+        var x = 'x' , vec = function (v) { return '(' + v.map(str).join(', ') + ')'; };
+        html += '<p>Spezielle Lösung (b auf die Kopfspalten verteilen): w = ' + vec(w) + '.</p>';
+        if (!S.length) html += '<p class="gauss-ok">Keine freie Spalte, S = ∅: <b>eindeutig lösbar</b>, 𝓛 = {' + vec(w) + '}.</p>';
+        else {
+          var vs = S.map(function (l) { var v = []; for (var j = 0; j < n; j++) v.push(Q(0)); v[l] = Q(1); heads.forEach(function (h, i) { v[h] = neg(M[i][l]); }); return { l: l, v: v }; });
+          html += '<p>Freie Spalten S = {' + S.map(function (l) { return l + 1; }).join(', ') + '}, dazu ' + vs.map(function (o) { return 'v' + (o.l + 1) + ' = ' + vec(o.v); }).join(', ') + ' (Satz 7.4).</p>';
+          html += '<p class="gauss-ok">𝓛 = w + {' + vs.map(function (o, i) { return 'λ' + '₁₂₃₄₅'[i] + '·v' + (o.l + 1); }).join(' + ') + '} – unendlich viele Lösungen über ℝ.</p>';
+        }
+      }
+      resEl.innerHTML = html;
+    }
+    function draw() {
+      tbl.innerHTML = M.map(function (row, i) {
+        var lead = -1; for (var j = 0; j < cols; j++) if (!isZ(row[j])) { lead = j; break; }
+        return '<tr class="' + (i === changed ? 'is-changed' : '') + '"><th>Z' + (i + 1) + '</th>' + row.map(function (x, j) {
+          return '<td class="' + (j === cols - 1 ? 'is-b ' : '') + (j === lead && done ? 'is-head' : '') + '">' + str(x) + '</td>';
+        }).join('') + '</tr>';
+      }).join('');
+    }
+    function random() {
+      var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }, x = [R(-3, 3), R(-3, 3), R(-3, 3)], m = [];
+      for (var i = 0; i < 3; i++) { var row = [R(-3, 3), R(-3, 3), R(-3, 3)]; if (row.every(function (v) { return !v; })) row[i] = 1; row.push(row[0] * x[0] + row[1] * x[1] + row[2] * x[2]); m.push(row); }
+      return m;
+    }
+    host.querySelectorAll('[data-gp]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-gp'); host.querySelectorAll('[data-gp]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); load(k === 'zufall' ? random() : presets[k].m); }); });
+    host.querySelector('[data-gs="next"]').addEventListener('click', step);
+    host.querySelector('[data-gs="all"]').addEventListener('click', function () { var g = 0; while (step() && g++ < 200) {} });
+    host.querySelector('[data-gs="reset"]').addEventListener('click', reset);
+    host.querySelector('[data-gp="eindeutig"]').classList.add('is-on');
+    load(presets.eindeutig.m);
+  }
+
+  /* ---------- Interaktive Skizze: Basis-Labor im R² (§ 8) ---------- */
+  function basisExplorable(host) {
+    var W = 360, c = 180, u = 36;
+    host.innerHTML = '<div class="ex-grid"><svg class="ex-svg" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Zwei Vektoren v1 und v2, das von ihnen aufgespannte Gitter und ein Vektor w"></svg>' +
+      '<div class="ex-panel"><div class="ex-cells">' +
+      [['a', 'v₁ x'], ['b', 'v₁ y'], ['cc', 'v₂ x'], ['d', 'v₂ y']].map(function (k) { return '<label>' + k[1] + '<input type="range" min="-3" max="3" step="0.5" data-k="' + k[0] + '"><output data-o="' + k[0] + '"></output></label>'; }).join('') +
+      '</div><div class="ex-presets"><button type="button" data-bp="std">Einheitsvektoren</button><button type="button" data-bp="schief">schiefe Basis</button><button type="button" data-bp="abh">linear abhängig</button></div>' +
+      '<dl class="ex-read"><dt>linear unabhängig?</dt><dd data-r="lu"></dd><dt>Spann</dt><dd data-r="span"></dd><dt>w = (3, 2) in Koordinaten</dt><dd data-r="koord"></dd></dl><p class="ex-hint" data-r="hint"></p></div></div>';
+    var svg = host.querySelector('svg'), ins = {}, outs = {}, reads = {};
+    host.querySelectorAll('input').forEach(function (i) { ins[i.getAttribute('data-k')] = i; });
+    host.querySelectorAll('output').forEach(function (o) { outs[o.getAttribute('data-o')] = o; });
+    host.querySelectorAll('[data-r]').forEach(function (x) { reads[x.getAttribute('data-r')] = x; });
+    var P = function (x, y) { return [c + x * u, c - y * u]; };
+    var ln = function (p, q, cls) { return '<line class="' + cls + '" x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '"/>'; };
+    var arrow = function (v, cls, lbl) {
+      var p = P(0, 0), q = P(v[0], v[1]), dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy);
+      if (n < 1) return '<circle class="' + cls + '-head" cx="' + q[0] + '" cy="' + q[1] + '" r="4"/>';
+      var ux = dx / n, uy = dy / n, hx = q[0] - ux * 10, hy = q[1] - uy * 10;
+      return ln(p, q, cls) + '<polygon class="' + cls + '-head" points="' + q[0].toFixed(1) + ',' + q[1].toFixed(1) + ' ' + (hx - uy * 4.5).toFixed(1) + ',' + (hy + ux * 4.5).toFixed(1) + ' ' + (hx + uy * 4.5).toFixed(1) + ',' + (hy - ux * 4.5).toFixed(1) + '"/>' +
+        '<text class="ex-lbl" x="' + (q[0] + 6).toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + lbl + '</text>';
+    };
+    var f2 = function (x) { var r = Math.round(x * 100) / 100; return String(r).replace('.', ',').replace('-', '−'); };
+    function draw() {
+      var a = +ins.a.value, b = +ins.b.value, cc = +ins.cc.value, d = +ins.d.value;
+      ['a', 'b', 'cc', 'd'].forEach(function (k) { outs[k].value = f2(+ins[k].value); });
+      var det = a * d - b * cc, s = '';
+      for (var i = -5; i <= 5; i++) s += ln(P(i, -5.5), P(i, 5.5), 'ex-line') + ln(P(-5.5, i), P(5.5, i), 'ex-line');
+      s += ln(P(0, -5.5), P(0, 5.5), 'ex-axis') + ln(P(-5.5, 0), P(5.5, 0), 'ex-axis');
+      var w = [3, 2];
+      if (Math.abs(det) > 1e-9) {
+        for (var k = -8; k <= 8; k++) {
+          s += ln(P(k * a - 9 * cc, k * b - 9 * d), P(k * a + 9 * cc, k * b + 9 * d), 'bs-grid') + ln(P(k * cc - 9 * a, k * d - 9 * b), P(k * cc + 9 * a, k * d + 9 * b), 'bs-grid');
+        }
+        var l1 = (w[0] * d - w[1] * cc) / det, l2 = (a * w[1] - b * w[0]) / det;
+        s += '<polyline class="bs-path" fill="none" points="' + [P(0, 0), P(l1 * a, l1 * b), P(w[0], w[1])].map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>';
+        reads.lu.innerHTML = '<span class="rel-ok">✓ ja</span> <span class="rel-why">det = ' + f2(det) + ' ≠ 0</span>';
+        reads.span.textContent = 'ganz ℝ² – eine Basis';
+        reads.koord.textContent = 'w = ' + f2(l1) + '·v₁ + ' + f2(l2) + '·v₂';
+        reads.hint.textContent = 'Zwei linear unabhängige Vektoren im ℝ² bilden eine Basis (Folgerung 8.10, dim ℝ² = 2). Die Koordinaten von w sind eindeutig: der goldene Weg geht erst entlang v₁, dann entlang v₂.';
+      } else {
+        var dir = Math.hypot(a, b) > 1e-9 ? [a, b] : [cc, d];
+        if (Math.hypot(dir[0], dir[1]) > 1e-9) s += ln(P(-9 * dir[0], -9 * dir[1]), P(9 * dir[0], 9 * dir[1]), 'uv-set');
+        reads.lu.innerHTML = '<span class="rel-no">✗ nein</span> <span class="rel-why">det = 0</span>';
+        reads.span.textContent = Math.hypot(dir[0], dir[1]) > 1e-9 ? 'nur eine Gerade durch 0' : 'nur {0}';
+        reads.koord.textContent = 'w liegt (meist) nicht im Spann';
+        reads.hint.textContent = 'Ein Vektor ist Vielfaches des anderen (oder null): Proposition 8.5 – die Menge ist linear abhängig und erzeugt nicht den ganzen ℝ².';
+      }
+      s += arrow([a, b], 'uv-v', 'v₁') + arrow([cc, d], 'uv-v', 'v₂');
+      var q = P(w[0], w[1]); s += '<circle class="uv-dot" cx="' + q[0] + '" cy="' + q[1] + '" r="5"/><text class="ex-lbl" x="' + (q[0] + 8) + '" y="' + (q[1] + 16) + '">w</text>';
+      svg.innerHTML = s;
+    }
+    var presets = { std: [1, 0, 0, 1], schief: [2, 0.5, 0.5, 1.5], abh: [1, 2, -0.5, -1] };
+    function set(v) { ['a', 'b', 'cc', 'd'].forEach(function (k, i) { ins[k].value = v[i]; }); draw(); }
+    host.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', draw); });
+    host.querySelectorAll('[data-bp]').forEach(function (b) { b.addEventListener('click', function () { set(presets[b.getAttribute('data-bp')]); }); });
+    set(presets.schief);
+  }
+
+  /* ---------- Interaktive Skizze: Treppen unter dem Graphen (Satz 19.7) ---------- */
+  function treppeExplorable(host) {
+    var W = 440, H = 300, x0 = 36, y0 = 270, sx = 96, sy = 62;
+    var f = function (x) { return 1.6 + 1.25 * Math.sin(1.3 * x) + 0.35 * x; };
+    host.innerHTML = '<div class="ex-grid"><svg class="ex-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Graph einer Funktion f auf [0, 4] mit der einfachen Funktion phi k darunter"></svg>' +
+      '<div class="ex-panel"><label class="ex-slider">Stufe k<input type="range" min="1" max="6" step="1" value="4"><output></output></label>' +
+      '<dl class="ex-read"><dt>Streifenhöhe</dt><dd data-r="h"></dd><dt>Werte von φₖ</dt><dd data-r="n"></dd><dt>∫ φₖ dλ</dt><dd data-r="i"></dd><dt>∫ f dλ</dt><dd data-r="f"></dd></dl><p class="ex-hint" data-r="hint"></p></div></div>';
+    var svg = host.querySelector('svg'), sl = host.querySelector('input'), out = host.querySelector('output'), reads = {};
+    host.querySelectorAll('[data-r]').forEach(function (x) { reads[x.getAttribute('data-r')] = x; });
+    var X = function (x) { return x0 + x * sx; }, Y = function (y) { return y0 - y * sy; };
+    var N = 800, dx = 4 / N, total = 0; for (var i = 0; i < N; i++) total += f((i + 0.5) * dx) * dx;
+    var de = function (v) { return (Math.round(v * 1000) / 1000).toFixed(3).replace('.', ','); };
+    function draw() {
+      var k = +sl.value, h = Math.pow(2, -k), s = '', integral = 0, vals = {};
+      out.value = 'k = ' + k;
+      for (var t = 0; t <= 4; t++) s += '<line class="ex-line" x1="' + X(0) + '" y1="' + Y(t) + '" x2="' + X(4) + '" y2="' + Y(t) + '"/>';
+      var cur = null, segStart = 0;
+      var phi = function (x) { var v = f(x); return v >= k ? k : Math.floor(v / h) * h; };
+      for (i = 0; i <= N; i++) {
+        var x = i * dx, v = i < N ? phi(x + dx / 2) : null;
+        if (v !== cur) {
+          if (cur !== null && cur > 0) s += '<rect class="tr-bar" x="' + X(segStart).toFixed(2) + '" y="' + Y(cur).toFixed(2) + '" width="' + (X(x) - X(segStart)).toFixed(2) + '" height="' + (cur * sy).toFixed(2) + '"/>';
+          cur = v; segStart = x;
+        }
+        if (i < N) { integral += v * dx; vals[v] = 1; }
+      }
+      var pts = []; for (i = 0; i <= 160; i++) { var xx = i * 4 / 160; pts.push(X(xx).toFixed(1) + ',' + Y(f(xx)).toFixed(1)); }
+      s += '<polyline class="ex-sol" points="' + pts.join(' ') + '"/>';
+      s += '<line class="ex-axis" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(4) + '" y2="' + Y(0) + '"/><line class="ex-axis" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(4.2) + '"/>';
+      for (t = 0; t <= 4; t++) s += '<text class="ex-lbl" x="' + (X(t) - 4) + '" y="' + (y0 + 18) + '">' + t + '</text>';
+      s += '<text class="ex-lbl" x="' + (X(3.55)) + '" y="' + (Y(f(3.55)) - 10) + '">f</text>';
+      svg.innerHTML = s;
+      reads.h.textContent = '2^(−' + k + ') = ' + String(h).replace('.', ',');
+      reads.n.textContent = Object.keys(vals).length + ' verschiedene';
+      reads.i.textContent = de(integral);
+      reads.f.textContent = de(total);
+      var fmax = 0; for (i = 0; i <= N; i++) fmax = Math.max(fmax, f(i * dx));
+      reads.hint.textContent = (fmax < k
+        ? 'Hier ist f < k überall, also ist der Abstand zwischen φₖ und f kleiner als die Streifenhöhe: Fehler ' + de(total - integral) + ' < 4 · 2^(−k) = ' + String(4 * h).replace('.', ',') + '. '
+        : 'Wo f ≥ k ist, wird φₖ bei k abgeschnitten (die Menge Cₖ = {f ≥ k}) – deshalb ist der Fehler bei kleinem k noch groß. ')
+        + 'Beim Schritt k → k+1 wird jeder Streifen halbiert: Die Treppe kann nur höher werden, die Integrale wachsen monoton.';
+    }
+    sl.addEventListener('input', draw); draw();
+  }
+
   document.querySelectorAll('[data-explorable]').forEach(function (host) {
     var kind = host.getAttribute('data-explorable');
+    if (kind === 'gauss') gaussExplorable(host);
+    if (kind === 'basis') basisExplorable(host);
+    if (kind === 'treppe') treppeExplorable(host);
     if (kind === 'uvr') uvrExplorable(host);
     if (kind === 'verkn') verknExplorable(host);
     if (kind === 'dyadic') dyadicExplorable(host);
@@ -1588,9 +1794,31 @@
           ['(|x|,\\ y)', false, '\\(f(-1, 0) = (1, 0)\\), aber \\(-f(1, 0) = (-1, 0)\\).']];
         var f = pick(F);
         return { q: 'Ist \\(f\\colon \\mathbb{R}^2 \\to \\mathbb{R}^2\\), \\(f(x, y) = ' + f[0] + '\\) linear?', choices: ['ja', 'nein'], answer: f[1] ? 'ja' : 'nein', why: f[2] };
+      } },
+      { id: 'kennz', label: 'Lösungen zählen', make: function () {
+        var p = pick([2, 3, 5, 7]), n = rnd(3, 6), r = rnd(1, n), unl = Math.random() < .25;
+        if (unl) return { q: 'Die erweiterte Koeffizientenmatrix eines LGS über \\(\\mathbb{F}_' + p + '\\) mit ' + n + ' Unbekannten hat in normierter ZSF ' + r + ' Köpfe in den Variablenspalten und einen weiteren Kopf in der \\(b\\)-Spalte. Wie viele Lösungen gibt es?', num: 0,
+          why: 'Ein Kopf in der \\(b\\)-Spalte bedeutet die Zeile \\(0 = 1\\): Das System ist unlösbar (Satz 7.5), also 0 Lösungen.' };
+        return { q: 'Ein LGS über \\(\\mathbb{F}_' + p + '\\) mit ' + n + ' Unbekannten hat in normierter ZSF \\(r = ' + r + '\\) Zeilenköpfe, keiner davon in der \\(b\\)-Spalte. Wie viele Lösungen hat es?', num: Math.pow(p, n - r),
+          why: 'Es gibt \\(|S| = n - r = ' + (n - r) + '\\) freie Variablen, jede kann \\(' + p + '\\) Werte annehmen: \\(' + p + '^{' + (n - r) + '} = ' + Math.pow(p, n - r) + '\\) Lösungen.' };
+      } },
+      { id: 'linunab', label: 'Linear unabhängig?', make: function () {
+        var v = function () { return rnd(-4, 4); }, a = [v(), v()], b = [v(), v()];
+        if (Math.random() < .4) { var t = pick([-2, -1, 2, 3]); b = [t * a[0], t * a[1]]; }
+        var det = a[0] * b[1] - a[1] * b[0], ok = det !== 0;
+        return { q: 'Sind \\(v_1 = (' + a[0] + ', ' + a[1] + ')\\) und \\(v_2 = (' + b[0] + ', ' + b[1] + ')\\) im \\(\\mathbb{R}^2\\) linear unabhängig?', choices: ['ja', 'nein'], answer: ok ? 'ja' : 'nein',
+          why: ok ? 'Keiner ist ein Vielfaches des anderen: \\(' + a[0] + ' \\cdot ' + (b[1] < 0 ? '(' + b[1] + ')' : b[1]) + ' - ' + (a[1] < 0 ? '(' + a[1] + ')' : a[1]) + ' \\cdot ' + (b[0] < 0 ? '(' + b[0] + ')' : b[0]) + ' = ' + det + ' \\neq 0\\). Zwei unabhängige Vektoren im \\(\\mathbb{R}^2\\) bilden sogar eine Basis.'
+            : (a[0] === 0 && a[1] === 0 || b[0] === 0 && b[1] === 0 ? 'Einer der Vektoren ist der Nullvektor – eine Menge mit \\(0\\) ist immer linear abhängig.' : 'Die Vektoren liegen auf einer Geraden: \\(' + a[0] + ' \\cdot ' + (b[1] < 0 ? '(' + b[1] + ')' : b[1]) + ' - ' + (a[1] < 0 ? '(' + a[1] + ')' : a[1]) + ' \\cdot ' + (b[0] < 0 ? '(' + b[0] + ')' : b[0]) + ' = 0\\), einer ist ein Vielfaches des anderen.') };
       } }
     ],
     a3: [
+      { id: 'einfach', label: 'Integral einfacher Funktionen', make: function () {
+        var c1 = rnd(1, 6), c2 = rnd(1, 6), a = rnd(0, 2), l1 = rnd(1, 3), l2 = rnd(1, 4), b = a + l1, e = b + l2;
+        if (Math.random() < .3) { var p = rnd(0, 6); return { q: 'Berechne \\(\\int (' + c1 + '\\chi_{[' + a + ', ' + b + ')} + ' + c2 + '\\chi_{[' + b + ', ' + e + ')})\\, d\\delta_{' + p + '}\\) (Dirac-Maß in \\(' + p + '\\)).', num: p >= a && p < b ? c1 : (p >= b && p < e ? c2 : 0),
+          why: 'Beim Dirac-Maß zählt nur der Punkt \\(' + p + '\\): \\(\\int \\varphi\\, d\\delta_{' + p + '} = \\varphi(' + p + ')\\).' }; }
+        return { q: 'Berechne \\(\\int (' + c1 + '\\chi_{[' + a + ', ' + b + ')} + ' + c2 + '\\chi_{[' + b + ', ' + e + ')})\\, d\\lambda\\).', num: c1 * l1 + c2 * l2,
+          why: '\\(' + c1 + ' \\cdot \\lambda([' + a + ', ' + b + ')) + ' + c2 + ' \\cdot \\lambda([' + b + ', ' + e + ')) = ' + c1 + ' \\cdot ' + l1 + ' + ' + c2 + ' \\cdot ' + l2 + ' = ' + (c1 * l1 + c2 * l2) + '\\) (Definition 19.8).' };
+      } },
       { id: 'iter', label: 'Fixpunktiteration', make: function () {
         var A = pick([[1, 2], [1, 3], [-1, 2], [1, 4]]), b = rnd(-3, 3) || 1, x0 = rnd(-2, 4);
         var x1 = A[0] * x0 / A[1] + b, x2 = A[0] * x1 / A[1] + b, g = '\\(g(x) = ' + coef(A[0], A[1]) + 'x ' + (b < 0 ? '- ' + (-b) : '+ ' + b) + '\\)';

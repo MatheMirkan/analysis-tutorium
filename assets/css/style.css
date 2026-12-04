@@ -1290,3 +1290,31 @@ body{transition:background-color .3s ease,color .3s ease}
   a[href^="/assets/"]::after{content:" (mirkan-analysis.de" attr(href) ")";font-size:.75em;color:#555}
 }
 .lernbereich [id]{scroll-margin-top:4.2rem}
+
+/* Gauß-Werkstatt, Basis-Labor, Treppen (Dezember 2026) */
+.gauss-wrap{overflow-x:auto;margin:.9rem 0 .3rem}
+.gauss-m{border-collapse:separate;border-spacing:0;font-family:var(--sans);font-variant-numeric:tabular-nums;margin:0 auto}
+.gauss-m th{font-size:.7rem;font-weight:600;color:var(--ink-mute);padding:.35rem .6rem .35rem 0;text-align:right}
+.gauss-m td{min-width:3.1rem;text-align:center;padding:.45rem .55rem;font-size:.98rem;color:var(--ink);border-top:1px solid var(--line);transition:background-color .35s}
+.gauss-m tr:last-child td{border-bottom:1px solid var(--line)}
+.gauss-m td:first-of-type{border-left:2px solid var(--ink-soft)}
+.gauss-m td.is-b{border-left:1px dashed var(--line-strong);border-right:2px solid var(--ink-soft)}
+.gauss-m tr.is-changed td{background:var(--gold-faint)}
+.gauss-m td.is-head{color:var(--gold-text);font-weight:700}
+.gauss-op{min-height:2.6em;font-family:var(--sans);font-size:.9rem;line-height:1.6;color:var(--ink-soft);text-align:center}
+.gauss-op b{color:var(--ink);font-weight:600}
+.gauss-res{font-family:var(--sans);font-size:.9rem;line-height:1.7;color:var(--ink-soft)}
+.gauss-res p{margin-top:.4rem}
+.gauss-ok{color:var(--ink)}
+.gauss-bad{color:var(--warn)}
+.bs-grid{stroke:var(--gold);stroke-width:.8;opacity:.45}
+.bs-path{stroke:var(--gold);stroke-width:2.2;stroke-dasharray:5 4}
+.tr-bar{fill:var(--gold);opacity:.2;stroke:var(--gold);stroke-width:.6}
+
+/* Verfeinerung 12/2026: Kapitelziffer als ruhiges Wasserzeichen, weichere Wochenkarten */
+.modul[data-num]::after{content:attr(data-num);position:absolute;top:.4rem;right:1.2rem;font-family:var(--serif);font-weight:600;font-size:clamp(4.2rem,9vw,7.2rem);line-height:1;color:var(--gold);opacity:.07;pointer-events:none;letter-spacing:-.02em}
+.modul-head{position:relative;z-index:1}
+.week{transition:border-color .2s,box-shadow .25s var(--ease),transform .25s var(--ease)}
+.week:not([open]):hover{transform:translateY(-1px);box-shadow:0 14px 28px -24px rgba(26,25,22,.35)}
+.week[open]{box-shadow:0 18px 36px -30px rgba(26,25,22,.35)}
+@media print{.modul[data-num]::after{display:none}}
