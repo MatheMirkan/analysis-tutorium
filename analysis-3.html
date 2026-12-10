@@ -68,7 +68,7 @@
         <div class="phero-copy">
           <p class="eyebrow">Analysis III · Wintersemester 2026/27</p>
           <h1 class="phero-title">Analysis III<br /><em>vom Fixpunkt<br />bis zu Stokes.</em></h1>
-          <p class="phero-lead">Erst Fixpunkte, Umkehrsatz und Lagrange, dann der Kern des Semesters: Maße und Integration. Jedes Kapitel dreifach: Idee lesen, Skizze anfassen, Wissen prüfen.</p>
+          <p class="phero-lead">Erst Fixpunkte, Umkehrsatz und Lagrange, dann der Kern des Semesters: Maße und Integration. Jedes Kapitel dreifach: Idee lesen, Skizze ausprobieren, Wissen prüfen.</p>
           <dl class="pfacts"><div><dt>Mein Tutorium</dt><dd>Freitags, 10–12 Uhr<span>Mathematisches Institut · Raum B041</span></dd></div><div><dt>Stand</dt><dd>Kapitel 17 bis 19<span>bis Satz 19.14, das Lebesgue-Integral</span></dd></div><div><dt>Üben</dt><dd>Klausurmodus &amp; Karteikarten<span>Probeklausur mit 10, 20 oder 30 Fragen</span></dd></div></dl>
           <nav class="quicknav" aria-label="Abschnitte">
             <a class="qn-primary" href="#testen">Teste dein Wissen <span class="arr" aria-hidden="true">→</span></a>
@@ -251,7 +251,7 @@
       <header class="sec-head reveal">
         <p class="eyebrow">Verstehen &amp; Üben</p>
         <h2 class="sec-title">Dein Lernbereich</h2>
-        <p class="sec-sub">Teste zuerst, wo du stehst – im Klausurmodus oder ganz locker. Danach jedes Kapitel in drei Schritten: die Idee in einer Verständnisbox lesen, eine Skizze mit Reglern anfassen und das Wissen in einem kurzen Check prüfen.</p>
+        <p class="sec-sub">Teste zuerst, wo du stehst – im Klausurmodus oder ganz locker. Danach jedes Kapitel in drei Schritten: die Idee in einer Verständnisbox lesen, eine Skizze mit Reglern ausprobieren und das Wissen in einem kurzen Check prüfen.</p>
         <div class="sec-accent" aria-hidden="true"></div>
       </header>
 
@@ -285,7 +285,7 @@
 
       <div class="kapitel-head reveal" id="kapitel">
         <p class="eyebrow">Die Kapitel</p>
-        <h3 class="testen-title">Idee lesen, Skizze anfassen, Wissen prüfen</h3>
+        <h3 class="testen-title">Idee lesen, Skizze ausprobieren, Wissen prüfen</h3>
       </div>
       <div class="lernpfad reveal">
         <div class="lp-head">
@@ -315,7 +315,7 @@
               <div class="box-body"><p>Eine Abbildung \(f: X \to X\) heißt <em>Kontraktion</em>, wenn es ein \(\lambda < 1\) gibt mit \(d(f(x), f(y)) \le \lambda\, d(x,y)\) für alle \(x, y\). Je zwei Punkte rücken bei jedem Schritt um mindestens den Faktor \(\lambda\) zusammen. Ist \(X\) vollständig, besitzt \(f\) <strong>genau einen</strong> Fixpunkt \(x^* = f(x^*)\) – und die Iteration \(x_{n+1} = f(x_n)\) läuft von jedem Startwert dorthin.</p><p>Das ist mehr als ein Existenzsatz: Er liefert ein Verfahren und gleich die Fehlerschranke \(d(x_n, x^*) \le \frac{\lambda^n}{1-\lambda}\, d(x_1, x_0)\).</p></div>
             </details>
           <div class="explorable">
-            <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Fixpunktiteration im Spinnwebdiagramm</p><p class="ex-lead">Wähle eine Funktion und verschiebe den Startwert \(x_0\). Die goldene Treppe ist die Iteration \(x_{n+1} = g(x_n)\), der helle Streifen das Intervall \(I\), auf dem geprüft wird, ob \(g\) eine Kontraktion ist.</p></div>
+            <div class="ex-head"><p class="eyebrow">Selbst ausprobieren</p><p class="ex-title">Fixpunktiteration im Spinnwebdiagramm</p><p class="ex-lead">Wähle eine Funktion und verschiebe den Startwert \(x_0\). Die goldene Treppe ist die Iteration \(x_{n+1} = g(x_n)\), der helle Streifen das Intervall \(I\), auf dem geprüft wird, ob \(g\) eine Kontraktion ist.</p></div>
             <div data-explorable="cobweb"></div>
           </div>
 <details class="box box-idee" id="box-61" data-search="1" open>
@@ -331,7 +331,7 @@
               <div class="box-body"><p>\(F(x,y) = 0\) beschreibt eine Kurve. Oft lässt sie sich nicht explizit nach \(y\) auflösen – trotzdem ist \(y\) nahe eines Punktes \((a,b)\) eine Funktion von \(x\), solange die Kurve dort nicht senkrecht steht. Genau das sagt der Satz: Ist \(F\) stetig differenzierbar, \(F(a,b) = 0\) und \(\partial_y F(a,b) \neq 0\), dann gibt es Umgebungen \(U \ni a\), \(V \ni b\) und genau eine Funktion \(g: U \to V\) mit \(F(x, g(x)) = 0\).</p><p>Die Ableitung bekommt man, ohne \(g\) zu kennen, durch Ableiten von \(F(x, g(x)) = 0\): \(g'(x) = -\dfrac{\partial_x F(x, g(x))}{\partial_y F(x, g(x))}\).</p></div>
             </details>
           <div class="explorable">
-            <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Wo ist \(F(x,y) = 0\) nach \(y\) auflösbar?</p><p class="ex-lead">Wähle eine Kurve und bewege den Punkt \(P\). Wo \(\partial_y F \neq 0\) ist, wird das goldene Stück zum Graphen einer Funktion \(y = g(x)\) – mit Tangente der Steigung \(-\partial_x F / \partial_y F\). An senkrechten Stellen und Singularitäten bricht das zusammen.</p></div>
+            <div class="ex-head"><p class="eyebrow">Selbst ausprobieren</p><p class="ex-title">Wo ist \(F(x,y) = 0\) nach \(y\) auflösbar?</p><p class="ex-lead">Wähle eine Kurve und bewege den Punkt \(P\). Wo \(\partial_y F \neq 0\) ist, wird das goldene Stück zum Graphen einer Funktion \(y = g(x)\) – mit Tangente der Steigung \(-\partial_x F / \partial_y F\). An senkrechten Stellen und Singularitäten bricht das zusammen.</p></div>
             <div data-explorable="implicit"></div>
           </div>
 <details class="box box-achtung" id="box-64" data-search="1">
@@ -385,7 +385,7 @@
               <div class="box-body"><p>Gesucht ist das Maximum oder Minimum von \(f\), aber nur auf der Menge \(M = \{x : h(x) = 0\}\). Stell dir die Höhenlinien \(f = c\) vor. Schneidet eine Höhenlinie \(M\) quer, kann man auf \(M\) zu größeren und zu kleineren Werten weiterlaufen – kein Extremum. An einer Extremstelle <em>berührt</em> die Höhenlinie die Menge \(M\), und dann sind die Normalen parallel: \(\nabla f(x_0) = -\lambda\, \nabla h(x_0)\).</p><p>Satz 17.15 (Lagrange-Multiplikatoren): Ist \(x_0\) eine lokale Extremstelle von \(f|_M\) und hat \(J_h(x_0)\) vollen Rang \(m\), so gibt es \(\lambda_0 \in \mathbb{R}^m\), sodass die Lagrange-Funktion \(L(x, \lambda) = f(x) + \sum_j \lambda_j h_j(x)\) in \((x_0, \lambda_0)\) einen kritischen Punkt hat. Der Beweis ist eine direkte Anwendung des Satzes über implizite Funktionen: \(h = 0\) wird lokal nach einer Variablen aufgelöst und eingesetzt.</p></div>
             </details>
           <div class="explorable">
-            <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Wo berührt die Höhenlinie den Kreis?</p><p class="ex-lead">Wähle eine Funktion \(f\) und schiebe den Punkt \(P\) über den Einheitskreis \(h(x,y) = x^2 + y^2 - 1 = 0\). Der durchgezogene Pfeil ist \(\nabla f\), der gold gestrichelte \(\nabla h\). Sind beide parallel, berührt die goldene Höhenlinie den Kreis – dort sitzen die Kandidaten für Maximum und Minimum.</p></div>
+            <div class="ex-head"><p class="eyebrow">Selbst ausprobieren</p><p class="ex-title">Wo berührt die Höhenlinie den Kreis?</p><p class="ex-lead">Wähle eine Funktion \(f\) und schiebe den Punkt \(P\) über den Einheitskreis \(h(x,y) = x^2 + y^2 - 1 = 0\). Der durchgezogene Pfeil ist \(\nabla f\), der gold gestrichelte \(\nabla h\). Sind beide parallel, berührt die goldene Höhenlinie den Kreis – dort sitzen die Kandidaten für Maximum und Minimum.</p></div>
             <div data-explorable="lagrange"></div>
           </div>
 <details class="box box-merke" id="box-68" data-search="1">
@@ -434,7 +434,7 @@
               <div class="box-body"><ul class="box-list"><li>\(\{\emptyset, \Omega\}\) und \(\mathcal{P}(\Omega)\): die kleinste und die größte σ-Algebra.</li><li>Die endlichen Teilmengen von \(\Omega\) bilden einen Ring – eine Algebra genau dann, wenn \(\Omega\) endlich ist.</li><li>Die endlichen und co-endlichen Mengen bilden eine Algebra. Auf \(\mathbb{N}\) ist sie keine σ-Algebra (die geraden Zahlen fehlen).</li><li>Endliche Vereinigungen von Intervallen \([a_1, b_1) \times \dots \times [a_n, b_n)\) bilden einen Ring auf \(\mathbb{R}^n\) – der Startpunkt für das Lebesgue-Maß.</li><li>Urbild-σ-Algebra: Für \(\Phi\colon \Omega_1 \to \Omega\) und eine σ-Algebra \(\mathcal{A}\) auf \(\Omega\) ist \(\Phi^{-1}(\mathcal{A})\) eine σ-Algebra auf \(\Omega_1\).</li></ul></div>
             </details>
           <div class="explorable">
-            <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Die erzeugte σ-Algebra auf \(\Omega = \{1, 2, 3, 4\}\)</p><p class="ex-lead">Lege bis zu drei Erzeuger \(E_1, E_2, E_3\) fest, indem du Elemente anklickst. Die Punkte werden nach <em>Atomen</em> eingefärbt – den kleinsten Stücken, die die Erzeuger nicht mehr trennen. Rechts steht die ganze σ-Algebra \(\langle E \rangle^\sigma\).</p></div>
+            <div class="ex-head"><p class="eyebrow">Selbst ausprobieren</p><p class="ex-title">Die erzeugte σ-Algebra auf \(\Omega = \{1, 2, 3, 4\}\)</p><p class="ex-lead">Lege bis zu drei Erzeuger \(E_1, E_2, E_3\) fest, indem du Elemente anklickst. Die Punkte werden nach <em>Atomen</em> eingefärbt – den kleinsten Stücken, die die Erzeuger nicht mehr trennen. Rechts steht die ganze σ-Algebra \(\langle E \rangle^\sigma\).</p></div>
             <div data-explorable="sigma"></div>
           </div>
 <details class="box box-idee" id="box-76" data-search="1" open>
@@ -458,7 +458,7 @@
               <div class="box-body"><p>Die Borel-σ-Algebra ist „von oben“ definiert, als kleinste σ-Algebra mit allen offenen Mengen. Satz 18.10 gibt eine handliche Beschreibung: \(\mathcal{B}(\mathbb{R}^n) = \langle \mathcal{Q}(\mathbb{R}^n) \rangle^\sigma = \langle \mathcal{Q}_{\mathrm{rat}}(\mathbb{R}^n) \rangle^\sigma\) – es reichen die endlichen Summen halboffener Quader, sogar mit rationalen Ecken.</p><p>Der Beweis hat zwei Richtungen. Jeder halboffene Quader ist ein abzählbarer Schnitt offener Quader, \(\{a_j \le x_j < b_j\} = \bigcap_i \{a_j - 2^{-i} < x_j < b_j\}\), also Borel. Umgekehrt ist nach Lemma 18.11 jede offene Menge eine abzählbare Vereinigung rationaler Würfel. Mit „\(\subseteq\) in beide Richtungen“ folgt die Gleichheit – dasselbe Muster wie bei Mengengleichungen.</p><p>Warum das wichtig ist: Ein Maß wird man zuerst auf Quadern festlegen (Volumen = Produkt der Kantenlängen) und dann auf die erzeugte σ-Algebra fortsetzen. Satz 18.10 garantiert, dass man so alle Borelmengen erreicht.</p></div>
             </details>
           <div class="explorable">
-            <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Lemma 18.11: eine offene Menge aus Würfeln bauen</p><p class="ex-lead">Die offene Kreisscheibe \(U\) wird Stufe für Stufe mit dyadischen Würfeln der Kantenlänge \(2^{-k}\) gefüllt. Auf jeder Stufe kommen nur die Würfel dazu, die ganz in \(U\) liegen und noch nicht in einem größeren Würfel stecken. Im Grenzwert ist \(U\) eine abzählbare disjunkte Vereinigung solcher Würfel.</p></div>
+            <div class="ex-head"><p class="eyebrow">Selbst ausprobieren</p><p class="ex-title">Lemma 18.11: eine offene Menge aus Würfeln bauen</p><p class="ex-lead">Die offene Kreisscheibe \(U\) wird Stufe für Stufe mit dyadischen Würfeln der Kantenlänge \(2^{-k}\) gefüllt. Auf jeder Stufe kommen nur die Würfel dazu, die ganz in \(U\) liegen und noch nicht in einem größeren Würfel stecken. Im Grenzwert ist \(U\) eine abzählbare disjunkte Vereinigung solcher Würfel.</p></div>
             <div data-explorable="dyadic"></div>
           </div>
 <details class="box box-merke" id="box-81" data-search="1">
@@ -711,7 +711,7 @@
               <div class="box-body"><p>Eine <strong>einfache Funktion</strong> ist messbar und nimmt nur endlich viele Werte an: \(\varphi = \sum_{k=1}^m c_k \chi_{A_k}\) mit \(A_k = \varphi^{-1}(\{c_k\})\).</p><p><strong>Satz 19.7:</strong> Jede messbare \(f \ge 0\) ist Grenzwert einer wachsenden Folge einfacher Funktionen. Man zerlegt den Wertebereich \([0, k)\) in Streifen der Höhe \(2^{-k}\) und setzt \(\varphi_k = \nu 2^{-k}\) auf \(\{\nu 2^{-k} \le f < (\nu + 1) 2^{-k}\}\) und \(\varphi_k = k\) auf \(\{f \ge k\}\). Beim Übergang \(k \to k + 1\) halbiert sich jeder Streifen – die Treppe wird nur höher.</p></div>
             </details>
           <div class="explorable">
-            <div class="ex-head"><p class="eyebrow">Zum Anfassen</p><p class="ex-title">Treppen unter dem Graphen</p><p class="ex-lead">Die einfachen Funktionen \(\varphi_k\) aus Satz 19.7 für eine Funktion auf \([0, 4]\). Erhöhe \(k\): Die Streifen im Wertebereich halbieren sich, die Treppe wächst von unten an den Graphen heran, und ihr Integral steigt monoton gegen \(\int f\, d\lambda\).</p></div>
+            <div class="ex-head"><p class="eyebrow">Selbst ausprobieren</p><p class="ex-title">Treppen unter dem Graphen</p><p class="ex-lead">Die einfachen Funktionen \(\varphi_k\) aus Satz 19.7 für eine Funktion auf \([0, 4]\). Erhöhe \(k\): Die Streifen im Wertebereich halbieren sich, die Treppe wächst von unten an den Graphen heran, und ihr Integral steigt monoton gegen \(\int f\, d\lambda\).</p></div>
             <div data-explorable="treppe"></div>
           </div>
 <details class="box box-merke" id="box-99" data-search="1">
@@ -736,7 +736,7 @@
           <div class="folgt-inner">
             <p class="eyebrow">Weitere Kapitel</p>
             <h2>Folgt im Semester</h2>
-            <p>Die Reihenfolge der Kapitel richtet sich nach der Vorlesung. Sobald ein Kapitel behandelt wurde, erscheint hier sein Modul: Idee, Skizze zum Anfassen und Wissens-Check – Woche für Woche eines mehr.</p>
+            <p>Die Reihenfolge der Kapitel richtet sich nach der Vorlesung. Sobald ein Kapitel behandelt wurde, erscheint hier sein Modul: Idee, interaktive Skizze und Wissens-Check – Woche für Woche eines mehr.</p>
           </div>
         </article>
       </div>
