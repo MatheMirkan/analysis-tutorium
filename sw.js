@@ -2,7 +2,7 @@
    Seiten: zuerst Netz (max. 3 s), sonst Zwischenspeicher – so erscheinen neue Tafelbilder sofort.
    CSS, JS, Schriften, Bilder: Stale-While-Revalidate (sofort aus dem Speicher, im Hintergrund aktualisiert).
    PDFs (keine ZIPs): werden beim ersten Öffnen gespeichert und sind danach auch offline verfügbar. */
-var VERSION = 'v2026-12-10';
+var VERSION = 'v2026-12-10b';
 var CORE = 'core-' + VERSION, RUNTIME = 'runtime-' + VERSION, DOCS = 'docs-v1';
 
 var PRECACHE = [
