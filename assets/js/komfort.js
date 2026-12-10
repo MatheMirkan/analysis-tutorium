@@ -276,3 +276,48 @@
     if (hint) hint.appendChild(el('p', 'kbd-hint', 'Tastatur: <kbd>1</kbd>–<kbd>4</kbd> Antwort wählen · <kbd>Enter</kbd> bestätigen · Karteikarten: <kbd>Leertaste</kbd> umdrehen, <kbd>←</kbd> Nochmal, <kbd>→</kbd> Kann ich'));
   });
 })();
+
+/* Ankündigung (z. B. Klausur-Repetitorium LA): animiertes Hinweisfenster beim Öffnen der Seite,
+   einmal pro Browser-Sitzung; danach bleibt der Hinweis oben im Kopfbereich anklickbar. */
+(function () {
+  'use strict';
+  var pop = document.querySelector('.ann-pop');
+  var card = document.getElementById('klausur-repetitorium');
+  if (!pop || !card) return;
+  var KEY = 'ann-repetitorium-la-2026-12';
+  var last = null;
+  function open() {
+    last = document.activeElement;
+    pop.hidden = false;
+    void pop.offsetWidth;
+    pop.classList.add('is-open');
+    var go = pop.querySelector('[data-ann-go]');
+    setTimeout(function () { go.focus({ preventScroll: true }); }, 60);
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function close(restore) {
+    pop.classList.remove('is-open');
+    setTimeout(function () { pop.hidden = true; }, 380);
+    if (restore && last && last.focus) last.focus({ preventScroll: true });
+  }
+  function show() {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    card.classList.remove('is-flash'); void card.offsetWidth; card.classList.add('is-flash');
+    if (history.replaceState) history.replaceState(null, '', '#klausur-repetitorium');
+  }
+  pop.querySelectorAll('[data-ann-close]').forEach(function (b) { b.addEventListener('click', function () { close(true); }); });
+  pop.querySelector('[data-ann-go]').addEventListener('click', function (e) { e.preventDefault(); close(false); setTimeout(show, 200); });
+  pop.addEventListener('click', function (e) { if (e.target === pop) close(true); });
+  document.addEventListener('keydown', function (e) {
+    if (pop.hidden) return;
+    if (e.key === 'Escape') close(true);
+    if (e.key === 'Tab') {
+      var f = pop.querySelectorAll('a, button'), a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    }
+  });
+  document.querySelectorAll('[data-ann-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(); }); });
+  var seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (!seen && location.hash !== '#klausur-repetitorium') setTimeout(open, 700);
+})();
