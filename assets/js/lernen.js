@@ -1458,101 +1458,122 @@
   /* ---------- Interaktive Skizze: Gauß-Werkstatt (§ 7) ---------- */
   function gaussExplorable(host) {
     function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
-    function Q(p, q) { if (q === undefined) q = 1; if (q < 0) { p = -p; q = -q; } var g = gcd(p, q); return { p: p / g, q: q / g }; }
-    var add = function (a, b) { return Q(a.p * b.q + b.p * a.q, a.q * b.q); };
-    var mul = function (a, b) { return Q(a.p * b.p, a.q * b.q); };
-    var inv = function (a) { return Q(a.q, a.p); };
-    var neg = function (a) { return Q(-a.p, a.q); };
-    var isZ = function (a) { return a.p === 0; };
-    var str = function (a) { return a.q === 1 ? String(a.p).replace('-', '−') : (a.p < 0 ? '−' : '') + Math.abs(a.p) + '/' + a.q; };
+    /* Körper: ℚ (Brüche) oder 𝔽ₚ (Restklassen) */
+    function fieldQ() {
+      var Q = function (p, q) { if (q === undefined) q = 1; if (q < 0) { p = -p; q = -q; } var g = gcd(p, q); return { p: p / g, q: q / g }; };
+      return { name: 'ℚ', of: function (x) { return Q(x); }, add: function (a, b) { return Q(a.p * b.q + b.p * a.q, a.q * b.q); }, mul: function (a, b) { return Q(a.p * b.p, a.q * b.q); },
+        inv: function (a) { return Q(a.q, a.p); }, neg: function (a) { return Q(-a.p, a.q); }, isZ: function (a) { return a.p === 0; }, isOne: function (a) { return a.p === 1 && a.q === 1; },
+        str: function (a) { return a.q === 1 ? String(a.p).replace('-', '−') : (a.p < 0 ? '−' : '') + Math.abs(a.p) + '/' + a.q; } };
+    }
+    function fieldP(p) {
+      var m = function (x) { return ((x % p) + p) % p; };
+      return { name: '𝔽' + '₀₁₂₃₄₅₆₇₈₉'[p], p: p, of: m, add: function (a, b) { return m(a + b); }, mul: function (a, b) { return m(a * b); },
+        inv: function (a) { for (var x = 1; x < p; x++) if (m(a * x) === 1) return x; return 0; }, neg: function (a) { return m(-a); },
+        isZ: function (a) { return a === 0; }, isOne: function (a) { return a === 1; }, str: function (a) { return String(a); } };
+    }
     var presets = {
-      eindeutig: { label: 'eindeutig lösbar', m: [[2, 1, -1, 1], [1, -1, 2, 5], [3, 2, 1, 10]] },
-      frei: { label: 'freie Variable', m: [[1, 2, -1, 3], [2, 4, 1, 9], [1, 2, 2, 6]] },
-      unloesbar: { label: 'unlösbar', m: [[1, 1, 1, 2], [1, 2, 3, 3], [2, 3, 4, 7]] },
-      blatt: { label: 'Blatt 7, A1 (a)', m: [[1, -4, 0, 0, 7, 0], [0, 0, 1, 0, -2, 0], [0, 0, 0, 1, 3, 0], [0, 0, 0, 0, 0, 0]] }
+      eindeutig: { label: 'eindeutig lösbar', K: 0, rhs: 1, m: [[2, 1, -1, 1], [1, -1, 2, 5], [3, 2, 1, 10]] },
+      frei: { label: 'freie Variable', K: 0, rhs: 1, m: [[1, 2, -1, 3], [2, 4, 1, 9], [1, 2, 2, 6]] },
+      unloesbar: { label: 'unlösbar', K: 0, rhs: 1, m: [[1, 1, 1, 2], [1, 2, 3, 3], [2, 3, 4, 7]] },
+      blatt: { label: 'Blatt 7, A1 (a)', K: 0, rhs: 1, m: [[1, -4, 0, 0, 7, 0], [0, 0, 1, 0, -2, 0], [0, 0, 0, 1, 3, 0], [0, 0, 0, 0, 0, 0]] },
+      f7: { label: 'LGS über 𝔽₇', K: 7, rhs: 1, m: [[3, 1, 2, 4], [1, 5, 6, 0], [2, 2, 1, 3]] },
+      inv: { label: 'Inverse (A | E) über ℚ', K: 0, rhs: 3, m: [[2, 1, 1, 1, 0, 0], [1, 1, 0, 0, 1, 0], [1, 0, 2, 0, 0, 1]] },
+      invp: { label: 'Inverse über 𝔽₅', K: 5, rhs: 3, m: [[1, 2, 0, 1, 0, 0], [3, 1, 4, 0, 1, 0], [0, 2, 2, 0, 0, 1]] },
+      sing: { label: 'nicht invertierbar', K: 0, rhs: 2, m: [[1, 2, 1, 0], [2, 4, 0, 1]] }
     };
     host.innerHTML =
       '<div class="gauss">' +
       '<div class="ex-presets">' + Object.keys(presets).map(function (k) { return '<button type="button" data-gp="' + k + '">' + presets[k].label + '</button>'; }).join('') + '<button type="button" data-gp="zufall">Zufallssystem</button></div>' +
-      '<div class="gauss-wrap"><table class="gauss-m" aria-label="Erweiterte Koeffizientenmatrix"></table></div>' +
+      '<p class="gauss-field"></p>' +
+      '<div class="gauss-wrap"><table class="gauss-m" aria-label="Matrix, die umgeformt wird"></table></div>' +
       '<p class="gauss-op" aria-live="polite"></p>' +
       '<div class="ex-presets"><button type="button" class="is-on" data-gs="next">Nächster Schritt →</button><button type="button" data-gs="all">Bis zum Ende</button><button type="button" data-gs="reset">Von vorn</button></div>' +
       '<div class="gauss-res" aria-live="polite"></div></div>';
-    var tbl = host.querySelector('.gauss-m'), opEl = host.querySelector('.gauss-op'), resEl = host.querySelector('.gauss-res');
-    var M, start, rows, cols, r, c, changed, done, steps;
-    function load(m) { start = m.map(function (row) { return row.slice(); }); reset(); }
+    var tbl = host.querySelector('.gauss-m'), opEl = host.querySelector('.gauss-op'), resEl = host.querySelector('.gauss-res'), fEl = host.querySelector('.gauss-field');
+    var F, start, rhs, M, rows, cols, left, r, c, changed, done, steps, phase;
+    function load(pr) { F = pr.K ? fieldP(pr.K) : fieldQ(); rhs = pr.rhs; start = pr.m.map(function (row) { return row.slice(); }); reset(); }
     function reset() {
-      M = start.map(function (row) { return row.map(function (x) { return Q(x); }); });
-      rows = M.length; cols = M[0].length; r = 0; c = 0; changed = -1; done = false; steps = 0; phase = null;
-      opEl.textContent = 'Ausgangsmatrix (A | b). Klicke auf „Nächster Schritt“.'; resEl.innerHTML = ''; draw();
+      M = start.map(function (row) { return row.map(F.of); });
+      rows = M.length; cols = M[0].length; left = cols - rhs; r = 0; c = 0; changed = -1; done = false; steps = 0; phase = null;
+      fEl.textContent = 'Gerechnet wird über ' + F.name + (F.p ? ' – also modulo ' + F.p + ', Inverse z. B. ' + [1, 2, 3].filter(function (x) { return x < F.p; }).map(function (x) { return x + '⁻¹ = ' + F.inv(x); }).join(', ') : '') + '.';
+      opEl.textContent = rhs > 1 ? 'Ausgangsmatrix (A | E). Ziel: links die Einheitsmatrix – dann steht rechts A⁻¹ (Satz 7.13).' : 'Ausgangsmatrix (A | b). Klicke auf „Nächster Schritt“.';
+      resEl.innerHTML = ''; draw();
     }
-    var phase = null; /* null: Kopf suchen; {row, col, i}: unter/über dem Kopf ausräumen */
     function step() {
       if (done) return false;
+      var s = F.str;
       if (phase) {
-        while (phase.i < rows && (phase.i === phase.row || isZ(M[phase.i][phase.col]))) phase.i++;
+        while (phase.i < rows && (phase.i === phase.row || F.isZ(M[phase.i][phase.col]))) phase.i++;
         if (phase.i < rows) {
-          var i = phase.i, f = neg(M[i][phase.col]);
-          M[i] = M[i].map(function (x, j) { return add(x, mul(f, M[phase.row][j])); });
-          changed = i; opEl.innerHTML = '<b>A<sub>' + (phase.row + 1) + ',' + (i + 1) + ',' + str(f) + '</b>: das ' + str(f) + '-Fache von Zeile ' + (phase.row + 1) + ' zu Zeile ' + (i + 1) + ' addieren – die Spalte des Kopfes wird dort 0.';
+          var i = phase.i, f = F.neg(M[i][phase.col]);
+          M[i] = M[i].map(function (x, j) { return F.add(x, F.mul(f, M[phase.row][j])); });
+          changed = i; opEl.innerHTML = '<b>A<sub>' + (phase.row + 1) + ',' + (i + 1) + ',' + s(f) + '</b>: das ' + s(f) + '-Fache von Zeile ' + (phase.row + 1) + ' zu Zeile ' + (i + 1) + ' addieren – in der Spalte des Kopfes entsteht eine 0.';
           phase.i++; steps++; draw(); return true;
         }
         phase = null; r++; c++;
       }
-      while (c < cols - 1) {
+      while (c < left && r < rows) {
         var p = -1;
-        for (var k = r; k < rows; k++) if (!isZ(M[k][c])) { p = k; break; }
+        for (var k = r; k < rows; k++) if (!F.isZ(M[k][c])) { p = k; break; }
         if (p < 0) { c++; continue; }
         if (p !== r) { var t = M[p]; M[p] = M[r]; M[r] = t; changed = r; opEl.innerHTML = '<b>V<sub>' + (r + 1) + ',' + (p + 1) + '</b>: Zeilen ' + (r + 1) + ' und ' + (p + 1) + ' tauschen, damit oben ein Eintrag ≠ 0 steht.'; steps++; draw(); return true; }
-        if (!(M[r][c].p === 1 && M[r][c].q === 1)) {
-          var l = inv(M[r][c]); M[r] = M[r].map(function (x) { return mul(x, l); });
-          changed = r; opEl.innerHTML = '<b>M<sub>' + (r + 1) + ',' + str(l) + '</b>: Zeile ' + (r + 1) + ' mit ' + str(l) + ' multiplizieren – der Kopf wird 1.'; phase = { row: r, col: c, i: 0 }; steps++; draw(); return true;
+        if (!F.isOne(M[r][c])) {
+          var l = F.inv(M[r][c]); M[r] = M[r].map(function (x) { return F.mul(x, l); });
+          changed = r; opEl.innerHTML = '<b>M<sub>' + (r + 1) + ',' + s(l) + '</b>: Zeile ' + (r + 1) + ' mit ' + s(l) + ' multiplizieren – der Kopf wird 1' + (F.p ? ' (denn ' + s(F.inv(l)) + ' · ' + s(l) + ' = 1 in ' + F.name + ')' : '') + '.'; phase = { row: r, col: c, i: 0 }; steps++; draw(); return true;
         }
         phase = { row: r, col: c, i: 0 }; return step();
       }
       done = true; changed = -1; finish(); draw(); return false;
     }
+    function heads() { var h = []; M.forEach(function (row) { for (var j = 0; j < cols; j++) if (!F.isZ(row[j])) { h.push(j); break; } }); return h; }
     function finish() {
-      var heads = [];
-      M.forEach(function (row) { for (var j = 0; j < cols; j++) if (!isZ(row[j])) { heads.push(j); break; } });
-      var n = cols - 1, rr = heads.length, unl = heads.indexOf(n) >= 0;
-      var S = []; for (var j = 0; j < n; j++) if (heads.indexOf(j) < 0) S.push(j);
-      var kz = 'r = ' + rr + (rr ? ', ' + heads.map(function (h, i) { return 'j' + '₁₂₃₄₅₆'[i] + ' = ' + (h + 1); }).join(', ') : '');
-      var html = '<p><b>Normierte ZSF erreicht</b> (' + steps + ' Umformungen). Kennzahlen: ' + kz + '.</p>';
+      var H = heads(), s = F.str, vec = function (v) { return '(' + v.map(s).join(', ') + ')'; };
+      var Hl = H.filter(function (h) { return h < left; }), rr = Hl.length;
+      var kz = 'r = ' + rr + (rr ? ', ' + Hl.map(function (h, i) { return 'j' + '₁₂₃₄₅₆'[i] + ' = ' + (h + 1); }).join(', ') : '');
+      var html = '<p><b>Fertig</b> nach ' + steps + ' Umformungen. Kennzahlen des linken Teils: ' + kz + '.</p>';
+      if (rhs > 1) {
+        if (rr === left && left === rows) {
+          html += '<p class="gauss-ok">Links steht die Einheitsmatrix, also ist A invertierbar, und rechts steht <b>A⁻¹</b>:</p><table class="gauss-m gauss-inv">' +
+            M.map(function (row) { return '<tr>' + row.slice(left).map(function (x) { return '<td>' + s(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>' +
+            '<p>Probe: A · A⁻¹ = E – rechne eine Zeile nach.</p>';
+        } else html += '<p class="gauss-bad">Der Zeilenrang ist r = ' + rr + ' < ' + left + ': Links entsteht nicht die Einheitsmatrix, A ist <b>nicht invertierbar</b> (Satz 7.16).</p>';
+        resEl.innerHTML = html; return;
+      }
+      var n = cols - 1, unl = H.indexOf(n) >= 0;
+      var S = []; for (var j = 0; j < n; j++) if (H.indexOf(j) < 0) S.push(j);
       if (unl) html += '<p class="gauss-bad">Ein Kopf steht in der b-Spalte: Die Zeile heißt 0 = 1. Das System ist <b>unlösbar</b>, 𝓛 = ∅ (Satz 7.5).</p>';
       else {
-        var w = []; for (j = 0; j < n; j++) w.push(Q(0));
-        heads.forEach(function (h, i) { w[h] = M[i][n]; });
-        var x = 'x' , vec = function (v) { return '(' + v.map(str).join(', ') + ')'; };
+        var w = []; for (j = 0; j < n; j++) w.push(F.of(0));
+        H.forEach(function (h, i) { w[h] = M[i][n]; });
         html += '<p>Spezielle Lösung (b auf die Kopfspalten verteilen): w = ' + vec(w) + '.</p>';
         if (!S.length) html += '<p class="gauss-ok">Keine freie Spalte, S = ∅: <b>eindeutig lösbar</b>, 𝓛 = {' + vec(w) + '}.</p>';
         else {
-          var vs = S.map(function (l) { var v = []; for (var j = 0; j < n; j++) v.push(Q(0)); v[l] = Q(1); heads.forEach(function (h, i) { v[h] = neg(M[i][l]); }); return { l: l, v: v }; });
+          var vs = S.map(function (l) { var v = []; for (var j = 0; j < n; j++) v.push(F.of(0)); v[l] = F.of(1); H.forEach(function (h, i) { v[h] = F.neg(M[i][l]); }); return { l: l, v: v }; });
           html += '<p>Freie Spalten S = {' + S.map(function (l) { return l + 1; }).join(', ') + '}, dazu ' + vs.map(function (o) { return 'v' + (o.l + 1) + ' = ' + vec(o.v); }).join(', ') + ' (Satz 7.4).</p>';
-          html += '<p class="gauss-ok">𝓛 = w + {' + vs.map(function (o, i) { return 'λ' + '₁₂₃₄₅'[i] + '·v' + (o.l + 1); }).join(' + ') + '} – unendlich viele Lösungen über ℝ.</p>';
+          html += '<p class="gauss-ok">𝓛 = w + {' + vs.map(function (o, i) { return 'λ' + '₁₂₃₄₅'[i] + '·v' + (o.l + 1); }).join(' + ') + '} – ' + (F.p ? 'genau ' + F.p + '^' + S.length + ' = ' + Math.pow(F.p, S.length) + ' Lösungen.' : 'unendlich viele Lösungen über ℝ.') + '</p>';
         }
       }
       resEl.innerHTML = html;
     }
     function draw() {
+      var H = done ? heads() : [];
       tbl.innerHTML = M.map(function (row, i) {
-        var lead = -1; for (var j = 0; j < cols; j++) if (!isZ(row[j])) { lead = j; break; }
         return '<tr class="' + (i === changed ? 'is-changed' : '') + '"><th>Z' + (i + 1) + '</th>' + row.map(function (x, j) {
-          return '<td class="' + (j === cols - 1 ? 'is-b ' : '') + (j === lead && done ? 'is-head' : '') + '">' + str(x) + '</td>';
+          return '<td class="' + (j === left ? 'is-b ' : '') + (done && H[i] === j ? 'is-head' : '') + '">' + F.str(x) + '</td>';
         }).join('') + '</tr>';
       }).join('');
     }
     function random() {
       var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }, x = [R(-3, 3), R(-3, 3), R(-3, 3)], m = [];
       for (var i = 0; i < 3; i++) { var row = [R(-3, 3), R(-3, 3), R(-3, 3)]; if (row.every(function (v) { return !v; })) row[i] = 1; row.push(row[0] * x[0] + row[1] * x[1] + row[2] * x[2]); m.push(row); }
-      return m;
+      return { K: 0, rhs: 1, m: m };
     }
-    host.querySelectorAll('[data-gp]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-gp'); host.querySelectorAll('[data-gp]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); load(k === 'zufall' ? random() : presets[k].m); }); });
+    host.querySelectorAll('[data-gp]').forEach(function (b) { b.addEventListener('click', function () { var k = b.getAttribute('data-gp'); host.querySelectorAll('[data-gp]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); load(k === 'zufall' ? random() : presets[k]); }); });
     host.querySelector('[data-gs="next"]').addEventListener('click', step);
-    host.querySelector('[data-gs="all"]').addEventListener('click', function () { var g = 0; while (step() && g++ < 200) {} });
+    host.querySelector('[data-gs="all"]').addEventListener('click', function () { var g = 0; while (step() && g++ < 300) {} });
     host.querySelector('[data-gs="reset"]').addEventListener('click', reset);
     host.querySelector('[data-gp="eindeutig"]').classList.add('is-on');
-    load(presets.eindeutig.m);
+    load(presets.eindeutig);
   }
 
   /* ---------- Interaktive Skizze: Basis-Labor im R² (§ 8) ---------- */
@@ -1801,6 +1822,15 @@
           why: 'Ein Kopf in der \\(b\\)-Spalte bedeutet die Zeile \\(0 = 1\\): Das System ist unlösbar (Satz 7.5), also 0 Lösungen.' };
         return { q: 'Ein LGS über \\(\\mathbb{F}_' + p + '\\) mit ' + n + ' Unbekannten hat in normierter ZSF \\(r = ' + r + '\\) Zeilenköpfe, keiner davon in der \\(b\\)-Spalte. Wie viele Lösungen hat es?', num: Math.pow(p, n - r),
           why: 'Es gibt \\(|S| = n - r = ' + (n - r) + '\\) freie Variablen, jede kann \\(' + p + '\\) Werte annehmen: \\(' + p + '^{' + (n - r) + '} = ' + Math.pow(p, n - r) + '\\) Lösungen.' };
+      } },
+      { id: 'invp', label: 'Inverse über 𝔽ₚ', make: function () {
+        var p = pick([5, 7]), m = function (x) { return ((x % p) + p) % p; }, A, det;
+        do { A = [[rnd(0, p - 1), rnd(0, p - 1)], [rnd(0, p - 1), rnd(0, p - 1)]]; det = m(A[0][0] * A[1][1] - A[0][1] * A[1][0]); } while (!det);
+        var di = 1; while (m(det * di) !== 1) di++;
+        var B = [[m(di * A[1][1]), m(-di * A[0][1])], [m(-di * A[1][0]), m(di * A[0][0])]], i = rnd(0, 1), k = rnd(0, 1);
+        var tex = function (M) { return '\\begin{pmatrix} ' + M[0][0] + ' & ' + M[0][1] + ' \\\\ ' + M[1][0] + ' & ' + M[1][1] + ' \\end{pmatrix}'; };
+        return { q: 'Sei \\(A = ' + tex(A) + '\\) über \\(\\mathbb{F}_' + p + '\\). Welcher Eintrag steht in \\(A^{-1}\\) an der Stelle \\((' + (i + 1) + ', ' + (k + 1) + ')\\)? (Antwort aus \\(\\{0, \\dots, ' + (p - 1) + '\\}\\))', num: B[i][k],
+          why: '\\(\\det A = ' + A[0][0] + ' \\cdot ' + A[1][1] + ' - ' + A[0][1] + ' \\cdot ' + A[1][0] + ' = ' + det + '\\) in \\(\\mathbb{F}_' + p + '\\), und \\(' + det + '^{-1} = ' + di + '\\). Für \\(2 \\times 2\\)-Matrizen ist \\(A^{-1} = (\\det A)^{-1}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}\\), hier \\(A^{-1} = ' + tex(B) + '\\). Mit Gauß auf \\((A \\mid E_2)\\) kommt dasselbe heraus.' };
       } },
       { id: 'linunab', label: 'Linear unabhängig?', make: function () {
         var v = function () { return rnd(-4, 4); }, a = [v(), v()], b = [v(), v()];
