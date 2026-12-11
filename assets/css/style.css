@@ -1390,3 +1390,50 @@ body{transition:background-color .3s ease,color .3s ease}
 .ann-pop-later:hover{border-color:var(--ink-soft);color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.ann-pill::after,.ann-dot::before,.ann-pop-ring,.ann-glow{animation:none}.ann-pop.is-open .ann-pop-card{animation:none}.ann-pop,.ann-pop-card,.ann-pop-when,.ann-pop-chips,.ann-pop-txt{transition:none}}
 @media print{.ann-pop,.ann-pill{display:none!important}}
+
+/* ---------- LA § 9/§ 10: Rang-Waage und Basiswechsel-Labor ---------- */
+.mx{border-collapse:separate;border-spacing:0;font-family:var(--serif);font-size:1.05rem;border-left:2px solid var(--ink-soft);border-right:2px solid var(--ink-soft);border-radius:6px;margin:0 .15rem}
+.mx td{padding:.18rem .5rem;text-align:center;min-width:2.1rem;color:var(--ink)}
+.mx td.is-piv{color:var(--gold-text);font-weight:700}
+.mx td.is-free{color:var(--ink-mute)}
+.mx-gold td{color:var(--gold-text);font-weight:600}
+.mx-res td{font-weight:600}
+.mx-diag{box-shadow:0 0 0 3px var(--gold-faint);background:var(--gold-faint)}
+.mx-diag td{color:var(--gold-text);font-weight:700}
+.mx-edit td{padding:.15rem .2rem}
+.mx-edit input{width:2.8rem;padding:.3rem .2rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem;text-align:center;-moz-appearance:textfield}
+.mx-edit input::-webkit-inner-spin-button,.mx-edit input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.mx-edit input{appearance:textfield}
+.mx-edit input:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+.rk-tip{margin:.2rem 0 .8rem;font-size:.82rem;color:var(--ink-mute);text-align:center}
+.rk-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem}
+.rk-arrow{font-size:1.4rem;color:var(--gold)}
+.rk-scale{margin:1.2rem auto .4rem;text-align:center}
+.rk-boxes{display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap}
+.rk-box{display:inline-grid;place-items:center;min-width:3rem;padding:.5rem .6rem;border-radius:8px;font-family:var(--serif);font-size:1.05rem;transition:background-color .3s,border-color .3s}
+.rk-box.is-im{background:var(--gold);color:var(--paper);border:1px solid var(--gold)}
+.rk-box.is-ker{border:1.5px dashed var(--gold);color:var(--gold-text)}
+.rk-eq{margin:.7rem 0 0;font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+.rk-eq b{font-size:1.4rem}.rk-k{color:var(--gold-text)}.rk-r{color:var(--gold)}
+.rk-read{max-width:30rem;margin:0 auto}
+.dz-maps{justify-content:center;margin-bottom:.8rem}
+.dz-img{stroke:var(--gold);stroke-width:2.4;stroke-dasharray:6 4;stroke-linecap:round}.dz-img-head{fill:var(--gold)}.dz-img-lbl{fill:var(--gold-text)}
+.dz-mats{margin-top:1rem;padding:1rem 1.1rem;border-radius:12px;background:var(--gold-faint);overflow-x:auto}
+.dz-mats .dz-eq{justify-content:center}
+.dz-mats .dz-cols{text-align:center}
+.dz-eq{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.dz-cap{white-space:nowrap}
+.dz-cols{margin:.6rem 0 0;font-size:.84rem;color:var(--ink-soft)}
+.dz-warn{margin:0;padding:.7rem .9rem;border-radius:8px;background:rgba(160,74,42,.1);color:var(--warn);font-size:.9rem}
+
+/* ---------- A3 Kap. 19: Dichte-Labor und Borel–Cantelli ---------- */
+.dt-area{fill:var(--gold);opacity:.28}
+.dt-mean{stroke:var(--ink-mute);stroke-width:1.2;stroke-dasharray:3 4}
+.dt-mean-lbl{fill:var(--ink-mute)}
+.dt-ab{stroke:var(--warn);stroke-width:1.4;stroke-dasharray:4 3}
+.dt-ab-lbl{fill:var(--warn)}
+.dt-tip{fill:var(--gold)}
+.ex-slider.is-off{opacity:.4}
+.bc-cur{stroke:var(--gold);stroke-width:5;stroke-linecap:round}
+.bc-old{stroke:var(--gold-soft);stroke-width:3;stroke-linecap:round;opacity:.55}
+.bc-bar{fill:var(--gold);opacity:.75}

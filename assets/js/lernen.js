@@ -1679,11 +1679,293 @@
     sl.addEventListener('input', draw); draw();
   }
 
+  /* ---------- Interaktive Skizze: Maße mit Dichten (Kap. 19, Satz 19.16 bis 19.18) ---------- */
+  function dichteExplorable(host) {
+    var W = 440, H = 280, x0 = 34, y0 = 244, sx = 76, sy = 70, XMAX = 5.1;
+    host.innerHTML = '<div class="ex-presets dz-maps"><button type="button" data-dt="exp">Exponentialverteilung</button><button type="button" data-dt="gleich">Gleichverteilung auf [0, 2]</button><button type="button" data-dt="dirac">Punktmasse δ₁</button></div>' +
+      '<div class="ex-grid"><svg class="ex-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Dichte phi und die Fläche über dem Intervall von a bis b, das ist nu von a bis b"></svg>' +
+      '<div class="ex-panel"><label class="ex-slider" data-al>Parameter α<input type="range" min="0.25" max="3" step="0.25" value="1" data-k="al"><output data-o="al"></output></label>' +
+      '<label class="ex-slider">linker Rand a<input type="range" min="0" max="5" step="0.05" value="0.5" data-k="a"><output data-o="a"></output></label>' +
+      '<label class="ex-slider">rechter Rand b<input type="range" min="0" max="5" step="0.05" value="2" data-k="b"><output data-o="b"></output></label>' +
+      '<dl class="ex-read"><dt>ν([a, b]) = ∫ φ dλ</dt><dd data-r="nu"></dd><dt>λ([a, b])</dt><dd data-r="la"></dd><dt>ν(ℝ)</dt><dd data-r="tot"></dd><dt>Erwartungswert</dt><dd data-r="ew"></dd></dl>' +
+      '<p class="ex-hint" data-r="hint"></p></div></div>';
+    var svg = host.querySelector('svg'), ins = {}, outs = {}, R = {}, mode = 'exp';
+    host.querySelectorAll('input').forEach(function (i) { ins[i.getAttribute('data-k')] = i; });
+    host.querySelectorAll('output').forEach(function (o) { outs[o.getAttribute('data-o')] = o; });
+    host.querySelectorAll('[data-r]').forEach(function (x) { R[x.getAttribute('data-r')] = x; });
+    var X = function (x) { return x0 + x * sx; }, Y = function (y) { return y0 - y * sy; };
+    var de = function (v, d) { return v.toFixed(d === undefined ? 3 : d).replace('.', ','); };
+    function draw() {
+      var al = +ins.al.value, a = +ins.a.value, b = +ins.b.value;
+      if (a > b) { var t = a; a = b; b = t; }
+      outs.al.value = de(al, 2); outs.a.value = de(+ins.a.value, 2); outs.b.value = de(+ins.b.value, 2);
+      host.querySelector('[data-al]').classList.toggle('is-off', mode !== 'exp'); ins.al.disabled = mode !== 'exp';
+      var phi = mode === 'exp' ? function (x) { return x < 0 ? 0 : al * Math.exp(-al * x); } : function (x) { return x >= 0 && x <= 2 ? 0.5 : 0; };
+      var s = '';
+      for (var k = 1; k <= 3; k++) s += '<line class="ex-line" x1="' + X(0) + '" y1="' + Y(k) + '" x2="' + X(XMAX) + '" y2="' + Y(k) + '"/><text class="ex-lbl" x="' + (x0 - 16) + '" y="' + (Y(k) + 4) + '">' + k + '</text>';
+      var nu, ew, tot = '1';
+      if (mode !== 'dirac') {
+        var pts = [], area = [X(a).toFixed(1) + ',' + Y(0)];
+        for (var i = 0; i <= 300; i++) { var x = i * XMAX / 300; pts.push(X(x).toFixed(1) + ',' + Y(Math.min(phi(x), 3.4)).toFixed(1)); }
+        for (i = 0; i <= 120; i++) { x = a + (b - a) * i / 120; area.push(X(x).toFixed(1) + ',' + Y(Math.min(phi(x), 3.4)).toFixed(1)); }
+        area.push(X(b).toFixed(1) + ',' + Y(0));
+        s += '<polygon class="dt-area" points="' + area.join(' ') + '"/><polyline class="ex-sol" points="' + pts.join(' ') + '"/>';
+        if (mode === 'exp') { nu = Math.exp(-al * a) - Math.exp(-al * b); ew = 1 / al; }
+        else { nu = Math.max(0, Math.min(b, 2) - Math.max(a, 0)) / 2; ew = 1; }
+        s += '<line class="dt-mean" x1="' + X(ew) + '" y1="' + Y(0) + '" x2="' + X(ew) + '" y2="' + Y(3.3) + '"/><text class="ex-lbl dt-mean-lbl" x="' + (X(ew) + 4) + '" y="' + Y(3.15) + '">EX</text>';
+        s += '<text class="ex-lbl" x="' + (X(mode === 'exp' ? Math.min(0.12 + 0.6 / al, 4) : 2.1)) + '" y="' + (Y(Math.min(phi(mode === 'exp' ? 0.12 + 0.6 / al : 1.9), 3.2)) - 8) + '">φ</text>';
+      } else {
+        nu = a <= 1 && 1 <= b ? 1 : 0; ew = 1;
+        if (nu) s += '<rect class="dt-area" x="' + X(a) + '" y="' + Y(0.06) + '" width="' + Math.max(1.5, X(b) - X(a)) + '" height="' + (0.06 * sy) + '"/>';
+        s += '<line class="ex-sol" x1="' + X(1) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(3) + '"/><polygon class="dt-tip" points="' + X(1) + ',' + (Y(3) - 8) + ' ' + (X(1) - 6) + ',' + (Y(3) + 3) + ' ' + (X(1) + 6) + ',' + (Y(3) + 3) + '"/>';
+        s += '<text class="ex-lbl" x="' + (X(1) + 10) + '" y="' + Y(2.8) + '">Masse 1 im Punkt 1</text>';
+      }
+      s += '<line class="dt-ab" x1="' + X(a) + '" y1="' + Y(0) + '" x2="' + X(a) + '" y2="' + (y0 + 8) + '"/><line class="dt-ab" x1="' + X(b) + '" y1="' + Y(0) + '" x2="' + X(b) + '" y2="' + (y0 + 8) + '"/>';
+      s += '<text class="ex-lbl dt-ab-lbl" x="' + (X(a) - 4) + '" y="' + (y0 + 22) + '">a</text><text class="ex-lbl dt-ab-lbl" x="' + (X(b) - 4) + '" y="' + (y0 + 22) + '">b</text>';
+      s += '<line class="ex-axis" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(XMAX) + '" y2="' + Y(0) + '"/><line class="ex-axis" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(3.4) + '"/>';
+      for (k = 0; k <= 5; k++) s += '<text class="ex-lbl" x="' + (X(k) - 4) + '" y="' + (y0 + 36) + '">' + k + '</text>';
+      svg.innerHTML = s;
+      R.nu.textContent = de(nu); R.la.textContent = de(b - a, 2); R.tot.textContent = tot; R.ew.textContent = de(ew, 2);
+      var punkt = Math.abs(b - a) < 1e-9;
+      if (mode === 'dirac') R.hint.textContent = punkt && Math.abs(a - 1) < 1e-9
+        ? 'Hier ist λ({1}) = 0, aber δ₁({1}) = 1. Also ist δ₁ nicht absolutstetig bezüglich λ (Definition 19.17) – und deshalb gibt es keine Dichte φ mit δ₁ = φ · λ. Ein Integral über eine Nullmenge ist immer 0 (Satz 19.15).'
+        : 'Das Dirac-Maß legt die ganze Masse in einen Punkt. Schiebe a und b beide auf 1: Dann siehst du, warum δ₁ keine Dichte bezüglich λ haben kann.';
+      else if (punkt) R.hint.textContent = 'a = b: Ein einzelner Punkt ist eine λ-Nullmenge, und die Fläche darüber ist 0. Genau das heißt ν ≪ λ: Jede λ-Nullmenge ist auch eine ν-Nullmenge. Radon–Nikodym (Satz 19.18) sagt, dass das für σ-endliche Maße schon reicht, um eine Dichte zu haben.';
+      else R.hint.textContent = mode === 'exp'
+        ? 'ν_α([a, b]) = e^(−αa) − e^(−αb): die goldene Fläche unter φ_α. Die Gesamtfläche ist immer 1, also ist ν_α ein Wahrscheinlichkeitsmaß. Größeres α: Die Masse sitzt näher bei 0, der Erwartungswert 1/α wird kleiner.'
+        : 'Gleichverteilung: Die Dichte ist 1/2 auf [0, 2]. Hier ist ν(A) = λ(A ∩ [0, 2]) / 2 – das Maß misst nur, wie viel von A in [0, 2] liegt.';
+    }
+    host.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', draw); });
+    host.querySelectorAll('[data-dt]').forEach(function (b) {
+      b.addEventListener('click', function () { mode = b.getAttribute('data-dt'); host.querySelectorAll('[data-dt]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); draw(); });
+    });
+    host.querySelector('[data-dt="exp"]').classList.add('is-on');
+    draw();
+  }
+
+  /* ---------- Interaktive Skizze: Borel–Cantelli-Scheibenwischer (Blatt 8, Aufgabe 1) ---------- */
+  function borelExplorable(host) {
+    var W = 440, H = 270, L = 30, Rr = 410, M = 220;
+    host.innerHTML = '<div class="ex-presets dz-maps"><button type="button" data-bc="dya">Scheibenwischer: Σ λ(Aₖ) = ∞</button><button type="button" data-bc="sum">kürzer werdend: Σ λ(Aₖ) &lt; ∞</button></div>' +
+      '<div class="ex-grid"><svg class="ex-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Die Mengen A1 bis AK in [0, 1] und darunter für jeden Punkt die Zahl der Treffer"></svg>' +
+      '<div class="ex-panel"><label class="ex-slider">Anzahl K der Mengen<input type="range" min="1" max="255" step="1" value="15" data-k="K"><output data-o="K"></output></label>' +
+      '<label class="ex-slider">Punkt x<input type="range" min="0" max="1" step="0.005" value="0.62" data-k="x"><output data-o="x"></output></label>' +
+      '<div class="ex-presets"><button type="button" data-play>▶ abspielen</button></div>' +
+      '<dl class="ex-read"><dt>λ(A_K)</dt><dd data-r="l"></dd><dt>Σ λ(Aₖ) bis K</dt><dd data-r="s"></dd><dt>x getroffen bis K</dt><dd data-r="t"></dd></dl><p class="ex-hint" data-r="hint"></p></div></div>';
+    var svg = host.querySelector('svg'), ins = {}, outs = {}, R = {}, mode = 'dya', timer = null;
+    host.querySelectorAll('input').forEach(function (i) { ins[i.getAttribute('data-k')] = i; });
+    host.querySelectorAll('output').forEach(function (o) { outs[o.getAttribute('data-o')] = o; });
+    host.querySelectorAll('[data-r]').forEach(function (x) { R[x.getAttribute('data-r')] = x; });
+    var P = function (t) { return L + t * (Rr - L); };
+    var de = function (v, d) { return v.toFixed(d === undefined ? 3 : d).replace('.', ','); };
+    function sets(K) {
+      var out = [], pos = 0;
+      for (var k = 1; k <= K; k++) {
+        if (mode === 'dya') { var n = Math.floor(Math.log2(k)), j = k - Math.pow(2, n); out.push([j / Math.pow(2, n), (j + 1) / Math.pow(2, n)]); }
+        else { var len = 3.5 / ((k + 1) * (k + 1)); if (pos + len > 1) pos = 0; out.push([pos, pos + len]); pos += len; }
+      }
+      return out;
+    }
+    function draw() {
+      var K = +ins.K.value, x = +ins.x.value, A = sets(K), s = '', sum = 0, hits = 0, cnt = [], cmax = 1;
+      outs.K.value = K; outs.x.value = de(x, 3);
+      A.forEach(function (I) { sum += I[1] - I[0]; if (I[0] <= x && x <= I[1]) hits++; });
+      for (var i = 0; i < M; i++) { var t = (i + 0.37) / M, c = 0; A.forEach(function (I) { if (I[0] <= t && t <= I[1]) c++; }); cnt.push(c); cmax = Math.max(cmax, c); }
+      var unit = Math.min(22, 150 / cmax);
+      s += '<text class="ex-lbl" x="' + L + '" y="18">die Mengen A₁, …, A_K (die neueste golden)</text>';
+      var from = Math.max(0, K - 6);
+      for (var k = from; k < K; k++) {
+        var I = A[k], y = 30 + (k - from) * 7, cur = k === K - 1;
+        s += '<line class="' + (cur ? 'bc-cur' : 'bc-old') + '" x1="' + P(I[0]).toFixed(1) + '" y1="' + y + '" x2="' + Math.max(P(I[1]), P(I[0]) + 1.5).toFixed(1) + '" y2="' + y + '"/>';
+      }
+      var base = 240;
+      s += '<text class="ex-lbl" x="' + L + '" y="' + (base - 160) + '">Trefferzahl jedes Punktes</text>';
+      for (i = 0; i < M; i++) if (cnt[i]) s += '<rect class="bc-bar" x="' + P(i / M).toFixed(2) + '" y="' + (base - cnt[i] * unit).toFixed(2) + '" width="' + ((Rr - L) / M + 0.3).toFixed(2) + '" height="' + (cnt[i] * unit).toFixed(2) + '"/>';
+      s += '<line class="ex-axis" x1="' + L + '" y1="' + base + '" x2="' + Rr + '" y2="' + base + '"/>';
+      s += '<line class="dt-ab" x1="' + P(x) + '" y1="24" x2="' + P(x) + '" y2="' + (base + 6) + '"/><text class="ex-lbl dt-ab-lbl" x="' + (P(x) - 3) + '" y="' + (base + 20) + '">x</text>';
+      s += '<text class="ex-lbl" x="' + (L - 4) + '" y="' + (base + 20) + '">0</text><text class="ex-lbl" x="' + (Rr - 4) + '" y="' + (base + 20) + '">1</text>';
+      svg.innerHTML = s;
+      R.l.textContent = de(A[K - 1][1] - A[K - 1][0], 4); R.s.textContent = de(sum, 3); R.t.textContent = hits + '-mal';
+      R.hint.textContent = mode === 'dya'
+        ? 'Auf jeder Stufe läuft der Wischer einmal über ganz [0, 1]. Die Längen gehen gegen 0, aber jede Stufe trägt 1 zur Summe bei. Deshalb wird jeder Punkt immer wieder getroffen: Die Trefferzahl wächst ohne Schranke, limsup Aₖ = [0, 1] (Aufgabe 1 c).'
+        : 'Die Längen 3,5/(k+1)² sind summierbar (Summe ≈ 2,26). Der Wischer schafft nur gut zwei Durchgänge, danach kommt kaum noch etwas dazu – die Trefferzahlen bleiben klein. Borel–Cantelli: Fast jeder Punkt wird nur endlich oft getroffen, λ(limsup Aₖ) = 0.';
+    }
+    host.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', draw); });
+    host.querySelectorAll('[data-bc]').forEach(function (b) {
+      b.addEventListener('click', function () { mode = b.getAttribute('data-bc'); host.querySelectorAll('[data-bc]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); draw(); });
+    });
+    var play = host.querySelector('[data-play]');
+    play.addEventListener('click', function () {
+      if (timer) { clearInterval(timer); timer = null; play.textContent = '▶ abspielen'; return; }
+      if (+ins.K.value >= 255) ins.K.value = 1;
+      play.textContent = '❚❚ anhalten';
+      timer = setInterval(function () {
+        var K = +ins.K.value + 1;
+        if (K > 255) { clearInterval(timer); timer = null; play.textContent = '▶ abspielen'; return; }
+        ins.K.value = K; draw();
+      }, 60);
+    });
+    host.querySelector('[data-bc="dya"]').classList.add('is-on');
+    draw();
+  }
+
+  /* ---------- Interaktive Skizze: Rang-Waage (§ 9, Dimensionsformel) ---------- */
+  function rangExplorable(host) {
+    var presets = {
+      voll: { label: 'voller Rang', m: [[1, 2, 0], [0, 1, 1], [1, 0, 2]] },
+      blatt: { label: '3 × 4, Rang 2', m: [[1, 2, 1, 0], [2, 4, 0, 2], [3, 6, 1, 2]] },
+      skript: { label: 'Beispiel 2 × 3', m: [[1, 2, 3], [4, 5, 6]] },
+      eins: { label: 'Rang 1', m: [[1, -1, 2], [-2, 2, -4], [3, -3, 6]] }
+    };
+    host.innerHTML = '<div class="rk">' +
+      '<div class="ex-presets">' + Object.keys(presets).map(function (k) { return '<button type="button" data-rp="' + k + '">' + presets[k].label + '</button>'; }).join('') + '<button type="button" data-rp="zufall">Zufallsmatrix</button></div>' +
+      '<p class="rk-tip">Klicke in die Einträge und ändere sie – alles wird sofort neu berechnet.</p>' +
+      '<div class="rk-row"><div class="rk-mat" aria-label="Matrix A"></div><div class="rk-arrow" aria-hidden="true">→</div><div class="rk-zsf" aria-label="normierte Zeilenstufenform"></div></div>' +
+      '<div class="rk-scale" aria-live="polite"></div>' +
+      '<dl class="ex-read rk-read"></dl><p class="ex-hint rk-hint"></p></div>';
+    var matEl = host.querySelector('.rk-mat'), zsfEl = host.querySelector('.rk-zsf'), scale = host.querySelector('.rk-scale'), read = host.querySelector('.rk-read'), hint = host.querySelector('.rk-hint');
+    var A;
+    var fr = function (x) {
+      if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)).replace('-', '−');
+      for (var q = 2; q <= 12; q++) { var p = x * q; if (Math.abs(p - Math.round(p)) < 1e-9) return (p < 0 ? '−' : '') + Math.abs(Math.round(p)) + '/' + q; }
+      return x.toFixed(2).replace('.', ',');
+    };
+    function rref(M) {
+      var R = M.map(function (r) { return r.slice(); }), m = R.length, n = R[0].length, r = 0, piv = [];
+      for (var c = 0; c < n && r < m; c++) {
+        var p = -1; for (var i = r; i < m; i++) if (Math.abs(R[i][c]) > 1e-9) { p = i; break; }
+        if (p < 0) continue;
+        var t = R[p]; R[p] = R[r]; R[r] = t;
+        var l = R[r][c]; R[r] = R[r].map(function (x) { return x / l; });
+        for (i = 0; i < m; i++) if (i !== r && Math.abs(R[i][c]) > 1e-9) { var f = R[i][c]; R[i] = R[i].map(function (x, j) { return x - f * R[r][j]; }); }
+        piv.push(c); r++;
+      }
+      return { R: R, piv: piv };
+    }
+    function build() {
+      matEl.innerHTML = '<table class="mx mx-edit">' + A.map(function (row, i) {
+        return '<tr>' + row.map(function (x, j) { return '<td><input type="number" min="-9" max="9" step="1" value="' + x + '" data-i="' + i + '" data-j="' + j + '" aria-label="Eintrag ' + (i + 1) + ',' + (j + 1) + '"></td>'; }).join('') + '</tr>';
+      }).join('') + '</table>';
+      matEl.querySelectorAll('input').forEach(function (inp) {
+        inp.addEventListener('input', function () { var v = parseInt(inp.value, 10); A[+inp.getAttribute('data-i')][+inp.getAttribute('data-j')] = isNaN(v) ? 0 : Math.max(-9, Math.min(9, v)); calc(); });
+      });
+      calc();
+    }
+    function calc() {
+      var m = A.length, n = A[0].length, res = rref(A), r = res.piv.length, k = n - r;
+      zsfEl.innerHTML = '<table class="mx">' + res.R.map(function (row) {
+        return '<tr>' + row.map(function (x, j) { return '<td class="' + (res.piv.indexOf(j) >= 0 ? 'is-piv' : 'is-free') + '">' + fr(x) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</table>';
+      var boxes = '';
+      for (var j = 0; j < n; j++) boxes += '<span class="rk-box ' + (res.piv.indexOf(j) >= 0 ? 'is-im' : 'is-ker') + '">x' + '₁₂₃₄₅₆'[j] + '</span>';
+      scale.innerHTML = '<div class="rk-boxes">' + boxes + '</div><p class="rk-eq"><b>' + n + '</b> = dim ker φ<sub>A</sub> <b class="rk-k">' + k + '</b> + rg A <b class="rk-r">' + r + '</b></p>';
+      read.innerHTML = '<dt>Rang (Zeilen- = Spaltenrang)</dt><dd>' + r + '</dd><dt>dim ker φ<sub>A</sub> = n − rg A</dt><dd>' + k + '</dd><dt>dim im φ<sub>A</sub></dt><dd>' + r + '</dd>' +
+        '<dt>injektiv?</dt><dd>' + (k === 0 ? '<span class="rel-ok">✓ ja</span>' : '<span class="rel-no">✗ nein</span>') + '</dd><dt>surjektiv auf K' + '¹²³⁴⁵'[m - 1] + '?</dt><dd>' + (r === m ? '<span class="rel-ok">✓ ja</span>' : '<span class="rel-no">✗ nein</span>') + '</dd>';
+      hint.textContent = k === 0
+        ? 'Jede Spalte hat einen Kopf: keine freie Variable, der Kern ist {0}. Die Dimensionsformel (Satz 9.9) sagt dann dim im = n.'
+        : 'Die ' + k + ' Spalte' + (k > 1 ? 'n' : '') + ' ohne Kopf gehören zu freien Variablen – jede liefert einen Basisvektor des Kerns (Satz 9.17: dim 𝓛 = n − rg A). Die Kopfspalten von A selbst bilden eine Basis des Bildes.';
+    }
+    function random() {
+      var R = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }, m = 3, n = R(3, 4), rk = R(1, 3), B = [], C = [];
+      for (var i = 0; i < m; i++) { var row = []; for (var j = 0; j < rk; j++) row.push(R(-2, 2)); B.push(row); }
+      for (i = 0; i < rk; i++) { row = []; for (j = 0; j < n; j++) row.push(R(-2, 2)); C.push(row); }
+      var M = B.map(function (b) { var row = []; for (var j = 0; j < n; j++) { var s = 0; for (var t = 0; t < rk; t++) s += b[t] * C[t][j]; row.push(Math.max(-9, Math.min(9, s))); } return row; });
+      return M;
+    }
+    host.querySelectorAll('[data-rp]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        host.querySelectorAll('[data-rp]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        var k = b.getAttribute('data-rp'); A = k === 'zufall' ? random() : presets[k].m.map(function (r) { return r.slice(); }); build();
+      });
+    });
+    host.querySelector('[data-rp="blatt"]').classList.add('is-on');
+    A = presets.blatt.m.map(function (r) { return r.slice(); }); build();
+  }
+
+  /* ---------- Interaktive Skizze: Basiswechsel-Labor (§ 10, Darstellungsmatrizen) ---------- */
+  function darstellungExplorable(host) {
+    var W = 360, c = 180, u = 34;
+    var maps = {
+      sym: { label: 'Symmetrische Matrix', A: [[2, 1], [1, 2]] },
+      spieg: { label: 'Spiegelung an y = x', A: [[0, 1], [1, 0]] },
+      scher: { label: 'Scherung', A: [[1, 1], [0, 1]] },
+      dreh: { label: 'Drehung um 90°', A: [[0, -1], [1, 0]] }
+    };
+    host.innerHTML = '<div class="ex-presets dz-maps">' + Object.keys(maps).map(function (k) { return '<button type="button" data-dm="' + k + '">' + maps[k].label + '</button>'; }).join('') + '</div>' +
+      '<div class="ex-grid"><svg class="ex-svg" viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Basis b1, b2, ihr Gitter und die Bilder phi(b1), phi(b2)"></svg>' +
+      '<div class="ex-panel"><div class="ex-cells">' +
+      [['a', 'b₁ x'], ['b', 'b₁ y'], ['cc', 'b₂ x'], ['d', 'b₂ y']].map(function (k) { return '<label>' + k[1] + '<input type="range" min="-3" max="3" step="0.5" data-k="' + k[0] + '"><output data-o="' + k[0] + '"></output></label>'; }).join('') +
+      '</div><div class="ex-presets"><button type="button" data-db="std">Standardbasis</button><button type="button" data-db="eigen">„gute“ Basis</button><button type="button" data-db="schief">schiefe Basis</button></div>' +
+      '</div></div><div class="dz-mats"></div><p class="ex-hint" data-r="hint"></p>';
+    var svg = host.querySelector('svg'), ins = {}, outs = {}, mats = host.querySelector('.dz-mats'), hint = host.querySelector('[data-r="hint"]'), cur = 'sym';
+    host.querySelectorAll('input').forEach(function (i) { ins[i.getAttribute('data-k')] = i; });
+    host.querySelectorAll('output').forEach(function (o) { outs[o.getAttribute('data-o')] = o; });
+    var P = function (x, y) { return [c + x * u, c - y * u]; };
+    var ln = function (p, q, cls) { return '<line class="' + cls + '" x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '"/>'; };
+    var arrow = function (v, cls, lbl) {
+      var p = P(0, 0), q = P(v[0], v[1]), dx = q[0] - p[0], dy = q[1] - p[1], n = Math.hypot(dx, dy);
+      if (n < 1) return '';
+      var ux = dx / n, uy = dy / n, hx = q[0] - ux * 10, hy = q[1] - uy * 10;
+      return ln(p, q, cls) + '<polygon class="' + cls + '-head" points="' + q[0].toFixed(1) + ',' + q[1].toFixed(1) + ' ' + (hx - uy * 4.5).toFixed(1) + ',' + (hy + ux * 4.5).toFixed(1) + ' ' + (hx + uy * 4.5).toFixed(1) + ',' + (hy - ux * 4.5).toFixed(1) + '"/>' +
+        '<text class="ex-lbl ' + cls + '-lbl" x="' + (q[0] + 6).toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + lbl + '</text>';
+    };
+    var f2 = function (x) {
+      if (Math.abs(x) < 1e-9) x = 0;
+      if (Math.abs(x - Math.round(x)) < 1e-9) return String(Math.round(x)).replace('-', '−');
+      for (var q = 2; q <= 16; q++) { var p = x * q; if (Math.abs(p - Math.round(p)) < 1e-6) return (p < 0 ? '−' : '') + Math.abs(Math.round(p)) + '/' + q; }
+      return x.toFixed(2).replace('.', ',').replace('-', '−');
+    };
+    var mx = function (M, cls) { return '<table class="mx ' + (cls || '') + '">' + M.map(function (r) { return '<tr>' + r.map(function (x) { return '<td>' + f2(x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; };
+    function draw() {
+      var a = +ins.a.value, b = +ins.b.value, cc = +ins.cc.value, d = +ins.d.value, A = maps[cur].A;
+      ['a', 'b', 'cc', 'd'].forEach(function (k) { outs[k].value = f2(+ins[k].value); });
+      var det = a * d - b * cc, s = '';
+      for (var i = -5; i <= 5; i++) s += ln(P(i, -5.5), P(i, 5.5), 'ex-line') + ln(P(-5.5, i), P(5.5, i), 'ex-line');
+      s += ln(P(0, -5.5), P(0, 5.5), 'ex-axis') + ln(P(-5.5, 0), P(5.5, 0), 'ex-axis');
+      var phi = function (v) { return [A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1]]; };
+      if (Math.abs(det) < 1e-9) {
+        svg.innerHTML = s + arrow([a, b], 'uv-v', 'b₁') + arrow([cc, d], 'uv-v', 'b₂');
+        mats.innerHTML = '<p class="dz-warn">b₁ und b₂ sind linear abhängig – das ist keine Basis, also gibt es keine Darstellungsmatrix bezüglich (b₁, b₂).</p>';
+        hint.textContent = 'Wähle zwei Vektoren, die nicht auf einer Geraden liegen.';
+        return;
+      }
+      for (var k = -8; k <= 8; k++) s += ln(P(k * a - 9 * cc, k * b - 9 * d), P(k * a + 9 * cc, k * b + 9 * d), 'bs-grid') + ln(P(k * cc - 9 * a, k * d - 9 * b), P(k * cc + 9 * a, k * d + 9 * b), 'bs-grid');
+      var p1 = phi([a, b]), p2 = phi([cc, d]);
+      s += arrow([a, b], 'uv-v', 'b₁') + arrow([cc, d], 'uv-v', 'b₂') + arrow(p1, 'dz-img', 'φ(b₁)') + arrow(p2, 'dz-img', 'φ(b₂)');
+      svg.innerHTML = s;
+      var T = [[a, cc], [b, d]], Ti = [[d / det, -cc / det], [-b / det, a / det]];
+      var mul = function (X, Y) { return [[X[0][0] * Y[0][0] + X[0][1] * Y[1][0], X[0][0] * Y[0][1] + X[0][1] * Y[1][1]], [X[1][0] * Y[0][0] + X[1][1] * Y[1][0], X[1][0] * Y[0][1] + X[1][1] * Y[1][1]]]; };
+      var M = mul(Ti, mul(A, T)), diag = Math.abs(M[0][1]) < 1e-9 && Math.abs(M[1][0]) < 1e-9;
+      mats.innerHTML = '<div class="dz-eq"><span class="dz-cap">M<sub>𝓑</sub><sup>𝓑</sup>(φ)</span>=<span class="dz-cap">T<sup>−1</sup></span>' + mx(Ti) + '·' + mx(A, 'mx-gold') + '·' + mx(T) + '=' + mx(M, diag ? 'mx-diag' : 'mx-res') + '</div>' +
+        '<p class="dz-cols">Spalte 1: φ(b₁) = ' + f2(M[0][0]) + '·b₁ + ' + f2(M[1][0]) + '·b₂ · Spalte 2: φ(b₂) = ' + f2(M[0][1]) + '·b₁ + ' + f2(M[1][1]) + '·b₂</p>';
+      hint.textContent = diag
+        ? 'Diagonal! In dieser Basis streckt φ die Basisvektoren nur: φ(b₁) = ' + f2(M[0][0]) + '·b₁, φ(b₂) = ' + f2(M[1][1]) + '·b₂. Genau solche Basen sucht man später mit Eigenvektoren.'
+        : 'Dieselbe Abbildung φ, nur in anderen Koordinaten: Die Spalten von M sind die 𝓑-Koordinaten von φ(b₁) und φ(b₂) (Definition 10.6). Die Formel T⁻¹AT ist der Satz vom Basiswechsel (10.16) mit T = T^𝓑_𝓔.' + (cur === 'dreh' || cur === 'scher' ? ' Für diese Abbildung gibt es übrigens keine Basis des ℝ², in der M diagonal wird.' : '');
+    }
+    var bases = { std: [1, 0, 0, 1], eigen: [1, 1, -1, 1], schief: [2, 0.5, 0.5, 1.5] };
+    function setB(v) { ['a', 'b', 'cc', 'd'].forEach(function (k, i) { ins[k].value = v[i]; }); draw(); }
+    host.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', draw); });
+    host.querySelectorAll('[data-db]').forEach(function (b) { b.addEventListener('click', function () { setB(bases[b.getAttribute('data-db')]); }); });
+    host.querySelectorAll('[data-dm]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        cur = b.getAttribute('data-dm'); host.querySelectorAll('[data-dm]').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        bases.eigen = { sym: [1, 1, -1, 1], spieg: [1, 1, 1, -1], scher: [1, 0, 0, 1], dreh: [1, 0, 0, 1] }[cur];
+        draw();
+      });
+    });
+    host.querySelector('[data-dm="sym"]').classList.add('is-on');
+    setB(bases.schief);
+  }
+
   document.querySelectorAll('[data-explorable]').forEach(function (host) {
     var kind = host.getAttribute('data-explorable');
     if (kind === 'gauss') gaussExplorable(host);
     if (kind === 'basis') basisExplorable(host);
+    if (kind === 'rang') rangExplorable(host);
+    if (kind === 'darstellung') darstellungExplorable(host);
     if (kind === 'treppe') treppeExplorable(host);
+    if (kind === 'dichte') dichteExplorable(host);
+    if (kind === 'borel') borelExplorable(host);
     if (kind === 'uvr') uvrExplorable(host);
     if (kind === 'verkn') verknExplorable(host);
     if (kind === 'dyadic') dyadicExplorable(host);
@@ -1822,6 +2104,23 @@
           why: 'Ein Kopf in der \\(b\\)-Spalte bedeutet die Zeile \\(0 = 1\\): Das System ist unlösbar (Satz 7.5), also 0 Lösungen.' };
         return { q: 'Ein LGS über \\(\\mathbb{F}_' + p + '\\) mit ' + n + ' Unbekannten hat in normierter ZSF \\(r = ' + r + '\\) Zeilenköpfe, keiner davon in der \\(b\\)-Spalte. Wie viele Lösungen hat es?', num: Math.pow(p, n - r),
           why: 'Es gibt \\(|S| = n - r = ' + (n - r) + '\\) freie Variablen, jede kann \\(' + p + '\\) Werte annehmen: \\(' + p + '^{' + (n - r) + '} = ' + Math.pow(p, n - r) + '\\) Lösungen.' };
+      } },
+      { id: 'dimker', label: 'Dimensionsformel', make: function () {
+        var n = rnd(3, 7), m = rnd(2, 6), r = rnd(1, Math.min(m, n)), ask = pick(['ker', 'im', 'n']);
+        if (ask === 'ker') return { q: 'Eine lineare Abbildung \\(\\varphi\\colon \\mathbb{R}^{' + n + '} \\to \\mathbb{R}^{' + m + '}\\) hat \\(\\dim \\operatorname{im} \\varphi = ' + r + '\\). Welche Dimension hat \\(\\ker \\varphi\\)?', num: n - r,
+          why: 'Dimensionsformel (Satz 9.9): \\(' + n + ' = \\dim \\ker \\varphi + ' + r + '\\), also \\(\\dim \\ker \\varphi = ' + (n - r) + '\\).' };
+        if (ask === 'im') return { q: 'Eine Matrix \\(A \\in \\mathcal{M}_{' + m + ' \\times ' + n + ', \\mathbb{R}}\\) hat einen Lösungsraum \\(\\{x : Ax = 0\\}\\) der Dimension ' + (n - r) + '. Welchen Rang hat \\(A\\)?', num: r,
+          why: 'Satz 9.17: \\(\\dim \\mathcal{L} = n - \\operatorname{rg} A\\), also \\(\\operatorname{rg} A = ' + n + ' - ' + (n - r) + ' = ' + r + '\\).' };
+        return { q: 'Für \\(\\varphi\\colon V \\to \\mathbb{R}^{' + m + '}\\) gilt \\(\\dim \\ker \\varphi = ' + (n - r) + '\\) und \\(\\dim \\operatorname{im} \\varphi = ' + r + '\\). Welche Dimension hat \\(V\\)?', num: n,
+          why: '\\(\\dim V = \\dim \\ker \\varphi + \\dim \\operatorname{im} \\varphi = ' + (n - r) + ' + ' + r + ' = ' + n + '\\).' };
+      } },
+      { id: 'koord', label: 'Koordinaten in einer Basis', make: function () {
+        var b1, b2, det;
+        do { b1 = [rnd(-2, 2), rnd(-2, 2)]; b2 = [rnd(-2, 2), rnd(-2, 2)]; det = b1[0] * b2[1] - b1[1] * b2[0]; } while (Math.abs(det) !== 1);
+        var l = rnd(-3, 3), mu = rnd(-3, 3), v = [l * b1[0] + mu * b2[0], l * b1[1] + mu * b2[1]], which = rnd(0, 1);
+        var t = function (x) { return '(' + x[0] + ', ' + x[1] + ')'; };
+        return { q: 'Sei \\(\\mathcal B = (b_1, b_2)\\) mit \\(b_1 = ' + t(b1) + '\\), \\(b_2 = ' + t(b2) + '\\). Wie lautet die ' + (which ? 'zweite' : 'erste') + ' \\(\\mathcal B\\)-Koordinate von \\(v = ' + t(v) + '\\)?', num: which ? mu : l,
+          why: 'Löse \\(\\lambda b_1 + \\mu b_2 = v\\), also das LGS mit den Spalten \\(b_1, b_2\\). Ergebnis: \\(\\lambda = ' + l + '\\), \\(\\mu = ' + mu + '\\), d. h. \\(\\Phi_{\\mathcal B}(v) = (' + l + ', ' + mu + ')\\). Probe: \\(' + l + ' \\cdot ' + t(b1) + ' + ' + mu + ' \\cdot ' + t(b2) + ' = ' + t(v) + '\\).' };
       } },
       { id: 'invp', label: 'Inverse über 𝔽ₚ', make: function () {
         var p = pick([5, 7]), m = function (x) { return ((x % p) + p) % p; }, A, det;
