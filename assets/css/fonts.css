@@ -161,3 +161,32 @@
   src: url(/assets/fonts/inter-normal-latin-f11d729b.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Ersatzschriften mit angepassten Maßen: Solange die Webschriften laden, nimmt der Text schon fast
+   denselben Platz ein – beim Umschalten verrutscht nichts mehr (Werte aus den Schriftdateien berechnet). */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  font-style: normal;
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 87.65%;
+  ascent-override: 105.42%;
+  descent-override: 32.74%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Fallback';
+  font-style: italic;
+  src: local('Georgia Italic'), local('Georgia-Italic'), local('Times New Roman Italic');
+  size-adjust: 77.33%;
+  ascent-override: 119.48%;
+  descent-override: 37.11%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica');
+  size-adjust: 107.09%;
+  ascent-override: 90.46%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}

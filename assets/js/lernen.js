@@ -1720,10 +1720,10 @@
         s += '<line class="ex-sol" x1="' + X(1) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(3) + '"/><polygon class="dt-tip" points="' + X(1) + ',' + (Y(3) - 8) + ' ' + (X(1) - 6) + ',' + (Y(3) + 3) + ' ' + (X(1) + 6) + ',' + (Y(3) + 3) + '"/>';
         s += '<text class="ex-lbl" x="' + (X(1) + 10) + '" y="' + Y(2.8) + '">Masse 1 im Punkt 1</text>';
       }
-      s += '<line class="dt-ab" x1="' + X(a) + '" y1="' + Y(0) + '" x2="' + X(a) + '" y2="' + (y0 + 8) + '"/><line class="dt-ab" x1="' + X(b) + '" y1="' + Y(0) + '" x2="' + X(b) + '" y2="' + (y0 + 8) + '"/>';
-      s += '<text class="ex-lbl dt-ab-lbl" x="' + (X(a) - 4) + '" y="' + (y0 + 22) + '">a</text><text class="ex-lbl dt-ab-lbl" x="' + (X(b) - 4) + '" y="' + (y0 + 22) + '">b</text>';
+      s += '<line class="dt-ab" x1="' + X(a) + '" y1="' + Y(0) + '" x2="' + X(a) + '" y2="' + (y0 + 22) + '"/><line class="dt-ab" x1="' + X(b) + '" y1="' + Y(0) + '" x2="' + X(b) + '" y2="' + (y0 + 22) + '"/>';
+      s += '<text class="ex-lbl dt-ab-lbl" x="' + (X(a) - 4) + '" y="' + (y0 + 32) + '">a</text><text class="ex-lbl dt-ab-lbl" x="' + (X(b) - 4) + '" y="' + (y0 + 32) + '">b</text>';
       s += '<line class="ex-axis" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(XMAX) + '" y2="' + Y(0) + '"/><line class="ex-axis" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(3.4) + '"/>';
-      for (k = 0; k <= 5; k++) s += '<text class="ex-lbl" x="' + (X(k) - 4) + '" y="' + (y0 + 36) + '">' + k + '</text>';
+      for (k = 0; k <= 5; k++) s += '<text class="ex-lbl" x="' + (X(k) - 4) + '" y="' + (y0 + 17) + '">' + k + '</text>';
       svg.innerHTML = s;
       R.nu.textContent = de(nu); R.la.textContent = de(b - a, 2); R.tot.textContent = tot; R.ew.textContent = de(ew, 2);
       var punkt = Math.abs(b - a) < 1e-9;
@@ -1740,6 +1740,96 @@
       b.addEventListener('click', function () { mode = b.getAttribute('data-dt'); host.querySelectorAll('[data-dt]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); draw(); });
     });
     host.querySelector('[data-dt="exp"]').classList.add('is-on');
+    draw();
+  }
+
+  /* ---------- Interaktive Skizze: Grenzwert und Integral vertauschen? (Kap. 19.3, Sätze 19.19–19.22) ---------- */
+  function konvergenzExplorable(host) {
+    var W = 440, H = 280, x0 = 40, x1 = 424, yT = 20, y0 = 236;
+    var P = {
+      buckel: { name: 'Wandernder Buckel', xmax: 12, ymax: 1.6, kmax: 10,
+        f: function (k, x) { return x >= k && x < k + 1 ? 1 : 0; }, lim: function () { return 0; },
+        steps: function (k) { return [[0, 0], [k, 0], [k, 1], [k + 1, 1], [k + 1, 0], [12, 0]]; },
+        maj: function (x) { return x >= 1 ? 1 : 0; }, I: function () { return 1; }, If: 0, Imaj: Infinity, levi: false,
+        txt: 'Die Funktionen χ[k, k+1] wandern nach rechts. In jedem festen Punkt ist irgendwann f_k(x) = 0, also f = 0 – aber jedes ∫ f_k ist 1. Die kleinste Majorante sup_k f_k = χ[1, ∞) ist nicht integrierbar: Satz 19.21 ist nicht anwendbar, und tatsächlich ist lim ∫ f_k = 1 ≠ 0 = ∫ f. Die Masse „entwischt nach unendlich“.' },
+      spitze: { name: 'Wachsende Spitze', xmax: 1, ymax: 21, kmax: 20,
+        f: function (k, x) { return x > 0 && x < 1 / k ? k : 0; }, lim: function () { return 0; },
+        steps: function (k) { return [[0, 0], [0, k], [1 / k, k], [1 / k, 0], [1, 0]]; },
+        maj: function (x) { return x > 0 ? Math.floor(1 / x) : 0; }, I: function () { return 1; }, If: 0, Imaj: Infinity, levi: false,
+        txt: 'f_k = k · χ(0, 1/k): immer schmaler, immer höher, Fläche immer 1. Punktweise gilt f_k → 0. Die Majorante sup_k f_k ≈ 1/x hat unendliches Integral – keine integrierbare Majorante, also wieder lim ∫ f_k = 1 ≠ 0. Die Masse „entwischt in einen Punkt“.' },
+      potenz: { name: 'xᵏ mit Majorante 1', xmax: 1, ymax: 1.25, kmax: 30,
+        f: function (k, x) { return Math.pow(x, k); }, lim: function (x) { return x < 1 ? 0 : 1; },
+        maj: function () { return 1; }, I: function (k) { return 1 / (k + 1); }, If: 0, Imaj: 1, levi: false,
+        txt: 'xᵏ → 0 für x < 1, nur im Punkt 1 bleibt der Wert 1 – das ist eine Nullmenge, also f = 0 fast überall. Hier gibt es die integrierbare Majorante F = 1 auf [0, 1]. Satz 19.21 greift: ∫ xᵏ dx = 1/(k+1) → 0 = ∫ f.' },
+      levi: { name: 'Monoton: min(k, 1/√x)', xmax: 1, ymax: 10.5, kmax: 10,
+        f: function (k, x) { return x > 0 ? Math.min(k, 1 / Math.sqrt(x)) : k; }, lim: function (x) { return x > 0 ? 1 / Math.sqrt(x) : 99; },
+        maj: null, I: function (k) { return 2 - 1 / k; }, If: 2, Imaj: 2, levi: true,
+        txt: 'Die Folge wächst monoton, und ihre Integrale 2 − 1/k bleiben unter M = 2. Nach Beppo Levi (Satz 19.19) ist der Grenzwert 1/√x integrierbar, obwohl er bei 0 unbeschränkt ist, und ∫₀¹ dx/√x = lim (2 − 1/k) = 2. Als Riemann-Integral wäre das nur uneigentlich zu haben.' },
+      sinc: { name: 'sin x / x', xmax: 40, ymax: 1.15, ymin: -0.4, kmax: 12,
+        f: function (k, x) { return x <= k * Math.PI ? (x === 0 ? 1 : Math.sin(x) / x) : 0; }, lim: function (x) { return x === 0 ? 1 : Math.sin(x) / x; },
+        maj: function (x) { return x === 0 ? 1 : Math.abs(Math.sin(x) / x); }, I: null, If: Math.PI / 2, Imaj: Infinity, levi: false, sinc: true,
+        txt: 'Hier ist f_k = sin x / x auf (0, kπ], sonst 0. Die Integrale ∫ f_k pendeln sich bei π/2 ein – das uneigentliche Riemann-Integral existiert. Aber ∫ |f_k| wächst wie (2/π) · ln k ohne Grenze: |sin x / x| ist nicht integrierbar. sin x / x ist also nicht Lebesgue-integrierbar – nur die Auslöschung von + und − rettet den Grenzwert.' }
+    };
+    host.innerHTML = '<div class="ex-presets dz-maps">' + Object.keys(P).map(function (k) { return '<button type="button" data-kv="' + k + '">' + P[k].name + '</button>'; }).join('') + '</div>' +
+      '<div class="ex-grid"><svg class="ex-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Eine Funktionenfolge f_k, ihr Grenzwert f und eine Majorante; die Fläche unter f_k ist golden"></svg>' +
+      '<div class="ex-panel"><label class="ex-slider">Folgenglied k<input type="range" min="1" max="10" step="1" value="1" data-k="k"><output data-o="k"></output></label>' +
+      '<div class="ex-presets kv-play"><button type="button" data-play>▶ k laufen lassen</button></div>' +
+      '<dl class="ex-read"><dt>∫ f_k</dt><dd data-r="ik"></dd><dt>∫ f (Grenzfunktion)</dt><dd data-r="if"></dd><dt data-r="majl">∫ Majorante</dt><dd data-r="im"></dd><dt>Satz 19.21 anwendbar?</dt><dd data-r="ok"></dd></dl>' +
+      '<p class="ex-hint" data-r="hint"></p></div></div>';
+    var svg = host.querySelector('svg'), kin = host.querySelector('[data-k="k"]'), kout = host.querySelector('[data-o="k"]'), R = {}, mode = 'buckel', timer = null;
+    host.querySelectorAll('[data-r]').forEach(function (x) { R[x.getAttribute('data-r')] = x; });
+    var de = function (v, d) { return isFinite(v) ? v.toFixed(d === undefined ? 3 : d).replace('.', ',') : '∞'; };
+    function sincInt(k, abs) { var n = 1200 * k, h = k * Math.PI / n, s = 0; for (var i = 0; i <= n; i++) { var x = i * h, v = x === 0 ? 1 : Math.sin(x) / x; if (abs) v = Math.abs(v); s += (i === 0 || i === n ? 0.5 : 1) * v; } return s * h; }
+    function draw() {
+      var p = P[mode], k = +kin.value, ymin = p.ymin || 0;
+      kout.value = k;
+      var X = function (x) { return x0 + (x1 - x0) * x / p.xmax; }, Y = function (y) { return y0 - (y0 - yT) * (Math.max(ymin, Math.min(y, p.ymax)) - ymin) / (p.ymax - ymin); };
+      var s = '', N = 480, i, x, pts, area;
+      var steps = p.ymax > 5 ? (p.ymax > 15 ? 5 : 2) : (p.ymax > 1.3 ? 0.5 : 0.25);
+      for (var t = steps; t <= p.ymax; t += steps) s += '<line class="ex-line" x1="' + x0 + '" y1="' + Y(t) + '" x2="' + x1 + '" y2="' + Y(t) + '"/><text class="ex-lbl" x="' + (x0 - 6) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + String(+t.toFixed(2)).replace('.', ',') + '</text>';
+      if (p.maj) {
+        pts = []; for (i = 0; i <= N; i++) { x = p.xmax * i / N; pts.push(X(x).toFixed(1) + ',' + Y(p.maj(x)).toFixed(1)); }
+        s += '<polyline class="kv-maj" points="' + pts.join(' ') + '"/>';
+      }
+      var fp = p.steps ? p.steps(k) : [];
+      if (!p.steps) for (i = 0; i <= N; i++) { x = p.xmax * i / N; fp.push([x, p.f(k, x)]); }
+      pts = fp.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); });
+      area = [X(0) + ',' + Y(0)].concat(pts, [X(p.xmax) + ',' + Y(0)]);
+      s += '<polygon class="kv-area" points="' + area.join(' ') + '"/><polyline class="ex-sol" points="' + pts.join(' ') + '"/>';
+      pts = []; for (i = 0; i <= N; i++) { x = p.xmax * i / N; pts.push(X(x).toFixed(1) + ',' + Y(p.lim(x)).toFixed(1)); }
+      s += '<polyline class="kv-lim" points="' + pts.join(' ') + '"/>';
+      s += '<line class="ex-axis" x1="' + x0 + '" y1="' + Y(0) + '" x2="' + x1 + '" y2="' + Y(0) + '"/><line class="ex-axis" x1="' + x0 + '" y1="' + yT + '" x2="' + x0 + '" y2="' + y0 + '"/>';
+      var ticks = p.sinc ? [[0, '0'], [Math.PI * 4, '4π'], [Math.PI * 8, '8π'], [Math.PI * 12, '12π']] : p.xmax === 1 ? [[0, '0'], [0.5, '½'], [1, '1']] : [[0, '0'], [4, '4'], [8, '8'], [12, '12']];
+      ticks.forEach(function (tk) { s += '<text class="ex-lbl" x="' + X(tk[0]) + '" y="' + (y0 + 18) + '" text-anchor="middle">' + tk[1] + '</text>'; });
+      s += '<g class="kv-legend" transform="translate(' + (x1 - 168) + ',' + (yT + 2) + ')"><rect x="0" y="0" width="168" height="' + (p.maj ? 54 : 38) + '" rx="6"/>' +
+        '<line class="ex-sol" x1="10" y1="14" x2="30" y2="14"/><text class="ex-lbl" x="36" y="18">f_k (Fläche golden)</text>' +
+        '<line class="kv-lim" x1="10" y1="30" x2="30" y2="30"/><text class="ex-lbl" x="36" y="34">Grenzfunktion f</text>' +
+        (p.maj ? '<line class="kv-maj" x1="10" y1="46" x2="30" y2="46"/><text class="ex-lbl" x="36" y="50">kleinste Majorante</text>' : '') + '</g>';
+      svg.innerHTML = s;
+      var ik = p.sinc ? sincInt(k, false) : p.I(k);
+      R.ik.textContent = de(ik);
+      R['if'].textContent = p.sinc ? 'nicht integrierbar (uneigentlich: π/2)' : de(p.If);
+      R.majl.textContent = p.sinc ? '∫ |f_k|' : p.levi ? 'Schranke M' : '∫ Majorante';
+      R.im.textContent = p.sinc ? de(sincInt(k, true)) + ' → ∞' : de(p.Imaj, p.levi ? 0 : 3);
+      R.ok.textContent = p.levi ? 'nicht nötig – Beppo Levi (19.19)' : (isFinite(p.Imaj) ? 'ja → lim ∫ f_k = ∫ f' : 'nein');
+      R.ok.className = (p.levi || isFinite(p.Imaj)) ? 'kv-ja' : 'kv-nein';
+      R.hint.textContent = p.txt;
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } host.querySelector('[data-play]').textContent = '▶ k laufen lassen'; }
+    host.querySelector('[data-play]').addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      if (+kin.value >= +kin.max) kin.value = 1;
+      this.textContent = '❚❚ anhalten'; draw();
+      timer = setInterval(function () { if (+kin.value >= +kin.max) { stop(); return; } kin.value = +kin.value + 1; draw(); }, 650);
+    });
+    kin.addEventListener('input', function () { stop(); draw(); });
+    host.querySelectorAll('[data-kv]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        stop(); mode = b.getAttribute('data-kv'); kin.max = P[mode].kmax; kin.value = 1;
+        host.querySelectorAll('[data-kv]').forEach(function (x) { x.classList.toggle('is-on', x === b); }); draw();
+      });
+    });
+    host.querySelector('[data-kv="buckel"]').classList.add('is-on');
     draw();
   }
 
@@ -1907,7 +1997,7 @@
       if (n < 1) return '';
       var ux = dx / n, uy = dy / n, hx = q[0] - ux * 10, hy = q[1] - uy * 10;
       return ln(p, q, cls) + '<polygon class="' + cls + '-head" points="' + q[0].toFixed(1) + ',' + q[1].toFixed(1) + ' ' + (hx - uy * 4.5).toFixed(1) + ',' + (hy + ux * 4.5).toFixed(1) + ' ' + (hx + uy * 4.5).toFixed(1) + ',' + (hy - ux * 4.5).toFixed(1) + '"/>' +
-        '<text class="ex-lbl ' + cls + '-lbl" x="' + (q[0] + 6).toFixed(1) + '" y="' + (q[1] - 6).toFixed(1) + '">' + lbl + '</text>';
+        '<text class="ex-lbl ' + cls + '-lbl" x="' + Math.max(4, Math.min(W - 44, q[0] + (ux < -0.3 ? -40 : 6))).toFixed(1) + '" y="' + Math.max(14, Math.min(W - 6, q[1] + (uy > 0.3 ? 16 : -6))).toFixed(1) + '">' + lbl + '</text>';
     };
     var f2 = function (x) {
       if (Math.abs(x) < 1e-9) x = 0;
@@ -1920,16 +2010,20 @@
       var a = +ins.a.value, b = +ins.b.value, cc = +ins.cc.value, d = +ins.d.value, A = maps[cur].A;
       ['a', 'b', 'cc', 'd'].forEach(function (k) { outs[k].value = f2(+ins[k].value); });
       var det = a * d - b * cc, s = '';
-      for (var i = -5; i <= 5; i++) s += ln(P(i, -5.5), P(i, 5.5), 'ex-line') + ln(P(-5.5, i), P(5.5, i), 'ex-line');
-      s += ln(P(0, -5.5), P(0, 5.5), 'ex-axis') + ln(P(-5.5, 0), P(5.5, 0), 'ex-axis');
       var phi = function (v) { return [A[0][0] * v[0] + A[0][1] * v[1], A[1][0] * v[0] + A[1][1] * v[1]]; };
+      var ext = 1; [[a, b], [cc, d], phi([a, b]), phi([cc, d])].forEach(function (v) { ext = Math.max(ext, Math.abs(v[0]), Math.abs(v[1])); });
+      u = Math.max(9, Math.min(34, (c - 26) / ext));  /* automatischer Zoom: alle Pfeile bleiben im Bild */
+      var R = Math.ceil(c / u) + 1;
+      for (var i = -R; i <= R; i++) s += ln(P(i, -R), P(i, R), 'ex-line') + ln(P(-R, i), P(R, i), 'ex-line');
+      s += ln(P(0, -R), P(0, R), 'ex-axis') + ln(P(-R, 0), P(R, 0), 'ex-axis');
       if (Math.abs(det) < 1e-9) {
         svg.innerHTML = s + arrow([a, b], 'uv-v', 'b₁') + arrow([cc, d], 'uv-v', 'b₂');
         mats.innerHTML = '<p class="dz-warn">b₁ und b₂ sind linear abhängig – das ist keine Basis, also gibt es keine Darstellungsmatrix bezüglich (b₁, b₂).</p>';
         hint.textContent = 'Wähle zwei Vektoren, die nicht auf einer Geraden liegen.';
         return;
       }
-      for (var k = -8; k <= 8; k++) s += ln(P(k * a - 9 * cc, k * b - 9 * d), P(k * a + 9 * cc, k * b + 9 * d), 'bs-grid') + ln(P(k * cc - 9 * a, k * d - 9 * b), P(k * cc + 9 * a, k * d + 9 * b), 'bs-grid');
+      var G = Math.ceil(3 * R / Math.max(0.5, Math.min(Math.hypot(a, b), Math.hypot(cc, d))));
+      for (var k = -G; k <= G; k++) s += ln(P(k * a - G * cc, k * b - G * d), P(k * a + G * cc, k * b + G * d), 'bs-grid') + ln(P(k * cc - G * a, k * d - G * b), P(k * cc + G * a, k * d + G * b), 'bs-grid');
       var p1 = phi([a, b]), p2 = phi([cc, d]);
       s += arrow([a, b], 'uv-v', 'b₁') + arrow([cc, d], 'uv-v', 'b₂') + arrow(p1, 'dz-img', 'φ(b₁)') + arrow(p2, 'dz-img', 'φ(b₂)');
       svg.innerHTML = s;
@@ -1966,6 +2060,7 @@
     if (kind === 'treppe') treppeExplorable(host);
     if (kind === 'dichte') dichteExplorable(host);
     if (kind === 'borel') borelExplorable(host);
+    if (kind === 'konvergenz') konvergenzExplorable(host);
     if (kind === 'uvr') uvrExplorable(host);
     if (kind === 'verkn') verknExplorable(host);
     if (kind === 'dyadic') dyadicExplorable(host);

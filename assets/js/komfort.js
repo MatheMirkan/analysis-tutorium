@@ -284,7 +284,6 @@
   var pop = document.querySelector('.ann-pop');
   var card = document.getElementById('klausur-repetitorium');
   if (!pop || !card) return;
-  var KEY = 'ann-repetitorium-la-2026-12';
   var last = null;
   function open() {
     last = document.activeElement;
@@ -293,7 +292,6 @@
     pop.classList.add('is-open');
     var go = pop.querySelector('[data-ann-go]');
     setTimeout(function () { go.focus({ preventScroll: true }); }, 60);
-    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
   }
   function close(restore) {
     pop.classList.remove('is-open');
@@ -318,6 +316,7 @@
     }
   });
   document.querySelectorAll('[data-ann-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(); }); });
-  var seen = false; try { seen = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
-  if (!seen && location.hash !== '#klausur-repetitorium') setTimeout(open, 700);
+  /* Bei jedem Aufruf der LA-Seite erscheint der Hinweis zuerst im Vordergrund
+     (nicht, wenn man direkt zur Repetitoriums-Karte springt). */
+  if (location.hash !== '#klausur-repetitorium') setTimeout(open, 350);
 })();
