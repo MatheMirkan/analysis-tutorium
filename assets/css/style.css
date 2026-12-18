@@ -1574,3 +1574,12 @@ body{transition:background-color .3s ease,color .3s ease}
 }
 @media (prefers-reduced-motion:reduce){.ka-part,.ka-hint-txt,.ka-steps li,.ka-end{animation:none}}
 .ka .btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+
+/* ---------- Kapitel 20: Volumen-Labor ---------- */
+.vo-src{fill:none;stroke:var(--ink-soft);stroke-width:1.2;stroke-dasharray:4 3}
+.vo-cell{opacity:.34;stroke-width:.8}
+.vo-cell.vo-alt{opacity:.55}
+.vo-polar{opacity:.45}
+.vo-shift{stroke:var(--ink-mute);stroke-width:1.2;stroke-dasharray:3 3}
+.vo-ring{fill:none}
+.vo-modes{margin-top:.2rem}

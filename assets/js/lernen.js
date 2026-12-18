@@ -411,6 +411,139 @@
     set(presets.shear);
   }
 
+  /* ---------- Interaktive Skizze: Volumen unter linearen Abbildungen und Polarkoordinaten (Kapitel 20) ---------- */
+  function volumenExplorable(host) {
+    var W = 440, H = 320;
+    host.innerHTML =
+      '<div class="ex-presets vo-modes" role="group" aria-label="Ansicht"><button type="button" data-mode="lin" class="is-on" aria-pressed="true">Lineare Abbildung</button><button type="button" data-mode="polar" aria-pressed="false">Polarkoordinaten</button></div>' +
+      '<div class="ex-grid">' +
+      '<svg class="ex-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ein Quadrat und sein Bild unter einer linearen Abbildung mit Verschiebung"></svg>' +
+      '<div class="ex-panel"></div></div>';
+    var svg = host.querySelector('svg'), panel = host.querySelector('.ex-panel'), mode = 'lin';
+    function num(x) { return x.toFixed(1); }
+    function pts(arr) { return arr.map(function (p) { return num(p[0]) + ',' + num(p[1]); }).join(' '); }
+    function line(p, q, cls) { return '<line class="' + cls + '" x1="' + num(p[0]) + '" y1="' + num(p[1]) + '" x2="' + num(q[0]) + '" y2="' + num(q[1]) + '"/>'; }
+
+    /* --- Ansicht 1: T(Q) + a --- */
+    var lin = { a: 1, b: 0.5, c: 0, d: 1.5, tx: 1, ty: 0.5, shape: 'quadrat' };
+    var LP = { id: [1, 0, 0, 1], rot: [0.8, -0.6, 0.6, 0.8], shear: [1, 1, 0, 1], scale: [2, 0, 0, 0.5], mirror: [0, 1, 1, 0], sing: [1, 2, 0.5, 1] };
+    function buildLin() {
+      panel.innerHTML =
+        '<div class="ex-matrix"><span class="ex-brk">[</span><div class="ex-cells">' +
+        ['a', 'b', 'c', 'd'].map(function (k) { return '<label>' + k + '<input type="range" min="-2" max="2" step="0.1" data-k="' + k + '" value="' + lin[k] + '"><output></output></label>'; }).join('') +
+        '</div><span class="ex-brk">]</span></div>' +
+        '<label class="ex-slider">Verschiebung a₁<input type="range" min="-2" max="2" step="0.5" data-k="tx" value="' + lin.tx + '"><output></output></label>' +
+        '<label class="ex-slider">Verschiebung a₂<input type="range" min="-2" max="2" step="0.5" data-k="ty" value="' + lin.ty + '"><output></output></label>' +
+        '<div class="ex-presets">' + [['id', 'Identität'], ['rot', 'Drehung ≈ 37°'], ['shear', 'Scherung'], ['scale', 'Streckung 2 · ½'], ['mirror', 'Spiegelung'], ['sing', 'det = 0']].map(function (p) { return '<button type="button" data-p="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="ex-presets vo-shape" role="group" aria-label="Menge"><button type="button" data-s="quadrat">Quadrat [0,1]²</button><button type="button" data-s="kreis">Kreisscheibe</button></div>' +
+        '<dl class="ex-read"><dt>det T</dt><dd data-r="det"></dd><dt>λ(B)</dt><dd data-r="lb"></dd><dt>λ(T(B) + a)</dt><dd data-r="lt"></dd></dl>' +
+        '<p class="ex-hint" data-r="hint"></p>';
+      panel.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { lin[i.getAttribute('data-k')] = +i.value; drawLin(); }); });
+      panel.querySelectorAll('[data-p]').forEach(function (b) { b.addEventListener('click', function () { var v = LP[b.getAttribute('data-p')]; lin.a = v[0]; lin.b = v[1]; lin.c = v[2]; lin.d = v[3]; syncLin(); drawLin(); }); });
+      panel.querySelectorAll('[data-s]').forEach(function (b) { b.addEventListener('click', function () { lin.shape = b.getAttribute('data-s'); drawLin(); }); });
+      syncLin(); drawLin();
+    }
+    function syncLin() { panel.querySelectorAll('input').forEach(function (i) { i.value = lin[i.getAttribute('data-k')]; }); }
+    function drawLin() {
+      var a = lin.a, b = lin.b, c = lin.c, d = lin.d, tx = lin.tx, ty = lin.ty;
+      panel.querySelectorAll('input').forEach(function (i) { i.nextElementSibling.value = fmt(+i.value); });
+      panel.querySelectorAll('[data-s]').forEach(function (x) { var on = x.getAttribute('data-s') === lin.shape; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on); });
+      /* Bildausschnitt so wählen, dass Original und Bild hineinpassen */
+      var corners = [[0, 0], [1, 0], [1, 1], [0, 1]], all = [];
+      var T = function (x, y) { return [a * x + b * y + tx, c * x + d * y + ty]; };
+      var src = lin.shape === 'kreis' ? [[-1, -1], [1, -1], [1, 1], [-1, 1]] : corners;
+      src.forEach(function (p) { all.push(p, T(p[0], p[1])); });
+      var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
+      var x0 = Math.min.apply(null, xs) - 0.6, x1 = Math.max.apply(null, xs) + 0.6, y0 = Math.min.apply(null, ys) - 0.6, y1 = Math.max.apply(null, ys) + 0.6;
+      var u = Math.min(84, (W - 20) / (x1 - x0), (H - 20) / (y1 - y0));
+      var ox = W / 2 - u * (x0 + x1) / 2, oy = H / 2 + u * (y0 + y1) / 2;
+      var P = function (x, y) { return [ox + x * u, oy - y * u]; };
+      var s = '';
+      for (var gx = Math.ceil(x0); gx <= Math.floor(x1); gx++) s += line(P(gx, y0), P(gx, y1), gx === 0 ? 'ex-axis' : 'ex-line');
+      for (var gy = Math.ceil(y0); gy <= Math.floor(y1); gy++) s += line(P(x0, gy), P(x1, gy), gy === 0 ? 'ex-axis' : 'ex-line');
+      var det = a * d - b * c, area0, k;
+      if (lin.shape === 'kreis') {
+        var circ = [], img = [];
+        for (k = 0; k <= 72; k++) { var t = k / 72 * 2 * Math.PI, cx0 = Math.cos(t), cy0 = Math.sin(t); circ.push(P(cx0, cy0)); var q = T(cx0, cy0); img.push(P(q[0], q[1])); }
+        s += '<polygon class="vo-src" points="' + pts(circ) + '"/><polygon class="ex-square" points="' + pts(img) + '"/>';
+        area0 = Math.PI;
+      } else {
+        s += '<polygon class="vo-src" points="' + pts(corners.map(function (p) { return P(p[0], p[1]); })) + '"/>';
+        /* 4 × 4 Teilquadrate: alle Bilder sind Verschiebungen voneinander */
+        for (var i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
+          var cell = [[i / 4, j / 4], [(i + 1) / 4, j / 4], [(i + 1) / 4, (j + 1) / 4], [i / 4, (j + 1) / 4]].map(function (p) { var q = T(p[0], p[1]); return P(q[0], q[1]); });
+          s += '<polygon class="ex-square vo-cell' + ((i + j) % 2 ? ' vo-alt' : '') + '" points="' + pts(cell) + '"/>';
+        }
+        area0 = 1;
+      }
+      var o = P(0, 0), oa = P(tx, ty);
+      if (Math.abs(tx) + Math.abs(ty) > 0) s += '<line class="vo-shift" x1="' + num(o[0]) + '" y1="' + num(o[1]) + '" x2="' + num(oa[0]) + '" y2="' + num(oa[1]) + '"/>';
+      svg.innerHTML = s;
+      var r = {}; panel.querySelectorAll('[data-r]').forEach(function (x) { r[x.getAttribute('data-r')] = x; });
+      r.det.textContent = fmt(det);
+      r.lb.textContent = lin.shape === 'kreis' ? 'π ≈ 3,14' : '1';
+      r.lt.textContent = lin.shape === 'kreis' ? '|det T| · π ≈ ' + fmt(Math.abs(det) * Math.PI) : '|det T| · 1 = ' + fmt(Math.abs(det));
+      var orth = Math.abs(a * a + c * c - 1) < 0.03 && Math.abs(b * b + d * d - 1) < 0.03 && Math.abs(a * b + c * d) < 0.03;
+      r.hint.className = 'ex-hint' + (Math.abs(det) < 1e-9 ? ' is-bad' : '');
+      r.hint.textContent = Math.abs(det) < 1e-9 ? 'det T = 0: Das Bild liegt auf einer Geraden – eine Nullmenge. T ist nicht invertierbar.'
+        : orth ? 'T ist orthogonal: eine Bewegung. Form und Volumen bleiben, nur Lage und Orientierung ändern sich.'
+        : Math.abs(Math.abs(det) - 1) < 0.03 ? '|det T| = 1, aber keine Bewegung: Die Form ändert sich, das Volumen nicht.'
+        : lin.shape === 'kreis' ? 'Aus dem Kreis wird eine Ellipse – ihre Fläche ist |det T| · π.'
+        : 'Alle 16 Teilquadrate werden zu gleich großen Parallelogrammen, die durch Verschieben auseinander hervorgehen. Darum skaliert T jedes Volumen mit demselben Faktor.';
+    }
+
+    /* --- Ansicht 2: Polarkoordinaten --- */
+    var pol = { r: 1.5, phi: 45, h: 0.4 };
+    function buildPolar() {
+      panel.innerHTML =
+        '<label class="ex-slider">r<input type="range" min="0" max="2.4" step="0.1" data-k="r" value="' + pol.r + '"><output></output></label>' +
+        '<label class="ex-slider">φ<input type="range" min="0" max="330" step="15" data-k="phi" value="' + pol.phi + '"><output></output></label>' +
+        '<label class="ex-slider">Δr = Δφ<input type="range" min="0.05" max="0.6" step="0.05" data-k="h" value="' + pol.h + '"><output></output></label>' +
+        '<dl class="ex-read"><dt>Fläche links: Δr · Δφ</dt><dd data-r="a0"></dd><dt>Fläche rechts (exakt)</dt><dd data-r="a1"></dd><dt>Verhältnis</dt><dd data-r="q"></dd><dt>det DΦ = r</dt><dd data-r="det"></dd></dl>' +
+        '<p class="ex-hint">Links ein kleines Rechteck in den Koordinaten (r, φ), rechts sein Bild unter Φ(r, φ) = (r cos φ, r sin φ). Mach Δr = Δφ klein: Das Verhältnis der Flächen geht gegen r = det DΦ – genau dieser Faktor steht in der Transformationsformel.</p>';
+      panel.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', function () { pol[i.getAttribute('data-k')] = +i.value; drawPolar(); }); });
+      drawPolar();
+    }
+    function drawPolar() {
+      panel.querySelectorAll('input').forEach(function (i) { i.nextElementSibling.value = i.getAttribute('data-k') === 'phi' ? i.value + '°' : fmt(+i.value); });
+      var r = pol.r, ph = pol.phi * Math.PI / 180, h = pol.h, s = '';
+      /* links: (r, φ)-Ebene, r ∈ [0, 3], φ ∈ [0, 2π] */
+      var L = function (rr, pp) { return [22 + rr * 52, 296 - pp / (2 * Math.PI) * 272]; };
+      s += line(L(0, 0), L(3, 0), 'ex-axis') + line(L(0, 0), L(0, 2 * Math.PI), 'ex-axis');
+      for (var k = 1; k <= 3; k++) s += line(L(k, 0), L(k, 2 * Math.PI), 'ex-line');
+      for (k = 1; k <= 4; k++) s += line(L(0, k * Math.PI / 2), L(3, k * Math.PI / 2), 'ex-line');
+      s += '<polygon class="ex-square vo-polar" points="' + pts([L(r, ph), L(r + h, ph), L(r + h, ph + h), L(r, ph + h)]) + '"/>';
+      s += '<text class="ex-lbl" x="' + num(L(3, 0)[0] - 4) + '" y="312">r</text><text class="ex-lbl" x="6" y="' + num(L(0, 2 * Math.PI)[1] + 4) + '">φ</text>';
+      /* rechts: x-y-Ebene */
+      var cx = 318, cy = 160, u = 40;
+      var R = function (rr, pp) { return [cx + rr * Math.cos(pp) * u, cy - rr * Math.sin(pp) * u]; };
+      s += line([cx - 118, cy], [cx + 118, cy], 'ex-axis') + line([cx, cy - 150], [cx, cy + 150], 'ex-axis');
+      for (k = 1; k <= 2; k++) s += '<circle class="ex-line vo-ring" cx="' + cx + '" cy="' + cy + '" r="' + k * u + '"/>';
+      var sec = [], n = 24, j;
+      for (j = 0; j <= n; j++) sec.push(R(r, ph + h * j / n));
+      for (j = n; j >= 0; j--) sec.push(R(r + h, ph + h * j / n));
+      s += '<polygon class="ex-square vo-polar" points="' + pts(sec) + '"/>';
+      s += line([cx, cy], R(r + h + 0.25, ph), 'vo-shift');
+      s += '<text class="ex-lbl" x="' + (cx + 104) + '" y="' + (cy - 8) + '">x</text><text class="ex-lbl" x="' + (cx + 8) + '" y="' + (cy - 136) + '">y</text>';
+      svg.innerHTML = s;
+      var rd = {}; panel.querySelectorAll('[data-r]').forEach(function (x) { rd[x.getAttribute('data-r')] = x; });
+      var a0 = h * h, a1 = ((r + h) * (r + h) - r * r) / 2 * h;
+      rd.a0.textContent = (Math.round(a0 * 10000) / 10000).toString().replace('.', ',');
+      rd.a1.textContent = (Math.round(a1 * 10000) / 10000).toString().replace('.', ',');
+      rd.q.textContent = (Math.round(a1 / a0 * 1000) / 1000).toString().replace('.', ',') + ' = r + Δr/2';
+      rd.det.textContent = fmt(r);
+    }
+
+    function setMode(m) {
+      mode = m;
+      host.querySelectorAll('[data-mode]').forEach(function (b) { var on = b.getAttribute('data-mode') === m; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+      svg.setAttribute('aria-label', m === 'lin' ? 'Ein Quadrat und sein Bild unter einer linearen Abbildung mit Verschiebung' : 'Ein Rechteck in Polarkoordinaten und sein Bild, ein Kreisringstück');
+      if (m === 'lin') buildLin(); else buildPolar();
+    }
+    host.querySelectorAll('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+    setMode('lin');
+  }
+
   /* ---------- Interaktive Skizze: Richtungsfeld einer Differentialgleichung ---------- */
   function odeExplorable(host) {
     var W = 440, H = 300, xmin = -3, xmax = 3, ymin = -3, ymax = 3;
@@ -2092,6 +2225,7 @@
     if (kind === 'dichte') dichteExplorable(host);
     if (kind === 'borel') borelExplorable(host);
     if (kind === 'konvergenz') konvergenzExplorable(host);
+    if (kind === 'volumen') volumenExplorable(host);
     if (kind === 'uvr') uvrExplorable(host);
     if (kind === 'verkn') verknExplorable(host);
     if (kind === 'dyadic') dyadicExplorable(host);
@@ -2335,6 +2469,16 @@
         var S = function (a) { return a.length ? '\\{' + a.join(', ') + '\\}' : '\\emptyset'; };
         return { q: 'Sei \\(\\Omega = \\{1, \\dots, ' + n + '\\}\\), \\(A = ' + S(gens[0]) + '\\) und \\(B = ' + S(gens[1]) + '\\). Wie viele Mengen enthält die erzeugte σ-Algebra \\(\\langle \\{A, B\\} \\rangle^\\sigma\\)?', num: Math.pow(2, atoms.length),
           why: 'Zerlege \\(\\Omega\\) in Atome – Elemente, die \\(A\\) und \\(B\\) nicht trennen: ' + atoms.map(S).join(', ') + '. Jede Menge der σ-Algebra ist eine Vereinigung von Atomen, also gibt es \\(2^{' + atoms.length + '} = ' + Math.pow(2, atoms.length) + '\\) Stück.' };
+      } },
+      { id: 'volumen', label: 'Volumen linearer Bilder', make: function () {
+        var M, det;
+        do { M = [[rnd(-3, 3), rnd(-3, 3)], [rnd(-3, 3), rnd(-3, 3)]]; det = M[0][0] * M[1][1] - M[0][1] * M[1][0]; } while (det === 0);
+        var tex = '\\begin{pmatrix} ' + M[0][0] + ' & ' + M[0][1] + ' \\\\ ' + M[1][0] + ' & ' + M[1][1] + ' \\end{pmatrix}';
+        if (Math.random() < .35) return { q: 'Ein Dreieck hat die Ecken \\((0, 0)\\), \\((' + M[0][0] + ', ' + M[1][0] + ')\\) und \\((' + M[0][1] + ', ' + M[1][1] + ')\\). Wie groß ist seine Fläche?', num: Math.abs(det) / 2,
+          why: 'Das Dreieck ist das Bild des Standarddreiecks (Fläche \\(\\tfrac12\\)) unter \\(T = ' + tex + '\\). Also Fläche \\(= \\tfrac12 |\\det T| = \\tfrac12 \\cdot ' + Math.abs(det) + ' = ' + deTex(Math.abs(det) / 2) + '\\).' };
+        var p = rnd(1, 3), q = rnd(1, 3), v = [rnd(-4, 4), rnd(-4, 4)];
+        return { q: 'Sei \\(T = ' + tex + '\\). Berechne \\(\\lambda\\bigl(T([0, ' + p + '] \\times [0, ' + q + ']) + (' + v[0] + ', ' + v[1] + ')\\bigr)\\).', num: Math.abs(det) * p * q,
+          why: 'Die Verschiebung ändert das Maß nicht, \\(T\\) multipliziert es mit \\(|\\det T| = |' + det + '| = ' + Math.abs(det) + '\\): \\(' + Math.abs(det) + ' \\cdot ' + (p * q) + ' = ' + (Math.abs(det) * p * q) + '\\).' };
       } }
     ]
   };
