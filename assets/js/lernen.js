@@ -28,6 +28,37 @@
       } catch (e) {}
     }
   }
+  /* Erst aufbauen, wenn ein Bereich in die Nähe des Bildschirms kommt – so bleibt der Seitenstart schnell. */
+  var lazyIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (ents) {
+    ents.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      lazyIO.unobserve(en.target);
+      var fns = en.target.__lazy || []; en.target.__lazy = null;
+      fns.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } });
+    });
+  }, { rootMargin: '900px 0px 900px 0px' }) : null;
+  function lazy(node, fn) {
+    if (!lazyIO) { fn(); return; }
+    if (node.__lazy) { node.__lazy.push(fn); return; }
+    node.__lazy = [fn]; lazyIO.observe(node);
+  }
+  /* Sofort aufbauen (z. B. wenn ein vorher verstecktes Panel eingeblendet wird) */
+  function flushLazy(node) {
+    if (!node.__lazy) return;
+    if (lazyIO) lazyIO.unobserve(node);
+    var fns = node.__lazy; node.__lazy = null;
+    fns.forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(e); } });
+  }
+  /* Formeln abschnittsweise setzen: sichtbare sofort, der Rest in Leerlaufzeiten */
+  function mathChunks(root) {
+    var chunks = Array.prototype.slice.call(root.querySelectorAll('article.modul > *, .sec-head, .testen-head, .kapitel-head, .phero'));
+    chunks = chunks.filter(function (c) { return c.textContent.indexOf('\\(') >= 0 || c.textContent.indexOf('\\[') >= 0; });
+    function done(c) { if (c.__math) return; c.__math = true; math(c); }
+    chunks.forEach(function (c) { lazy(c, function () { done(c); }); });
+    /* Kein Vorrendern im Hintergrund (das würde beim Scrollen ruckeln) – nur vor dem Drucken alles setzen. */
+    window.__mathAll = function () { chunks.forEach(done); };
+    window.addEventListener('beforeprint', window.__mathAll);
+  }
   function fmt(x) { return (Math.round(x * 100) / 100).toString().replace('.', ','); }
   function mmss(sec) { var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
   function readPool(box) {
@@ -263,7 +294,7 @@
 
   document.querySelectorAll('.quiz').forEach(function (box) {
     var pool = readPool(box);
-    if (pool.length) buildQuiz(box, pool, { id: box.getAttribute('data-quiz-id') || 'check' });
+    if (pool.length) lazy(box, function () { buildQuiz(box, pool, { id: box.getAttribute('data-quiz-id') || 'check' }); });
   });
 
   /* ---------- Klausurmodus: zufällige Fragen aus allen Checks der Seite ---------- */
@@ -2051,7 +2082,7 @@
     setB(bases.schief);
   }
 
-  document.querySelectorAll('[data-explorable]').forEach(function (host) {
+  function buildExplorable(host) {
     var kind = host.getAttribute('data-explorable');
     if (kind === 'gauss') gaussExplorable(host);
     if (kind === 'basis') basisExplorable(host);
@@ -2075,7 +2106,8 @@
     if (kind === 'quantor') quantorExplorable(host);
     if (kind === 'relation') relationExplorable(host);
     if (kind === 'mapping') mappingExplorable(host);
-  });
+  }
+  document.querySelectorAll('[data-explorable]').forEach(function (host) { lazy(host, function () { buildExplorable(host); math(host); }); });
 
   /* =========================================================
      Locker üben: Reiter, Zufallsaufgaben, Karteikarten, Beweis-Werkstatt
@@ -2419,6 +2451,404 @@
     start(0);
   }
 
+  /* ---------- Klausuraufgaben: Rechnen wie in der Klausur ---------- */
+  /* Kleiner, sicherer Rechenparser (kein eval): Zahlen, + − · / ^, Klammern, pi, e, sqrt, ln, exp */
+  function parseExpr(src) {
+    var s = String(src).trim().toLowerCase()
+      .replace(/[−–]/g, '-').replace(/[·×]/g, '*').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/,/g, '.').replace(/\s+/g, '');
+    if (!s) return NaN;
+    var i = 0;
+    function fail() { throw new Error('parse'); }
+    function expr() {
+      var v = term();
+      while (s[i] === '+' || s[i] === '-') { var o = s[i++]; var w = term(); v = o === '+' ? v + w : v - w; }
+      return v;
+    }
+    function term() {
+      var v = unary();
+      for (;;) {
+        var c = s[i];
+        if (c === '*' || c === '/') { i++; var w = unary(); v = c === '*' ? v * w : v / w; }
+        else if (c && /[0-9.(a-z]/.test(c)) v = v * power();
+        else return v;
+      }
+    }
+    function unary() {
+      if (s[i] === '-') { i++; return -unary(); }
+      if (s[i] === '+') { i++; return unary(); }
+      return power();
+    }
+    function power() {
+      var b = primary();
+      if (s[i] === '^') { i++; return Math.pow(b, unary()); }
+      return b;
+    }
+    function primary() {
+      var c = s[i];
+      if (c === '(') { i++; var v = expr(); if (s[i] !== ')') fail(); i++; return v; }
+      var m = /^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+      if (m) { i += m[0].length; return parseFloat(m[0]); }
+      m = /^(sqrt|ln|exp|pi|e)/.exec(s.slice(i));
+      if (!m) fail();
+      i += m[0].length;
+      if (m[0] === 'pi') return Math.PI;
+      if (m[0] === 'e') return Math.E;
+      var a = s[i] === '(' ? primary() : power();
+      return m[0] === 'sqrt' ? Math.sqrt(a) : m[0] === 'ln' ? Math.log(a) : Math.exp(a);
+    }
+    try { var v = expr(); return i === s.length ? v : NaN; } catch (e) { return NaN; }
+  }
+  function kaTol(a, part) {
+    if (part.tol != null) return part.tol;
+    return Math.abs(a - Math.round(a)) < 1e-12 ? 1e-9 : Math.max(5e-4, Math.abs(a) * 5e-4);
+  }
+  function kaSame(x, ansStr, part) {
+    if (!isFinite(x)) return false;
+    var a = parseExpr(ansStr);
+    if (part.mod) {
+      if (Math.abs(x - Math.round(x)) > 1e-9) return false;
+      var m = part.mod; return ((Math.round(x) % m) + m) % m === ((Math.round(a) % m) + m) % m;
+    }
+    return Math.abs(x - a) <= kaTol(a, part);
+  }
+  function fmtP(x) { return (Math.round(x * 2) / 2).toString().replace('.', ','); }
+  function kapLabel(k) { return /^\d+$/.test(k) ? 'Kapitel ' + k : k; }
+
+  function klausurAufgaben(host) {
+    var tasks;
+    try { tasks = JSON.parse(host.querySelector('script[type="application/json"]').textContent); } catch (e) { return; }
+    var KEY = 'ka:' + PAGE + ':';
+    var LET = 'abcdefghij';
+    var LVL = ['', 'Einstieg', 'Klausurniveau', 'Knifflig'];
+    var kaps = [];
+    tasks.forEach(function (t) { if (kaps.indexOf(t.kap) < 0) kaps.push(t.kap); });
+    var filter = 'alle', timerHandle = null;
+    function total(t) { return t.parts.reduce(function (s, p) { return s + p.pts; }, 0); }
+    function best(t) { return load(KEY + t.id); }
+    function stopTimer() { if (timerHandle) { clearInterval(timerHandle); timerHandle = null; } }
+    function toTop() {
+      var r = host.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight * 0.6) host.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    host.innerHTML = '';
+    var view = el('div', 'ka-view');
+    host.appendChild(view);
+
+    /* Übersicht */
+    function renderList() {
+      stopTimer();
+      var doneN = 0, got = 0, all = 0;
+      tasks.forEach(function (t) { var b = best(t); all += total(t); if (b) { doneN++; got += b.s; } });
+      var pct = all ? Math.round(100 * got / all) : 0;
+      view.innerHTML =
+        '<div class="ka-bar">' +
+          '<div class="ka-filter" role="group" aria-label="Nach Kapitel filtern">' +
+            ['alle'].concat(kaps).map(function (k) { return '<button type="button" data-f="' + k + '" aria-pressed="' + (k === filter) + '"' + (k === filter ? ' class="is-on"' : '') + '>' + (k === 'alle' ? 'Alle' : (/^\d+$/.test(k) ? 'Kap. ' + k : k)) + '</button>'; }).join('') +
+          '</div>' +
+          '<div class="ka-actions-top"><button type="button" class="btn btn-ghost ka-rand">Zufällige Aufgabe</button><button type="button" class="btn btn-primary ka-probe">Probeklausur <span class="arr" aria-hidden="true">→</span></button></div>' +
+        '</div>' +
+        '<div class="ka-progress"><span>' + doneN + ' von ' + tasks.length + ' Aufgaben bearbeitet · ' + fmtP(got) + ' von ' + all + ' Punkten</span><span class="ka-meter" aria-hidden="true"><i style="width:' + pct + '%"></i></span></div>' +
+        '<div class="ka-grid"></div>';
+      var grid = view.querySelector('.ka-grid');
+      tasks.forEach(function (t, ti) {
+        if (filter !== 'alle' && t.kap !== filter) return;
+        var b = best(t), tot = total(t);
+        var card = el('button', 'ka-card' + (b ? ' is-done' : ''));
+        card.type = 'button';
+        card.innerHTML =
+          '<span class="ka-card-top"><span class="ka-kap">' + kapLabel(t.kap) + '</span><span class="ka-lvl" data-l="' + t.lvl + '" title="' + LVL[t.lvl] + '" aria-label="Schwierigkeit: ' + LVL[t.lvl] + '"><i></i><i></i><i></i></span></span>' +
+          '<span class="ka-card-title">' + t.title + '</span>' +
+          '<span class="ka-card-meta">' + t.parts.length + ' Teile · ' + tot + ' P. · ≈ ' + t.min + ' min</span>' +
+          (b ? '<span class="ka-card-best">✓ ' + fmtP(b.s) + ' / ' + tot + ' P.</span>' : '<span class="ka-card-go">Starten <span aria-hidden="true">→</span></span>');
+        card.addEventListener('click', function () { openTask([ti], 0, null); });
+        grid.appendChild(card);
+      });
+      view.querySelectorAll('[data-f]').forEach(function (b) { b.addEventListener('click', function () { filter = b.getAttribute('data-f'); renderList(); }); });
+      view.querySelector('.ka-rand').addEventListener('click', function () {
+        var pool = tasks.map(function (_, i) { return i; }).filter(function (i) { return filter === 'alle' || tasks[i].kap === filter; });
+        var open = pool.filter(function (i) { return !best(tasks[i]); });
+        var from = open.length ? open : pool;
+        openTask([from[Math.floor(Math.random() * from.length)]], 0, null);
+      });
+      view.querySelector('.ka-probe').addEventListener('click', startProbe);
+    }
+    function startProbe() {
+      var byKap = {};
+      tasks.forEach(function (t, i) { (byKap[t.kap] = byKap[t.kap] || []).push(i); });
+      var pick = shuffle(Object.keys(byKap)).slice(0, 3).map(function (k) { var a = byKap[k]; return a[Math.floor(Math.random() * a.length)]; });
+      pick.sort(function (a, b) { return a - b; });
+      openTask(pick, 0, { scores: [], start: Date.now(), limit: pick.reduce(function (s, i) { return s + tasks[i].min; }, 0) * 60 });
+    }
+
+    /* Eine Aufgabe (oder Aufgabe k einer Probeklausur) */
+    function openTask(list, k, exam) {
+      stopTimer();
+      var t = tasks[list[k]], tot = total(t);
+      var state = t.parts.map(function () { return { hints: 0, wrong: 0, done: false, got: 0 }; });
+      view.innerHTML =
+        '<div class="ka-top">' +
+          '<button type="button" class="ka-back"><span aria-hidden="true">←</span> ' + (exam ? 'Probeklausur abbrechen' : 'Alle Aufgaben') + '</button>' +
+          (exam ? '<span class="ka-exam">Aufgabe ' + (k + 1) + ' von ' + list.length + '<span class="ka-clock"></span></span>' : '') +
+        '</div>' +
+        '<article class="ka-task">' +
+          '<header class="ka-task-head"><div><p class="ka-kap">' + kapLabel(t.kap) + ' · ' + LVL[t.lvl] + ' · ≈ ' + t.min + ' min</p><h4 tabindex="-1">' + t.title + '</h4></div><p class="ka-score"><b>0</b> / ' + tot + ' P.</p></header>' +
+          '<div class="ka-text">' + t.text + '</div>' +
+          '<div class="ka-parts"></div>' +
+          '<div class="ka-end" hidden></div>' +
+        '</article>';
+      math(view.querySelector('.ka-task-head')); math(view.querySelector('.ka-text'));
+      view.querySelector('.ka-back').addEventListener('click', function () {
+        if (exam && !window.confirm('Probeklausur wirklich abbrechen? Der Stand geht verloren.')) return;
+        renderList(); toTop();
+      });
+      if (exam) {
+        var clock = view.querySelector('.ka-clock');
+        var tick = function () {
+          var left = exam.limit - Math.round((Date.now() - exam.start) / 1000);
+          clock.textContent = left >= 0 ? mmss(left) : 'Zeit um';
+          clock.classList.toggle('is-late', left < 0);
+        };
+        tick(); timerHandle = setInterval(tick, 1000);
+      }
+      var partsBox = view.querySelector('.ka-parts');
+      var scoreEl = view.querySelector('.ka-score b');
+      function sum() { return state.reduce(function (s, x) { return s + x.got; }, 0); }
+
+      function renderPart(pi) {
+        var p = t.parts[pi], st = state[pi];
+        var box = el('section', 'ka-part');
+        var input = '';
+        if (p.type === 'num') input = '<input class="ka-inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Deine Antwort zu Teil ' + LET[pi] + '" placeholder="Antwort">';
+        if (p.type === 'nums' || p.type === 'kernel') {
+          var n = p.type === 'kernel' ? p.matrix[0].length : p.answer.length;
+          var cells = [];
+          for (var c = 0; c < n; c++) {
+            var ph = p.labels ? p.labels[c] : (p.type === 'kernel' ? 'v' + '₁₂₃₄₅₆'[c] : '');
+            cells.push('<input class="ka-inp ka-cell" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Eintrag ' + (c + 1) + '" placeholder="' + ph + '">');
+          }
+          input = '<span class="ka-vec' + (p.grid ? ' is-grid' : '') + '" style="--cols:' + (p.grid || n) + '">' + cells.join('') + '</span>';
+        }
+        if (p.type === 'mc') {
+          input = '<div class="ka-opts">' + shuffle(p.options.map(function (o, i) { return { o: o, i: i }; })).map(function (it) {
+            return '<label class="qz-opt"><input type="radio" name="ka-' + t.id + '-' + pi + '" value="' + it.i + '"><span class="qz-mark" aria-hidden="true"></span><span>' + it.o + '</span></label>';
+          }).join('') + '</div>';
+        }
+        var isNum = p.type !== 'mc' && p.type !== 'self';
+        var hint = '<button type="button" class="ka-link ka-hint">Tipp <small>(−½ P.)</small></button>';
+        box.innerHTML =
+          '<div class="ka-q"><span class="ka-l">(' + LET[pi] + ')</span><div class="ka-qt">' + p.q + '</div><span class="ka-pts">' + p.pts + ' P.</span></div>' +
+          (p.type === 'self'
+            ? '<p class="ka-self-note">Löse diesen Teil auf Papier. Dann deckst du die Musterlösung auf und bewertest dich selbst – so ehrlich wie in einer Korrektur.</p><div class="ka-row"><button type="button" class="btn btn-primary ka-reveal">Musterlösung aufdecken</button>' + hint + '</div>'
+            : '<form class="ka-form" novalidate>' + input + '<div class="ka-row"><button type="submit" class="btn btn-primary ka-check">Prüfen</button>' + hint + '<button type="button" class="ka-link ka-give">Lösung zeigen</button></div>' +
+              (isNum && pi === 0 ? '<p class="ka-help">Brüche wie <code>3/4</code>, Dezimalkomma, <code>sqrt(3)</code> und <code>pi</code> sind erlaubt.</p>' : '') + '</form>') +
+          '<div class="ka-hints"></div><div class="ka-fb" aria-live="polite"></div><div class="ka-steps" hidden></div>';
+        partsBox.appendChild(box);
+        math(box);
+        var hintsBox = box.querySelector('.ka-hints'), fb = box.querySelector('.ka-fb'), stepsBox = box.querySelector('.ka-steps');
+        var hintBtn = box.querySelector('.ka-hint');
+        function updHintBtn() {
+          if (st.done || st.hints >= p.hints.length) { hintBtn.hidden = true; return; }
+          hintBtn.innerHTML = (st.hints ? 'Noch ein Tipp' : 'Tipp') + ' <small>(−½ P.)</small>';
+        }
+        hintBtn.addEventListener('click', function () {
+          if (st.hints >= p.hints.length) return;
+          var h = el('p', 'ka-hint-txt', '<span class="ka-hint-n">Tipp ' + (st.hints + 1) + '</span> ' + p.hints[st.hints]);
+          hintsBox.appendChild(h); math(h); st.hints++; updHintBtn();
+        });
+        updHintBtn();
+
+        /* Lösungsweg: Schritt für Schritt aufdecken */
+        function showSteps(mode) {
+          stepsBox.hidden = false;
+          var shown = 0;
+          stepsBox.innerHTML = '<p class="ka-steps-h">Lösungsweg</p><ol></ol><div class="ka-row"><button type="button" class="ka-link ka-next"></button><button type="button" class="ka-link ka-allsteps">Alles zeigen</button></div>';
+          var ol = stepsBox.querySelector('ol'), nx = stepsBox.querySelector('.ka-next'), al = stepsBox.querySelector('.ka-allsteps');
+          function label() { nx.innerHTML = (shown ? 'Nächster Schritt' : 'Lösungsweg vergleichen') + ' <span aria-hidden="true">↓</span>'; al.hidden = !shown; }
+          function one() {
+            if (shown >= p.steps.length) return;
+            var li = el('li', '', p.steps[shown]); ol.appendChild(li); math(li); shown++;
+            if (shown >= p.steps.length) nx.parentNode.hidden = true; else label();
+          }
+          nx.addEventListener('click', one);
+          al.addEventListener('click', function () { while (shown < p.steps.length) one(); });
+          label();
+          if (mode === 'all') { while (shown < p.steps.length) one(); }
+          else if (mode === 'first') one();
+          ol.hidden = false;
+        }
+        function finish(got, msg, cls) {
+          st.done = true; st.got = got;
+          box.classList.add('is-done', got >= p.pts ? 'is-full' : got > 0 ? 'is-part' : 'is-zero');
+          box.querySelectorAll('input,.ka-check,.ka-give,.ka-reveal').forEach(function (x) { x.disabled = true; });
+          hintBtn.hidden = true;
+          var help = box.querySelector('.ka-help'); if (help) help.hidden = true;
+          box.querySelector('.ka-pts').textContent = fmtP(got) + ' / ' + p.pts + ' P.';
+          fb.className = 'ka-fb ' + cls; fb.innerHTML = msg; math(fb);
+          scoreEl.textContent = fmtP(sum());
+          if (pi + 1 < t.parts.length) {
+            renderPart(pi + 1);
+            var nextInp = partsBox.lastChild.querySelector('input.ka-inp');
+            if (nextInp) setTimeout(function () { try { nextInp.focus({ preventScroll: true }); } catch (e) {} }, 60);
+          } else endTask();
+        }
+        function penalty() { return 0.5 * st.hints + 0.5 * st.wrong; }
+
+        if (p.type === 'self') {
+          var rv = box.querySelector('.ka-reveal');
+          rv.addEventListener('click', function () {
+            rv.disabled = true; hintBtn.hidden = true;
+            showSteps('all');
+            var rate = el('div', 'ka-rate', '<p>Wie viel davon stand auf deinem Papier?</p><div class="ka-row">' +
+              [[0, 'Nichts Brauchbares'], [p.pts / 2, 'Die Idee, nicht sauber'], [p.pts, 'Vollständig']].map(function (r) { return '<button type="button" class="tr-choice" data-g="' + r[0] + '">' + r[1] + ' <small>(' + fmtP(r[0]) + ' P.)</small></button>'; }).join('') + '</div>');
+            stepsBox.appendChild(rate);
+            rate.querySelectorAll('[data-g]').forEach(function (b) {
+              b.addEventListener('click', function () {
+                rate.querySelectorAll('button').forEach(function (x) { x.disabled = true; x.classList.toggle('is-ok', x === b); });
+                var raw = +b.getAttribute('data-g');
+                var g = raw > 0 ? Math.max(0, raw - penalty()) : 0;
+                finish(g, g >= p.pts ? '<strong>Stark.</strong> Ein Beweis, der so dasteht, bekommt volle Punkte.' : g > 0 ? '<strong>Ehrlich bewertet.</strong> Schreib den Beweis jetzt noch einmal sauber auf – mit jeder Begründung.' : '<strong>Kein Problem.</strong> Lies die Musterlösung, schließ sie und schreib sie aus dem Kopf auf.', g > 0 ? 'is-ok' : 'is-no');
+              });
+            });
+          });
+          return;
+        }
+
+        var form = box.querySelector('form');
+        function check() {
+          if (p.type === 'mc') {
+            var ch = form.querySelector('input:checked');
+            if (!ch) { fb.className = 'ka-fb is-hint'; fb.textContent = 'Wähle zuerst eine Antwort.'; return; }
+            var right = +ch.value === p.answer;
+            form.querySelectorAll('.qz-opt').forEach(function (lab) {
+              var inp = lab.querySelector('input');
+              if (+inp.value === p.answer) lab.classList.add('is-right'); else if (inp.checked) lab.classList.add('is-wrong');
+            });
+            if (right) { finish(Math.max(0, p.pts - penalty()), '<strong>Richtig.</strong>', 'is-ok'); showSteps(); }
+            else { finish(0, '<strong>Leider nicht.</strong> Die richtige Antwort ist markiert – hier der Weg dorthin:', 'is-no'); showSteps('first'); }
+            return;
+          }
+          var ins = form.querySelectorAll('.ka-inp');
+          var vals = Array.prototype.map.call(ins, function (x) { return x.value; });
+          if (vals.some(function (v) { return !v.trim(); })) { fb.className = 'ka-fb is-hint'; fb.textContent = vals.length > 1 ? 'Fülle zuerst alle Felder aus.' : 'Gib zuerst eine Antwort ein.'; return; }
+          var nums = vals.map(parseExpr);
+          var bad = false;
+          ins.forEach(function (x, i) { var b = !isFinite(nums[i]); x.classList.toggle('is-bad', b); bad = bad || b; });
+          if (bad) { fb.className = 'ka-fb is-hint'; fb.innerHTML = 'Das kann ich nicht als Zahl lesen. Schreib zum Beispiel <code>-3/4</code>, <code>0,25</code> oder <code>2-sqrt(3)</code>.'; return; }
+          var ok, soft = false, msgWrong = '<strong>Noch nicht.</strong> Rechne noch einmal nach – oder hol dir einen Tipp.';
+          if (p.type === 'num') ok = kaSame(nums[0], p.answer, p);
+          else if (p.type === 'nums') {
+            var flags = nums.map(function (x, i) { return kaSame(x, p.answer[i], p); });
+            ok = flags.every(Boolean);
+            var nr = flags.filter(Boolean).length;
+            if (!ok && nr) msgWrong = '<strong>' + nr + ' von ' + flags.length + ' Einträgen stimmen.</strong> Prüf die anderen noch einmal.';
+          } else if (p.type === 'kernel') {
+            var zero = nums.every(function (x) { return Math.abs(x) < 1e-12; });
+            var res = p.matrix.map(function (row) { return row.reduce(function (s, a, j) { return s + a * nums[j]; }, 0); });
+            ok = !zero && res.every(function (r) { return Math.abs(r) < 1e-9; });
+            if (zero) { soft = true; msgWrong = '<strong>Der Nullvektor zählt nicht</strong> – gesucht ist ein Vektor \\(v \\ne 0\\).'; }
+            else if (!ok) msgWrong = '<strong>Noch nicht:</strong> Einsetzen ergibt \\((' + res.map(function (r) { return fmt(r); }).join(',\\ ') + ')\\) statt des Nullvektors.';
+          }
+          if (ok) {
+            var g = Math.max(0, p.pts - penalty());
+            finish(g, '<strong>Richtig!</strong>' + (g < p.pts ? ' Wegen Tipps oder Fehlversuchen gibt es ' + fmtP(g) + ' von ' + p.pts + ' Punkten.' : ' Volle Punktzahl.') + (p.type === 'kernel' ? ' Jedes Vielfache \\(\\ne 0\\) wäre auch richtig.' : ''), 'is-ok');
+            showSteps();
+          } else if (soft) {
+            fb.className = 'ka-fb is-hint'; fb.innerHTML = msgWrong; math(fb);
+          } else {
+            st.wrong++;
+            fb.className = 'ka-fb is-no'; fb.innerHTML = msgWrong + (st.wrong >= 2 ? ' Du kannst dir auch die Lösung zeigen lassen.' : ''); math(fb);
+          }
+        }
+        form.addEventListener('submit', function (e) { e.preventDefault(); check(); });
+        box.querySelector('.ka-give').addEventListener('click', function () {
+          if (p.type === 'num') form.querySelector('.ka-inp').value = p.answer;
+          if (p.type === 'nums') form.querySelectorAll('.ka-inp').forEach(function (x, i) { x.value = p.answer[i]; });
+          if (p.type === 'mc') form.querySelectorAll('.qz-opt').forEach(function (lab) { if (+lab.querySelector('input').value === p.answer) lab.classList.add('is-right'); });
+          finish(0, '<strong>Diesmal kein Punkt</strong> – aber der Lösungsweg zählt mehr. Geh ihn Schritt für Schritt durch:', 'is-no');
+          showSteps('first');
+        });
+      }
+
+      function endTask() {
+        var got = sum();
+        var prev = best(t);
+        if (!prev || got > prev.s) store(KEY + t.id, { s: got, of: tot });
+        var end = view.querySelector('.ka-end');
+        end.hidden = false;
+        var pct = Math.round(100 * got / tot);
+        var msg = pct >= 90 ? 'Klausurreif.' : pct >= 50 ? 'Solide – mit den Lösungswegen sitzt es beim nächsten Mal ganz.' : 'Geh die Lösungswege noch einmal durch und rechne die Aufgabe morgen erneut.';
+        if (exam) {
+          exam.scores[k] = { s: got, of: tot, title: t.title };
+          var last = k + 1 >= list.length;
+          end.innerHTML = '<p class="ka-end-score">' + fmtP(got) + ' / ' + tot + ' P.</p><p>' + msg + '</p><div class="ka-row"><button type="button" class="btn btn-primary ka-go">' + (last ? 'Zur Auswertung' : 'Weiter zu Aufgabe ' + (k + 2)) + ' <span class="arr" aria-hidden="true">→</span></button></div>';
+          end.querySelector('.ka-go').addEventListener('click', function () { if (last) examSummary(exam); else openTask(list, k + 1, exam); toTop(); });
+        } else {
+          end.innerHTML = '<p class="ka-end-score">' + fmtP(got) + ' / ' + tot + ' P.</p><span class="ka-meter" aria-hidden="true"><i style="width:' + pct + '%"></i></span><p>' + msg + '</p><div class="ka-row"><button type="button" class="btn btn-primary ka-nexttask">Nächste Aufgabe <span class="arr" aria-hidden="true">→</span></button><button type="button" class="btn btn-ghost ka-again">Nochmal rechnen</button><button type="button" class="ka-link ka-tolist">Zur Übersicht</button></div>';
+          end.querySelector('.ka-nexttask').addEventListener('click', function () { openTask([(list[0] + 1) % tasks.length], 0, null); toTop(); });
+          end.querySelector('.ka-again').addEventListener('click', function () { openTask(list, 0, null); toTop(); });
+          end.querySelector('.ka-tolist').addEventListener('click', function () { renderList(); toTop(); });
+        }
+      }
+      renderPart(0);
+      try { view.querySelector('.ka-task-head h4').focus({ preventScroll: true }); } catch (e) {}
+    }
+
+    function examSummary(exam) {
+      stopTimer();
+      var got = 0, all = 0;
+      exam.scores.forEach(function (x) { got += x.s; all += x.of; });
+      var used = Math.round((Date.now() - exam.start) / 1000);
+      var pct = Math.round(100 * got / all);
+      var prev = load(KEY + 'probe');
+      if (!prev || pct > prev.p) store(KEY + 'probe', { p: pct });
+      view.innerHTML =
+        '<div class="ka-top"><button type="button" class="ka-back"><span aria-hidden="true">←</span> Alle Aufgaben</button></div>' +
+        '<article class="ka-task ka-summary"><p class="eyebrow">Auswertung der Probeklausur</p>' +
+        '<p class="ka-end-score">' + fmtP(got) + ' / ' + all + ' Punkte <small>(' + pct + ' %)</small></p><span class="ka-meter" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<ul class="ka-sumlist">' + exam.scores.map(function (x) { return '<li><span>' + x.title + '</span><b>' + fmtP(x.s) + ' / ' + x.of + ' P.</b></li>'; }).join('') + '</ul>' +
+        '<p>Zeit: ' + mmss(used) + ' von ' + mmss(exam.limit) + (used > exam.limit ? ' – etwas zu lang. In der Klausur gilt: erst die sicheren Teile, dann der Rest.' : ' – gut in der Zeit.') + '</p>' +
+        '<p>' + (pct >= 50 ? 'Faustregel: Mit der Hälfte der Punkte bist du auf gutem Weg. Schau dir die Teile mit wenig Punkten noch einmal an.' : 'Noch nicht die Hälfte – kein Grund zur Sorge. Nimm dir die Aufgaben einzeln vor und geh die Lösungswege Schritt für Schritt durch.') + '</p>' +
+        '<div class="ka-row"><button type="button" class="btn btn-primary ka-probe2">Neue Probeklausur <span class="arr" aria-hidden="true">→</span></button><button type="button" class="ka-link ka-tolist">Zur Übersicht</button></div></article>';
+      view.querySelector('.ka-back').addEventListener('click', function () { renderList(); toTop(); });
+      view.querySelector('.ka-tolist').addEventListener('click', function () { renderList(); toTop(); });
+      view.querySelector('.ka-probe2').addEventListener('click', function () { startProbe(); toTop(); });
+    }
+
+    renderList();
+  }
+  document.querySelectorAll('[data-ka]').forEach(function (host) {
+    lazy(host, function () {
+      try { klausurAufgaben(host); }
+      catch (e) { host.textContent = 'Die Klausuraufgaben konnten nicht geladen werden.'; if (window.console) console.error(e); }
+    });
+  });
+
+  /* ---------- Übungsart wählen: Klausuraufgaben · Schnelltest · Locker üben ---------- */
+  document.querySelectorAll('.modi').forEach(function (m) {
+    var btns = Array.prototype.slice.call(m.querySelectorAll('[data-modus]'));
+    var panels = m.parentNode.querySelectorAll('[data-modus-panel]');
+    var HASH = { klausuraufgaben: 'aufgaben', klausurmodus: 'schnell', ueben: 'locker' };
+    function show(k, save) {
+      btns.forEach(function (b) { var on = b.getAttribute('data-modus') === k; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute('data-modus-panel') !== k;
+        if (!p.hidden) p.querySelectorAll('[data-ka]').forEach(flushLazy);
+      });
+      if (save) store('modus:' + PAGE, k);
+    }
+    btns.forEach(function (b, i) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-modus'), true); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var j = (i + (e.key === 'ArrowRight' ? 1 : btns.length - 1)) % btns.length;
+        btns[j].focus(); show(btns[j].getAttribute('data-modus'), true); e.preventDefault();
+      });
+    });
+    function fromHash() { var k = HASH[location.hash.slice(1)]; if (k) { show(k, false); return true; } return false; }
+    if (!fromHash()) { var saved = load('modus:' + PAGE); show(saved && m.querySelector('[data-modus="' + saved + '"]') ? saved : 'aufgaben', false); }
+    window.addEventListener('hashchange', fromHash);
+  });
+
   /* ---------- Reiter ---------- */
   document.querySelectorAll('.ueben').forEach(function (u) {
     var tabs = u.querySelectorAll('.tab'), panels = u.querySelectorAll('.tabpanel');
@@ -2438,6 +2868,6 @@
     } catch (e) { host.textContent = 'Diese Übung konnte nicht geladen werden.'; }
   });
 
-  document.querySelectorAll('.lernbereich').forEach(math);
+  document.querySelectorAll('.lernbereich').forEach(mathChunks);
   updateLernpfad();
 })();

@@ -80,28 +80,36 @@
     var vh = window.innerHeight || document.documentElement.clientHeight;
     return r.bottom > 0 && r.top < vh - (margin || 0) && r.width > 0;
   };
+  /* Ein gemeinsamer Beobachter je Randabstand statt einem pro Element */
+  var observers = {};
+  var observerFor = function (margin) {
+    if (observers[margin]) return observers[margin];
+    observers[margin] = new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var entry = en.target.__visEntry;
+        obs.unobserve(en.target);
+        if (entry && !entry.done) { entry.done = true; entry.cb(); }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -' + margin + 'px 0px' });
+    return observers[margin];
+  };
   var whenVisible = function (el, cb, margin) {
     var entry = { el: el, cb: cb, margin: margin || 0, done: false };
     pending.push(entry);
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) {
-          if (en.isIntersecting && !entry.done) { entry.done = true; io.disconnect(); cb(); }
-        });
-      }, { threshold: 0, rootMargin: '0px 0px -' + entry.margin + 'px 0px' });
-      io.observe(el);
-    }
+    if ('IntersectionObserver' in window) { el.__visEntry = entry; observerFor(entry.margin).observe(el); }
   };
   var sweep = function () {
-    pending.forEach(function (entry) {
+    pending = pending.filter(function (entry) {
       if (!entry.done && inView(entry.el, entry.margin)) { entry.done = true; entry.cb(); }
+      return !entry.done;
     });
   };
   var scheduled = false;
   var scheduleSweep = function () {
-    if (scheduled) return;
+    if (scheduled || !pending.length) return;
     scheduled = true;
-    setTimeout(function () { scheduled = false; sweep(); }, 120);
+    setTimeout(function () { scheduled = false; sweep(); }, 250);
   };
   window.addEventListener('scroll', scheduleSweep, { passive: true });
   window.addEventListener('resize', scheduleSweep);
